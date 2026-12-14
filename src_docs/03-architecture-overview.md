@@ -25,17 +25,18 @@ graph LR
 Each stage does one job:
 
 1. **Input**: Parses your text and settings
-2. **Unicode**: Detects scripts, handles bidi, segments text
-3. **Font**: Finds and loads the right font for your text
-4. **Shape**: Positions characters as glyphs
-5. **Render**: Draws pixels from glyphs
-6. **Export**: Writes files in the format you need
+1. **Unicode**: Detects scripts, handles bidi, segments text
+1. **Font**: Finds and loads the right font for your text
+1. **Shape**: Positions characters as glyphs
+1. **Render**: Draws pixels from glyphs
+1. **Export**: Writes files in the format you need
 
 ## Backends
 
 Typf plugs different engines into each stage:
 
 **Shaping Backends:**
+
 - HarfBuzz (cross-platform)
 - CoreText (macOS)
 - DirectWrite (Windows)
@@ -43,6 +44,7 @@ Typf plugs different engines into each stage:
 - None (testing)
 
 **Rendering Backends:**
+
 - Skia (vectors)
 - CoreGraphics (macOS)
 - Direct2D (Windows)

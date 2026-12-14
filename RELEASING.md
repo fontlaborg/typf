@@ -36,11 +36,12 @@ git push origin main --tags
 ```
 
 The tag push triggers GitHub Actions which will:
+
 1. Build binaries for 8 platforms (Linux/macOS/Windows, x64/arm64)
-2. Build Python wheels for 40+ configurations
-3. Create a GitHub release with all artifacts
-4. Publish to crates.io (in dependency order)
-5. Publish to PyPI
+1. Build Python wheels for 40+ configurations
+1. Create a GitHub release with all artifacts
+1. Publish to crates.io (in dependency order)
+1. Publish to PyPI
 
 ## Manual Release (Local)
 
@@ -90,16 +91,16 @@ Layer 5: typf-cli, typf-bench
 
 ### Rust Binaries
 
-| Target | OS | Arch |
-|--------|-----|------|
-| x86_64-unknown-linux-gnu | Linux | x64 |
-| x86_64-unknown-linux-musl | Linux | x64 (static) |
-| aarch64-unknown-linux-gnu | Linux | arm64 |
-| aarch64-unknown-linux-musl | Linux | arm64 (static) |
-| x86_64-apple-darwin | macOS | x64 |
-| aarch64-apple-darwin | macOS | arm64 |
-| x86_64-pc-windows-msvc | Windows | x64 |
-| aarch64-pc-windows-msvc | Windows | arm64 |
+| Target                     | OS      | Arch           |
+| -------------------------- | ------- | -------------- |
+| x86_64-unknown-linux-gnu   | Linux   | x64            |
+| x86_64-unknown-linux-musl  | Linux   | x64 (static)   |
+| aarch64-unknown-linux-gnu  | Linux   | arm64          |
+| aarch64-unknown-linux-musl | Linux   | arm64 (static) |
+| x86_64-apple-darwin        | macOS   | x64            |
+| aarch64-apple-darwin       | macOS   | arm64          |
+| x86_64-pc-windows-msvc     | Windows | x64            |
+| aarch64-pc-windows-msvc    | Windows | arm64          |
 
 ### Python Wheels
 
@@ -124,6 +125,7 @@ Layer 5: typf-cli, typf-bench
 ### Version mismatch
 
 Run `./scripts/set-version.sh` to sync all manifests:
+
 ```bash
 ./scripts/set-version.sh 2.4.0
 cargo check --workspace  # Verify
@@ -131,9 +133,9 @@ cargo check --workspace  # Verify
 
 ## Scripts Reference
 
-| Script | Purpose |
-|--------|---------|
+| Script                   | Purpose                               |
+| ------------------------ | ------------------------------------- |
 | `scripts/set-version.sh` | Sync version from git tag or argument |
-| `scripts/build.sh` | Build Rust workspace + Python wheel |
-| `scripts/test.sh` | Run fmt, clippy, tests, pytest |
-| `scripts/publish.sh` | Publish to crates.io and PyPI |
+| `scripts/build.sh`       | Build Rust workspace + Python wheel   |
+| `scripts/test.sh`        | Run fmt, clippy, tests, pytest        |
+| `scripts/publish.sh`     | Publish to crates.io and PyPI         |

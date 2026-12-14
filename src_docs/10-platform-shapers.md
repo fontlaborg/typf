@@ -22,11 +22,11 @@ impl Shaper for CoreTextShaper {
 
 ### CoreText Performance
 
-| Text Type | Speed vs HarfBuzz | Memory |
-|-----------|-------------------|---------|
-| Latin (1000 glyphs) | +15% faster | -8% |
-| Arabic (500 glyphs) | +22% faster | -12% |
-| Mixed scripts | +18% faster | -10% |
+| Text Type           | Speed vs HarfBuzz | Memory |
+| ------------------- | ----------------- | ------ |
+| Latin (1000 glyphs) | +15% faster       | -8%    |
+| Arabic (500 glyphs) | +22% faster       | -12%   |
+| Mixed scripts       | +18% faster       | -10%   |
 
 ### Usage
 
@@ -52,11 +52,11 @@ pub struct DirectWriteShaper {
 
 ### DirectWrite Performance
 
-| Text Type | Speed vs HarfBuzz | Memory |
-|-----------|-------------------|---------|
-| Latin (1000 glyphs) | +12% faster | -6% |
-| Arabic (500 glyphs) | +25% faster | -15% |
-| Devanagari (800 glyphs) | +30% faster | -18% |
+| Text Type               | Speed vs HarfBuzz | Memory |
+| ----------------------- | ----------------- | ------ |
+| Latin (1000 glyphs)     | +12% faster       | -6%    |
+| Arabic (500 glyphs)     | +25% faster       | -15%   |
+| Devanagari (800 glyphs) | +30% faster       | -18%   |
 
 ### Usage
 
@@ -88,12 +88,14 @@ pub fn create_platform_shaper() -> Result<Box<dyn Shaper>> {
 ## Platform Features
 
 ### macOS CoreText
+
 - AAT features (Apple Advanced Typography)
 - Color emoji and font rendering
 - Vertical text layout
 - Ruby text (furigana) support
 
 ### Windows DirectWrite
+
 - Advanced OpenType features
 - Font collections
 - Script segmentation
@@ -141,26 +143,28 @@ pub enum PlatformShaperError {
 ## Performance Tips
 
 ### macOS (CoreText)
+
 1. Preload frequently used fonts
-2. Use CTFrame for complex layouts
-3. Ensure GPU acceleration is enabled
-4. Reuse CTFontAttribute objects
+1. Use CTFrame for complex layouts
+1. Ensure GPU acceleration is enabled
+1. Reuse CTFontAttribute objects
 
 ### Windows (DirectWrite)
+
 1. Share IDWriteFactory instances
-2. Cache IDWriteTextFormat objects
-3. Use IDWriteTextLayout for complex text
-4. Manage COM object lifetimes properly
+1. Cache IDWriteTextFormat objects
+1. Use IDWriteTextLayout for complex text
+1. Manage COM object lifetimes properly
 
 ## Migration
 
 Switching from HarfBuzz to platform shapers:
 
 1. Test compatibility - results should match HarfBuzz
-2. Add appropriate feature flags
-3. Add platform-specific error handling
-4. Benchmark critical text samples
+1. Add appropriate feature flags
+1. Add platform-specific error handling
+1. Benchmark critical text samples
 
----
+______________________________________________________________________
 
 Platform shapers give you better performance and native features while keeping Typf's cross-platform compatibility.

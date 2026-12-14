@@ -6,33 +6,34 @@
 **Status:** All Critical Issues Resolved
 **Reference Renderer:** CoreText + CoreGraphics (linra-mac)
 
----
+______________________________________________________________________
 
 ## Executive Summary
 
 All critical rendering issues have been resolved. The typf text rendering pipeline now correctly handles:
+
 - All color font formats (COLR, SVG, sbix, CBDT) in Skia, Zeno, and Vello-CPU
 - Proper descender rendering in Vello-CPU
 - Correct vertical flip and compositing in all backends
 
----
+______________________________________________________________________
 
 ## Current Status
 
 ### Visual Inspection Results (Dec 4, 2025)
 
-| Format | CoreGraphics | Opixa | Skia | Zeno | Vello-CPU | Vello-GPU |
-|--------|--------------|-------|------|------|-----------|-----------|
-| **CBDT** | N/A | N/A | ✅ Works | ✅ Works | ✅ Best | ❌ Nothing |
-| **COLR** | N/A (outline) | N/A (outline) | ✅ Works | ✅ Works | ✅ Works | ❌ Nothing |
-| **sbix** | ✅ Perfect | N/A (outline) | ✅ Works | ✅ Works | ✅ Works | ❌ Nothing |
-| **SVG** | ✅ Good | ✅ Mono fallback | ✅ Works | ✅ Works | ✅ Mono fallback | ✅ Mono fallback |
+| Format   | CoreGraphics  | Opixa            | Skia     | Zeno     | Vello-CPU        | Vello-GPU        |
+| -------- | ------------- | ---------------- | -------- | -------- | ---------------- | ---------------- |
+| **CBDT** | N/A           | N/A              | ✅ Works | ✅ Works | ✅ Best          | ❌ Nothing       |
+| **COLR** | N/A (outline) | N/A (outline)    | ✅ Works | ✅ Works | ✅ Works         | ❌ Nothing       |
+| **sbix** | ✅ Perfect    | N/A (outline)    | ✅ Works | ✅ Works | ✅ Works         | ❌ Nothing       |
+| **SVG**  | ✅ Good       | ✅ Mono fallback | ✅ Works | ✅ Works | ✅ Mono fallback | ✅ Mono fallback |
 
 **Legend:** ✅ Works | ❌ Broken | N/A Expected
 
 **Note:** Minor "T" cutoff at extreme COLR glyph edges is a known limitation.
 
----
+______________________________________________________________________
 
 ## Completed Work
 
@@ -82,23 +83,23 @@ All critical rendering issues have been resolved. The typf text rendering pipeli
 - [x] Variable font normalized coords
 - [x] Performance benchmarks documented
 
----
+______________________________________________________________________
 
 ## Performance Benchmarks
 
-| Renderer | Avg Time (ms) | Ops/sec | Notes |
-|----------|--------------|---------|-------|
-| JSON | 0.05 | 20,800 | Fastest (no rasterization) |
-| CoreGraphics | 0.38 | 3,700 | macOS native, excellent |
-| Zeno | 0.76 | 1,880 | Pure Rust, good |
-| Opixa | 1.02 | 2,540 | Pure Rust, SIMD |
-| Skia | 1.05 | 1,600 | tiny-skia |
-| Vello-CPU | 2.20 | 995 | High-quality 256-level AA |
-| Vello-GPU | 11.5 | 87 | GPU overhead for small text |
+| Renderer     | Avg Time (ms) | Ops/sec | Notes                       |
+| ------------ | ------------- | ------- | --------------------------- |
+| JSON         | 0.05          | 20,800  | Fastest (no rasterization)  |
+| CoreGraphics | 0.38          | 3,700   | macOS native, excellent     |
+| Zeno         | 0.76          | 1,880   | Pure Rust, good             |
+| Opixa        | 1.02          | 2,540   | Pure Rust, SIMD             |
+| Skia         | 1.05          | 1,600   | tiny-skia                   |
+| Vello-CPU    | 2.20          | 995     | High-quality 256-level AA   |
+| Vello-GPU    | 11.5          | 87      | GPU overhead for small text |
 
 **Recommendation:** Use vello-cpu for typical text rendering, GPU vello for large batch workloads.
 
----
+______________________________________________________________________
 
 ## Future Work (Low Priority)
 
@@ -121,7 +122,7 @@ Cross-renderer baseline consistency using font metrics instead of per-glyph boun
 - Test Vello GPU on Linux (Vulkan) and Windows (DX12/Vulkan)
 - Add WASM/WebGPU support for Vello
 
----
+______________________________________________________________________
 
 ## Test Coverage
 
@@ -130,7 +131,7 @@ Cross-renderer baseline consistency using font metrics instead of per-glyph boun
 - **Vello GPU:** 15 tests (3 unit + 12 integration)
 - **Color fonts:** All 4 formats tested (COLR, SVG, sbix, CBDT)
 
----
+______________________________________________________________________
 
 ## References
 

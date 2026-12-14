@@ -44,7 +44,7 @@ class VisualDiff:
         renders = []
         for f in files:
             # Format: render-{shaper}-{renderer}-{text}.png
-            parts = f.stem.split('-')
+            parts = f.stem.split("-")
             if len(parts) >= 3:
                 renderer = parts[2]
                 renders.append((renderer, f))
@@ -54,12 +54,12 @@ class VisualDiff:
     def compute_mse(self, img1: Image.Image, img2: Image.Image) -> float:
         """Compute Mean Squared Error between two images."""
         # Convert to numpy arrays
-        arr1 = np.array(img1.convert('L'), dtype=np.float64)
-        arr2 = np.array(img2.convert('L'), dtype=np.float64)
+        arr1 = np.array(img1.convert("L"), dtype=np.float64)
+        arr2 = np.array(img2.convert("L"), dtype=np.float64)
 
         # Ensure same dimensions
         if arr1.shape != arr2.shape:
-            return float('inf')
+            return float("inf")
 
         # Compute MSE
         mse = np.mean((arr1 - arr2) ** 2)
@@ -70,7 +70,7 @@ class VisualDiff:
         mse = self.compute_mse(img1, img2)
 
         if mse == 0:
-            return float('inf')  # Perfect match
+            return float("inf")  # Perfect match
 
         if math.isinf(mse):
             return 0.0  # Dimension mismatch
@@ -81,33 +81,39 @@ class VisualDiff:
         return float(psnr)
 
     def create_diff_heatmap(
-        self,
-        img1: Image.Image,
-        img2: Image.Image,
-        label1: str,
-        label2: str
+        self, img1: Image.Image, img2: Image.Image, label1: str, label2: str
     ) -> Tuple[Image.Image, Dict[str, float]]:
         """Create a difference heatmap and compute metrics."""
         # Convert to grayscale numpy arrays
-        arr1 = np.array(img1.convert('L'), dtype=np.float64)
-        arr2 = np.array(img2.convert('L'), dtype=np.float64)
+        arr1 = np.array(img1.convert("L"), dtype=np.float64)
+        arr2 = np.array(img2.convert("L"), dtype=np.float64)
 
         # Ensure same dimensions
         if arr1.shape != arr2.shape:
             # Create blank heatmap indicating dimension mismatch
-            blank = Image.new('RGB', (max(img1.width, img2.width), max(img1.height, img2.height)), 'white')
+            blank = Image.new(
+                "RGB",
+                (max(img1.width, img2.width), max(img1.height, img2.height)),
+                "white",
+            )
             draw = ImageDraw.Draw(blank)
-            draw.text((10, 10), f"Dimension mismatch: {arr1.shape} vs {arr2.shape}", fill='red')
-            return blank, {'mse': float('inf'), 'psnr': 0.0, 'max_diff': 0.0}
+            draw.text(
+                (10, 10),
+                f"Dimension mismatch: {arr1.shape} vs {arr2.shape}",
+                fill="red",
+            )
+            return blank, {"mse": float("inf"), "psnr": 0.0, "max_diff": 0.0}
 
         # Compute absolute difference
         diff = np.abs(arr1 - arr2)
 
         # Compute metrics
-        mse = np.mean(diff ** 2)
+        mse = np.mean(diff**2)
         max_diff = np.max(diff)
 
-        psnr = float('inf') if mse == 0 else 20 * math.log10(255.0) - 10 * math.log10(mse)
+        psnr = (
+            float("inf") if mse == 0 else 20 * math.log10(255.0) - 10 * math.log10(mse)
+        )
 
         # Create heatmap (scale to 0-255)
         if max_diff > 0:
@@ -119,25 +125,17 @@ class VisualDiff:
         heatmap_colored = np.zeros((*heatmap_data.shape, 3), dtype=np.uint8)
         heatmap_colored[:, :, 0] = heatmap_data  # Red channel
 
-        heatmap_img = Image.fromarray(heatmap_colored, 'RGB')
+        heatmap_img = Image.fromarray(heatmap_colored, "RGB")
 
         # Add label
         draw = ImageDraw.Draw(heatmap_img)
-        draw.text((5, 5), f"{label1} vs {label2}", fill='white')
+        draw.text((5, 5), f"{label1} vs {label2}", fill="white")
 
-        metrics = {
-            'mse': float(mse),
-            'psnr': float(psnr),
-            'max_diff': float(max_diff)
-        }
+        metrics = {"mse": float(mse), "psnr": float(psnr), "max_diff": float(max_diff)}
 
         return heatmap_img, metrics
 
-    def analyze_all_pairs(
-        self,
-        shaper: str,
-        text: str
-    ) -> Optional[Dict[str, Any]]:
+    def analyze_all_pairs(self, shaper: str, text: str) -> Optional[Dict[str, Any]]:
         """Analyze all renderer pairs for a shaper/text combination."""
         renders = self.find_renders(shaper, text)
 
@@ -151,7 +149,7 @@ class VisualDiff:
         labels = []
         for renderer, path in renders:
             try:
-                img = Image.open(path).convert('RGB')
+                img = Image.open(path).convert("RGB")
                 images.append(img)
                 labels.append(renderer)
             except Exception as e:
@@ -180,11 +178,11 @@ class VisualDiff:
                 )
 
                 comparison = {
-                    'renderer1': label1,
-                    'renderer2': label2,
-                    'mse': metrics['mse'],
-                    'psnr': metrics['psnr'],
-                    'max_diff': metrics['max_diff']
+                    "renderer1": label1,
+                    "renderer2": label2,
+                    "mse": metrics["mse"],
+                    "psnr": metrics["psnr"],
+                    "max_diff": metrics["max_diff"],
                 }
 
                 comparisons.append(comparison)
@@ -196,7 +194,9 @@ class VisualDiff:
                 else:
                     psnr_str = f"{psnr:.2f} dB"
 
-                print(f"   {label1} vs {label2}: MSE={mse:.2f}, PSNR={psnr_str}, MaxDiff={metrics['max_diff']:.1f}")
+                print(
+                    f"   {label1} vs {label2}: MSE={mse:.2f}, PSNR={psnr_str}, MaxDiff={metrics['max_diff']:.1f}"
+                )
 
         # Save heatmaps
         for pair_label, heatmap in heatmaps:
@@ -204,17 +204,10 @@ class VisualDiff:
             heatmap.save(heatmap_path)
             print(f"   ✅ Saved heatmap: {heatmap_path.name}")
 
-        return {
-            'shaper': shaper,
-            'text': text,
-            'comparisons': comparisons
-        }
+        return {"shaper": shaper, "text": text, "comparisons": comparisons}
 
     def create_comparison(
-        self,
-        shaper: str,
-        text: str,
-        output_path: Optional[Path] = None
+        self, shaper: str, text: str, output_path: Optional[Path] = None
     ) -> Optional[Path]:
         """Create side-by-side comparison of all renderers for given shaper/text."""
         renders = self.find_renders(shaper, text)
@@ -231,7 +224,7 @@ class VisualDiff:
         labels = []
         for renderer, path in renders:
             try:
-                img = Image.open(path).convert('RGB')
+                img = Image.open(path).convert("RGB")
                 images.append(img)
                 labels.append(renderer)
             except Exception as e:
@@ -256,7 +249,7 @@ class VisualDiff:
         canvas_height = (img_height + label_height + padding) * rows + padding
 
         # Create canvas with white background
-        canvas = Image.new('RGB', (canvas_width, canvas_height), 'white')
+        canvas = Image.new("RGB", (canvas_width, canvas_height), "white")
         draw = ImageDraw.Draw(canvas)
 
         # Place images in grid
@@ -273,18 +266,18 @@ class VisualDiff:
             # Draw label
             label_text = f"{label} ({img.width}×{img.height})"
             # Use default font (pillow built-in)
-            draw.text((x, y), label_text, fill='black')
+            draw.text((x, y), label_text, fill="black")
 
             # Draw border around image
             draw.rectangle(
                 [x, y + label_height, x + img.width, y + label_height + img.height],
-                outline='gray',
-                width=1
+                outline="gray",
+                width=1,
             )
 
         # Add title
         title = f"Comparison: {shaper} shaper, {text} text"
-        draw.text((padding, 5), title, fill='black')
+        draw.text((padding, 5), title, fill="black")
 
         # Save comparison
         if output_path is None:
@@ -301,7 +294,7 @@ class VisualDiff:
         combinations = set()
 
         for f in all_files:
-            parts = f.stem.split('-')
+            parts = f.stem.split("-")
             if len(parts) >= 4:
                 shaper = parts[1]
                 text = parts[3]
@@ -327,7 +320,7 @@ class VisualDiff:
         combinations = set()
 
         for f in all_files:
-            parts = f.stem.split('-')
+            parts = f.stem.split("-")
             if len(parts) >= 4:
                 shaper = parts[1]
                 text = parts[3]
@@ -344,17 +337,14 @@ class VisualDiff:
 
         # Save JSON report
         report_path = self.output_dir / "pixel_diff_analysis.json"
-        with open(report_path, 'w') as f:
+        with open(report_path, "w") as f:
             json.dump(all_results, f, indent=2)
 
         print("\n" + "=" * 80)
         print(f"✅ Analyzed {len(all_results)} combinations")
         print(f"✅ Saved analysis report to: {report_path}")
 
-        return {
-            'total_combinations': len(all_results),
-            'results': all_results
-        }
+        return {"total_combinations": len(all_results), "results": all_results}
 
 
 def main():
@@ -365,24 +355,20 @@ def main():
         description="Visual diff tool for Typf renders with pixel-level analysis"
     )
     parser.add_argument(
-        "--shaper",
-        help="Specific shaper to compare (e.g., harfbuzz)",
-        default=None
+        "--shaper", help="Specific shaper to compare (e.g., harfbuzz)", default=None
     )
     parser.add_argument(
-        "--text",
-        help="Specific text to compare (e.g., latn, arab, mixd)",
-        default=None
+        "--text", help="Specific text to compare (e.g., latn, arab, mixd)", default=None
     )
     parser.add_argument(
         "--all",
         action="store_true",
-        help="Create comparisons for all shaper/text combinations"
+        help="Create comparisons for all shaper/text combinations",
     )
     parser.add_argument(
         "--analyze",
         action="store_true",
-        help="Compute pixel-level metrics (MSE, PSNR) and create diff heatmaps"
+        help="Compute pixel-level metrics (MSE, PSNR) and create diff heatmaps",
     )
 
     args = parser.parse_args()

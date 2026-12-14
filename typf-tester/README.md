@@ -53,6 +53,7 @@ python typfme.py info
 ```
 
 Output:
+
 - Typf version
 - Available shaping/rendering backends
 - Test fonts with sizes
@@ -77,9 +78,11 @@ python typfme.py render --backend=harfbuzz
 ```
 
 Output files are saved to `typf-tester/output/` with naming pattern:
+
 - `render-{shaper}-{renderer}-{text_name}.{format}`
 
 Example:
+
 - `render-harfbuzz-opixa-simple_latin.png`
 - `render-none-opixa-arabic.svg`
 
@@ -92,6 +95,7 @@ python typfme.py compare
 ```
 
 Outputs both PNG and SVG for visual comparison:
+
 - `compare-{shaper}-{renderer}.png`
 - `compare-{shaper}-{renderer}.svg`
 
@@ -111,6 +115,7 @@ python typfme.py bench --detailed=True
 ```
 
 Benchmark Results:
+
 - Average time per operation (ms)
 - Operations per second
 - Success rate
@@ -130,6 +135,7 @@ The benchmark tool automatically detects performance regressions:
 - JSON report contains `regressions` array with detailed metrics
 
 Example regression warning:
+
 ```
 ⚠️  PERFORMANCE REGRESSIONS DETECTED (>10% slowdown)
   coretext + skia    mixd    32px
@@ -143,22 +149,22 @@ This helps catch accidental performance degradations during development.
 
 The tool includes diverse sample texts for comprehensive testing:
 
-| Text Name       | Content                                  | Purpose                      |
-|-----------------|------------------------------------------|------------------------------|
-| simple_latin    | The quick brown fox jumps over the lazy dog. | Basic Latin text    |
-| complex_latin   | AVAST Wallflower Efficiency              | Kerning & ligatures          |
-| arabic          | مرحبا بك في العالم                      | RTL, complex shaping         |
-| mixed           | Hello, مرحبا, 你好!                      | Mixed scripts                |
-| numbers         | 0123456789                               | Numeric glyphs               |
-| punctuation     | !@#$%^&*()_+-=[]{}...                    | Special characters           |
+| Text Name     | Content                                      | Purpose              |
+| ------------- | -------------------------------------------- | -------------------- |
+| simple_latin  | The quick brown fox jumps over the lazy dog. | Basic Latin text     |
+| complex_latin | AVAST Wallflower Efficiency                  | Kerning & ligatures  |
+| arabic        | مرحبا بك في العالم                           | RTL, complex shaping |
+| mixed         | Hello, مرحبا, 你好!                          | Mixed scripts        |
+| numbers       | 0123456789                                   | Numeric glyphs       |
+| punctuation   | !@#$%^&\*()\_+-=[]{}...                      | Special characters   |
 
 ## Test Fonts
 
 Three fonts are included for testing:
 
 1. **Kalnia** (`Kalnia[wdth,wght].ttf`) - Variable font with width and weight axes
-2. **Noto Sans** (`NotoSans-Regular.ttf`) - Standard Latin font
-3. **Noto Naskh Arabic** (`NotoNaskhArabic-Regular.ttf`) - Arabic script support
+1. **Noto Sans** (`NotoSans-Regular.ttf`) - Standard Latin font
+1. **Noto Naskh Arabic** (`NotoNaskhArabic-Regular.ttf`) - Arabic script support
 
 ## Available Backends
 
@@ -243,17 +249,18 @@ cat output/benchmark_report.json | jq '.backends[] | select(.success==true) | {b
 
 Typical performance on modern hardware:
 
-| Operation              | Target Time    | Notes                          |
-|------------------------|----------------|--------------------------------|
-| Simple Latin (48px)    | < 10ms         | Basic shaping, minimal glyphs  |
-| Complex Arabic (48px)  | < 50ms         | Complex shaping, RTL           |
-| Large text (128px)     | < 100ms        | High resolution rendering      |
+| Operation             | Target Time | Notes                         |
+| --------------------- | ----------- | ----------------------------- |
+| Simple Latin (48px)   | < 10ms      | Basic shaping, minimal glyphs |
+| Complex Arabic (48px) | < 50ms      | Complex shaping, RTL          |
+| Large text (128px)    | < 100ms     | High resolution rendering     |
 
 ### Real Benchmark Results
 
 From comprehensive testing on macOS (M-series):
 
 **Backend Performance (48px, 100 iterations):**
+
 ```
 Backend           Avg Time (ms)   Ops/sec   Success
 -------------------------------------------------
@@ -262,6 +269,7 @@ NONE + OPIXA          1.116         2,413     100%
 ```
 
 **Performance by Text Type:**
+
 ```
 Text Type        Avg Time (ms)   Ops/sec   Notes
 -------------------------------------------------
@@ -270,11 +278,13 @@ simple (27 chars)    1.51         1,647     Typical
 ```
 
 **Shaping vs Rendering Breakdown:**
+
 - Shaping: ~30-47µs (3% of total time)
 - Rendering: ~1122µs (97% of total time)
 - **Bottleneck:** Rendering is 37x slower than shaping
 
 **Font Size Scaling:**
+
 ```
 Size    Render Time   Scaling Factor
 -------------------------------------
@@ -285,6 +295,7 @@ Size    Render Time   Scaling Factor
 ```
 
 For detailed performance analysis and optimization strategies, see:
+
 - `../docs/PERFORMANCE.md` - Comprehensive optimization guide
 - `output/benchmark_summary.md` - Latest benchmark results
 - `output/benchmark_report.json` - Detailed performance data
@@ -302,12 +313,14 @@ python typf-tester/compare_performance.py
 ```
 
 **Features:**
+
 - Groups benchmark data by renderer
 - Generates ASCII comparison table showing avg time and ops/sec
 - Creates visual bar chart for relative performance
 - Identifies fastest/slowest renderers automatically
 
 **Example Output:**
+
 ```
 RENDERER PERFORMANCE COMPARISON
 ========================================
@@ -332,12 +345,14 @@ python typf-tester/compare_quality.py
 ```
 
 **Metrics Analyzed:**
+
 - **Coverage**: Percentage of non-white pixels (ink density)
 - **Anti-aliasing**: Number of unique gray levels (0-255)
 - **Smoothness**: Ratio of gray pixels to black pixels
 - **File Size**: PNG compression efficiency
 
 **Example Output:**
+
 ```
 QUALITY INSIGHTS
 ========================================
@@ -367,6 +382,7 @@ python typf-tester/bench_svg.py
 ```
 
 **Features:**
+
 - 500 iterations per test for statistical significance
 - Tests all renderers (CoreGraphics, Opixa, Skia, Zeno)
 - Compares speed and file size trade-offs
@@ -375,6 +391,7 @@ python typf-tester/bench_svg.py
 **Key Finding**: **SVG is 23.3x faster than PNG on average!**
 
 **Example Output:**
+
 ```
 PERFORMANCE COMPARISON: SVG vs PNG
 ========================================================================
@@ -399,6 +416,7 @@ SUMMARY
 ```
 
 **Use Cases:**
+
 - **For Speed**: Use SVG for previews, interactive rendering
 - **For Quality**: Use PNG for final output, print
 - **For Scalability**: Use SVG for responsive designs
@@ -418,12 +436,14 @@ python typf-tester/visual_diff.py --all
 ```
 
 **Features:**
+
 - 2-column grid layout showing all renderers side-by-side
 - Labels with renderer name and image dimensions
 - Automatic border and spacing
 - Output: `diff-{shaper}-{text}.png` files
 
 **Example Output:**
+
 ```
 diff-harfbuzz-latn.png:
 ┌─────────────────────────────────────────┐
@@ -448,6 +468,7 @@ python typf-tester/visual_diff.py --analyze
 ```
 
 **Features:**
+
 - **MSE (Mean Squared Error)** - Average squared pixel difference (lower = more similar)
 - **PSNR (Peak Signal-to-Noise Ratio)** - Quality metric in dB (higher = better, ∞ = identical)
 - **Max Diff** - Maximum pixel difference (0-255 range)
@@ -455,6 +476,7 @@ python typf-tester/visual_diff.py --analyze
 - **JSON Report** - Machine-readable analysis at `output/pixel_diff_analysis.json`
 
 **Example Output:**
+
 ```
 🔬 Analyzing pixel differences for harfbuzz + latn
    coregraphics vs opixa: MSE=3324.73, PSNR=12.91 dB, MaxDiff=255.0
@@ -465,12 +487,14 @@ python typf-tester/visual_diff.py --analyze
 ```
 
 **Interpreting Metrics:**
+
 - **PSNR > 30 dB**: Excellent similarity (minor differences)
 - **PSNR 20-30 dB**: Good similarity (visible differences)
 - **PSNR 10-20 dB**: Moderate similarity (significant differences)
 - **PSNR < 10 dB**: Poor similarity (major differences)
 
 **Use Cases:**
+
 - Quantify rendering differences between backends
 - Track quality regressions across versions
 - Identify which renderer pairs are most/least similar
@@ -490,16 +514,19 @@ python typf-tester/linra_report.py
 ```
 
 **Outputs:**
+
 - `output/linra_analysis.md` - Human-readable markdown report
 - `output/linra_analysis.json` - Machine-readable data for further processing
 
 **Report Sections:**
+
 1. **Performance Benchmarks** - Fastest configurations, ops/sec, timing data
-2. **Visual Quality Analysis** - PSNR similarity matrix, most/least similar pairs
-3. **Image Quality Metrics** - Coverage, anti-aliasing levels, file sizes by renderer
-4. **Recommendations** - Best choices for performance, consistency, and quality
+1. **Visual Quality Analysis** - PSNR similarity matrix, most/least similar pairs
+1. **Image Quality Metrics** - Coverage, anti-aliasing levels, file sizes by renderer
+1. **Recommendations** - Best choices for performance, consistency, and quality
 
 **Use Cases:**
+
 - Get overview of all backend performance and quality trade-offs
 - Compare multiple metrics in single document
 - Track changes across development iterations
@@ -508,7 +535,7 @@ python typf-tester/linra_report.py
 
 **Requirements:** `pip install pillow numpy`
 
----
+______________________________________________________________________
 
 ## Troubleshooting
 
@@ -563,7 +590,7 @@ self.sample_texts = {
 ### Adding New Fonts
 
 1. Copy font to `typf-tester/fonts/`
-2. Add to `self.fonts` dictionary in `typfme.py`:
+1. Add to `self.fonts` dictionary in `typfme.py`:
 
 ```python
 self.fonts = {
@@ -609,9 +636,10 @@ Apache-2.0
 ## Support
 
 For issues or questions:
+
 - File an issue on GitHub
 - Contact FontLab: https://www.fontlab.org/
 
----
+______________________________________________________________________
 
 Community project by FontLab https://www.fontlab.org/

@@ -198,14 +198,14 @@ zeno_renderer = typf.Typf(renderer="zeno")
 
 ### Backend Recommendations
 
-| Use Case | Shaper | Renderer |
-|----------|--------|----------|
-| Web graphics | harfbuzz | skia |
-| Print production | icu-harfbuzz | zeno |
-| Simple text | none | opixa |
-| macOS apps | coretext | coregraphics |
-| Windows apps | directwrite | directwrite |
-| Cross-platform | harfbuzz | opixa |
+| Use Case         | Shaper       | Renderer     |
+| ---------------- | ------------ | ------------ |
+| Web graphics     | harfbuzz     | skia         |
+| Print production | icu-harfbuzz | zeno         |
+| Simple text      | none         | opixa        |
+| macOS apps       | coretext     | coregraphics |
+| Windows apps     | directwrite  | directwrite  |
+| Cross-platform   | harfbuzz     | opixa        |
 
 ## Color and Formatting
 
@@ -533,6 +533,6 @@ def benchmark_render():
     print(f"Average render time: {avg_time:.3f}s")
 ```
 
----
+______________________________________________________________________
 
 The Python API provides the same performance as Rust while integrating seamlessly with Python's ecosystem. Use NumPy for image processing, async for concurrent work, and your favorite web framework for serving rendered text.

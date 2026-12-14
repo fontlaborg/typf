@@ -1,4 +1,5 @@
 <!-- this_file: WORK.md -->
+
 # Release 5.1.0 preparation
 
 Date: 2026-10-15. Work remains local until the release controller verifies and publishes.
@@ -53,7 +54,7 @@ Fresh local verification: 557 Rust tests pass, 18 ignored; workspace all-target/
 - Added a runtime-platform regression for CoreText/CoreGraphics availability. The installed-wheel smoke also exercises their real-font render on macOS and requires their rejection on other platforms.
 - Fresh local Mac ABI3 wheel: 29 Python tests pass, plus pinned-font portable/native smoke. Workspace all-target/all-feature clippy, targeted opixa tests, generic x64 Linux opixa clippy, release helper tests, lock checks and formatting pass.
 
----
+______________________________________________________________________
 
 # Current Work Session
 

@@ -2,10 +2,10 @@
 
 ## Supported Versions
 
-| Version | Supported          | Notes |
-| ------- | ------------------ | ----- |
+| Version | Supported          | Notes                         |
+| ------- | ------------------ | ----------------------------- |
 | 2.0.x   | :white_check_mark: | Current version, full support |
-| 1.x.x   | :x:                | End of life, no updates |
+| 1.x.x   | :x:                | End of life, no updates       |
 
 Security fixes go to current minor version only. Run the latest stable release.
 
@@ -16,11 +16,11 @@ Don't report security issues in public GitHub issues.
 Email **security@fontlab.com** with:
 
 1. Vulnerability type (buffer overflow, code injection, DoS)
-2. Affected component (shaping backend, renderer, font loader)
-3. Steps to reproduce
-4. Proof of concept code (if available)
-5. Potential impact
-6. Suggested fix (if you have one)
+1. Affected component (shaping backend, renderer, font loader)
+1. Steps to reproduce
+1. Proof of concept code (if available)
+1. Potential impact
+1. Suggested fix (if you have one)
 
 ### Timeline
 
@@ -34,10 +34,10 @@ Email **security@fontlab.com** with:
 We coordinate disclosure:
 
 1. Acknowledge within 48 hours
-2. Investigate and assess within 1 week
-3. Work on fix with updates
-4. Coordinate disclosure timing with you
-5. Credit you (unless you prefer anonymity)
+1. Investigate and assess within 1 week
+1. Work on fix with updates
+1. Coordinate disclosure timing with you
+1. Credit you (unless you prefer anonymity)
 
 Allow 90 days to fix before public disclosure.
 
@@ -48,12 +48,14 @@ Allow 90 days to fix before public disclosure.
 Malformed font files can cause crashes, hangs, or memory corruption.
 
 **How we protect**:
+
 - Font parsing uses tested libraries (`read-fonts`, `skrifa`)
 - Bounds checking on all array accesses
 - Fuzzing with `cargo-fuzz` on font loading paths
 - Memory-safe Rust prevents buffer overflows
 
 **What you should do**:
+
 - Only load fonts from trusted sources
 - Validate font files before loading in production
 - Use sandboxing when processing user-uploaded fonts
@@ -63,12 +65,14 @@ Malformed font files can cause crashes, hangs, or memory corruption.
 Malicious text input can cause denial of service or exploit Unicode edge cases.
 
 **How we protect**:
+
 - Unicode normalization (NFC) before processing
 - Input length limits enforced
 - Timeout protection for complex script shaping
 - Stack overflow protection via tail recursion elimination
 
 **What you should do**:
+
 - Sanitize user input before rendering
 - Implement rate limiting for text rendering endpoints
 - Set maximum text length for user-provided content
@@ -78,12 +82,14 @@ Malicious text input can cause denial of service or exploit Unicode edge cases.
 Risk: Memory corruption, use-after-free, data races.
 
 **How we protect**:
+
 - Rust's ownership system prevents most memory safety issues
 - All `unsafe` code is documented and audited
 - Thread-safe data structures (`Arc`, `DashMap`) for concurrency
 - Miri testing for unsafe code validation
 
 **Unsafe code audit**:
+
 ```bash
 # Find all unsafe blocks
 rg "unsafe" --type rust --stats
@@ -97,12 +103,14 @@ rg "unsafe" --type rust --stats
 Risk: Vulnerabilities in third-party dependencies.
 
 **How we protect**:
+
 - `cargo-audit` runs in CI on every commit
 - `cargo-deny` checks for vulnerable, unmaintained, or banned dependencies
 - Minimal dependency tree (prefer std library)
 - Security advisories monitored via RustSec
 
 **Dependency auditing**:
+
 ```bash
 # Check for known vulnerabilities
 cargo audit
@@ -119,12 +127,14 @@ cargo tree --depth 1
 Risk: Incorrect SIMD usage can cause UB or crashes on unsupported CPUs.
 
 **How we protect**:
+
 - Runtime CPU feature detection (no assumptions)
 - Scalar fallbacks for all SIMD code
 - Alignment guarantees for SIMD loads/stores
 - SIMD code gated by `#[target_feature]`
 
 **Example safe SIMD usage**:
+
 ```rust
 #[target_feature(enable = "avx2")]
 unsafe fn blend_avx2(src: &[u8], dst: &mut [u8]) {
@@ -146,12 +156,14 @@ if is_x86_feature_detected!("avx2") {
 Risk: Integer overflows in size calculations can lead to buffer overruns.
 
 **How we protect**:
+
 - Debug builds have overflow checks enabled
 - Checked arithmetic in critical paths
 - Saturating operations where appropriate
 - Fuzzing for edge cases
 
 **Example safe arithmetic**:
+
 ```rust
 // Instead of: let size = width * height;
 let size = width.checked_mul(height)
@@ -163,12 +175,14 @@ let size = width.checked_mul(height)
 Risk: Malicious input can cause excessive memory or CPU usage.
 
 **How we protect**:
+
 - Cache size limits (configurable)
 - Timeouts for long-running operations
 - Memory pool bounds
 - LRU eviction prevents unbounded growth
 
 **What you should do**:
+
 ```rust
 use typf::CacheConfig;
 
@@ -187,6 +201,7 @@ let typf = Typf::with_config(config);
 Risk: Platform APIs (CoreText, DirectWrite) may have security issues.
 
 **How we protect**:
+
 - Minimal surface area (only use required APIs)
 - Error handling for all platform calls
 - No elevated privileges required
@@ -197,12 +212,14 @@ Risk: Platform APIs (CoreText, DirectWrite) may have security issues.
 Risk: Incorrect FFI can cause crashes or undefined behavior.
 
 **How we protect**:
+
 - PyO3 provides memory-safe FFI abstractions
 - All panics are caught at FFI boundary
 - GIL management prevents data races
 - Input validation on all FFI entry points
 
 **Example panic safety**:
+
 ```rust
 #[pyfunction]
 fn render_text(text: &str) -> PyResult<Vec<u8>> {
@@ -220,6 +237,7 @@ fn render_text(text: &str) -> PyResult<Vec<u8>> {
 Risk: WASM builds may have different security characteristics.
 
 **How we protect**:
+
 - No file system access in WASM builds
 - No network access
 - Memory limits enforced by runtime
@@ -228,15 +246,19 @@ Risk: WASM builds may have different security characteristics.
 ## Security Limitations
 
 1. **No sandboxing**: Typf runs in the same process as the caller
+
    - Use OS-level sandboxing for untrusted input
 
-2. **No font signature verification**: We don't verify font authenticity
+1. **No font signature verification**: We don't verify font authenticity
+
    - Implement your own signature checking
 
-3. **Limited DoS protection**: Complex text can be slow
+1. **Limited DoS protection**: Complex text can be slow
+
    - Implement timeouts and rate limiting
 
-4. **Cache poisoning**: Shared caches can be poisoned with malicious entries
+1. **Cache poisoning**: Shared caches can be poisoned with malicious entries
+
    - Use separate cache instances for untrusted input
 
 ## Security Best Practices
@@ -434,13 +456,13 @@ let typf = Typf::with_config(config);
 ## Incident Response
 
 1. **Assess severity** (Critical, High, Medium, Low)
-2. **Develop fix** (private branch, no public discussion)
-3. **Test thoroughly** (including regression tests)
-4. **Coordinate disclosure** with reporter and users
-5. **Release patch** (expedited release process)
-6. **Publish advisory** (GitHub Security Advisories)
-7. **Notify users** (release notes, email, social media)
-8. **Post-mortem** (how did this happen? how can we prevent it?)
+1. **Develop fix** (private branch, no public discussion)
+1. **Test thoroughly** (including regression tests)
+1. **Coordinate disclosure** with reporter and users
+1. **Release patch** (expedited release process)
+1. **Publish advisory** (GitHub Security Advisories)
+1. **Notify users** (release notes, email, social media)
+1. **Post-mortem** (how did this happen? how can we prevent it?)
 
 ## Contact
 
@@ -459,7 +481,7 @@ We credit security researchers who help keep Typf safe in:
 
 Thanks for helping keep Typf secure!
 
----
+______________________________________________________________________
 
 *Last Updated: 2025-11-18*
 *Security Policy Version: 1.0*

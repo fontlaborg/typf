@@ -8,24 +8,24 @@ The integration of `typf` with external high-performance Rust and Python librari
 
 The modern Rust ecosystem favors decoupled components, validating the modular architecture of `typf`.
 
-| Ecosystem Component | Role / Package | Data Requirement | Typf Integration Focus |
-| :--- | :--- | :--- | :--- |
-| **Shaping Core** | HarfRust, Allsorts, Swash::Shape | Sequence of positioned glyphs, cluster IDs | Standardized Intermediate Data Structure (SIDS) |
-| **High-Level Layout** | Cosmic Text | Consume shaped glyph structs (`ShapeGlyph`) | Idiomatic conversion (`From`/`Into` traits) |
-| **Low-Level Glyphs** | Ab Glyf | Glyph references, positional offsets (`point`) | Seamless conversion from SIDS |
-| **GPU Rendering** | Egui, Iced, Wgpu | Structured vertex buffers (`RenderMesh`) | Zero-copy vertex generation (`GpuRenderer`) |
-| **Vector Tessellation** | Pathfinder, Lyon | Raw vector geometry/path operations | Geometry generation capability in Stage 5 |
-| **Font Parsing** | Ttf-parser, Swash::Scale | Raw font binary data, glyph outlines | Raw buffer access (`FontRef::as_bytes`) |
+| Ecosystem Component     | Role / Package                   | Data Requirement                               | Typf Integration Focus                          |
+| :---------------------- | :------------------------------- | :--------------------------------------------- | :---------------------------------------------- |
+| **Shaping Core**        | HarfRust, Allsorts, Swash::Shape | Sequence of positioned glyphs, cluster IDs     | Standardized Intermediate Data Structure (SIDS) |
+| **High-Level Layout**   | Cosmic Text                      | Consume shaped glyph structs (`ShapeGlyph`)    | Idiomatic conversion (`From`/`Into` traits)     |
+| **Low-Level Glyphs**    | Ab Glyf                          | Glyph references, positional offsets (`point`) | Seamless conversion from SIDS                   |
+| **GPU Rendering**       | Egui, Iced, Wgpu                 | Structured vertex buffers (`RenderMesh`)       | Zero-copy vertex generation (`GpuRenderer`)     |
+| **Vector Tessellation** | Pathfinder, Lyon                 | Raw vector geometry/path operations            | Geometry generation capability in Stage 5       |
+| **Font Parsing**        | Ttf-parser, Swash::Scale         | Raw font binary data, glyph outlines           | Raw buffer access (`FontRef::as_bytes`)         |
 
 ### B. Python FFI and Document Generation
 
 Python integration relies on using Foreign Function Interface (FFI) for maximum efficiency, avoiding serialization overhead by using memory views.
 
-| Python Target | Role / Package | Data Requirement | Typf Integration Focus |
-| :--- | :--- | :--- | :--- |
-| **Drawing/Layout** | Pycairo, Pango | C-compatible `cairo_glyph_t` structure (index, x, y doubles) | Zero-copy NumPy view via `#[repr(C)]` FFI structure |
-| **Document Generation** | ReportLab | Sequential vector path commands (low-level drawing API) | Primitive path dictionary export |
-| **Font Inspection** | FontTools | Font metadata (metrics, tables, axis settings) | Idiomatic dictionary/list metadata exposure |
+| Python Target           | Role / Package | Data Requirement                                             | Typf Integration Focus                              |
+| :---------------------- | :------------- | :----------------------------------------------------------- | :-------------------------------------------------- |
+| **Drawing/Layout**      | Pycairo, Pango | C-compatible `cairo_glyph_t` structure (index, x, y doubles) | Zero-copy NumPy view via `#[repr(C)]` FFI structure |
+| **Document Generation** | ReportLab      | Sequential vector path commands (low-level drawing API)      | Primitive path dictionary export                    |
+| **Font Inspection**     | FontTools      | Font metadata (metrics, tables, axis settings)               | Idiomatic dictionary/list metadata exposure         |
 
 ## 2. API Extension Proposal: Rust Core (`typf-core`)
 
@@ -35,36 +35,39 @@ The key amendments ensure `typf` operates as a source of high-quality typographi
 
 To ensure interoperability, the output of Stage 4 (Shaping) must adhere to a standardized data model reflecting the HarfBuzz specification.
 
-1.  **Define the Standardized Intermediate Data Structure (SIDS)**: The structure `typf::PositionedGlyph` is the canonical output. This structure **MUST** contain the glyph index (`glyph_id: u32`), the final calculated position offset (`position: Vector2D<f32>`), the horizontal advance (`advance: f32`), and the cluster index (`cluster_id: u32`).
-2.  **Mandate Seamless Conversion**: The `typf-core` crate **MUST** implement the `From` and `Into` traits for `typf::PositionedGlyph` to allow seamless conversion to target library primitives, such as `ab_glyph::Glyph` (which needs scale and position components) and `cosmic_text::ShapeGlyph` (which uses cluster IDs).
+1. **Define the Standardized Intermediate Data Structure (SIDS)**: The structure `typf::PositionedGlyph` is the canonical output. This structure **MUST** contain the glyph index (`glyph_id: u32`), the final calculated position offset (`position: Vector2D<f32>`), the horizontal advance (`advance: f32`), and the cluster index (`cluster_id: u32`).
+1. **Mandate Seamless Conversion**: The `typf-core` crate **MUST** implement the `From` and `Into` traits for `typf::PositionedGlyph` to allow seamless conversion to target library primitives, such as `ab_glyph::Glyph` (which needs scale and position components) and `cosmic_text::ShapeGlyph` (which uses cluster IDs).
 
 ### B. Extending Rendering for Geometry (Stage 5)
 
 The base `typf::Renderer` trait is not sufficient for modern GPU pipelines that require meshes or raw vector paths, necessitating extension.
 
-1.  **Introduce `GpuRenderer` Trait**: A specialized sibling trait, `GpuRenderer`, is required to handle vertex and geometry data generation.
-2.  **Define Mesh Output**: The `GpuRenderer` **MUST** define methods for generating a `RenderMesh` composed of vertices intended for GPU upload. The core performance requirement is that the vertex structure (`RenderMesh::Vertex`) is **zero-copy compliant**. This is achieved by adhering to the C ABI layout (`#[repr(C)]`) and implementing `zerocopy` marker traits, specifically `FromBytes` and `KnownLayout`. This guarantees direct and maximally efficient upload to GPU buffers via libraries like `wgpu`.
-3.  **Define Vector Path Output**: The trait **SHOULD** also include methods capable of yielding raw vector data (iterable path operations) suitable for external tessellation libraries.
+1. **Introduce `GpuRenderer` Trait**: A specialized sibling trait, `GpuRenderer`, is required to handle vertex and geometry data generation.
+1. **Define Mesh Output**: The `GpuRenderer` **MUST** define methods for generating a `RenderMesh` composed of vertices intended for GPU upload. The core performance requirement is that the vertex structure (`RenderMesh::Vertex`) is **zero-copy compliant**. This is achieved by adhering to the C ABI layout (`#[repr(C)]`) and implementing `zerocopy` marker traits, specifically `FromBytes` and `KnownLayout`. This guarantees direct and maximally efficient upload to GPU buffers via libraries like `wgpu`.
+1. **Define Vector Path Output**: The trait **SHOULD** also include methods capable of yielding raw vector data (iterable path operations) suitable for external tessellation libraries.
 
 ### C. Refining Font Access (Stage 3)
 
 The `typf::FontRef` trait **MUST** be amended to allow external libraries that perform low-level font operations to access the original data without copying it.
 
-*   The trait **MUST** include `fn as_bytes(&self) -> &[u8]` to provide a slice reference to the raw font binary data. This is essential for zero-copy integration with crates like `swash::FontRef`.
+- The trait **MUST** include `fn as_bytes(&self) -> &[u8]` to provide a slice reference to the raw font binary data. This is essential for zero-copy integration with crates like `swash::FontRef`.
 
 ## 3. API Extension Proposal: Python Bindings (`typfpy`)
 
 The strategy focuses on high-throughput data exchange via memory views exposed through the Python FFI boundary.
 
-1.  **FFI Glyph Data Bridge (Stage 4)**: To interface with C libraries like Pycairo, a memory layout compatible with `cairo_glyph_t` (which requires a glyph index and double-precision x/y offsets) must be guaranteed.
-    *   The `typfpy` bindings **MUST** include a Python method, `get_cairo_glyphs_view(text)`, which converts the Rust `typf::PositionedGlyph` into an array of `#[repr(C)]` Rust structures (`CairoGlyph`).
-    *   This method returns a NumPy `ndarray` view of this Rust-owned memory via `PyArray::borrow_from_array`, enabling near-zero-copy transfer to Python consumers like Pycairo.
+1. **FFI Glyph Data Bridge (Stage 4)**: To interface with C libraries like Pycairo, a memory layout compatible with `cairo_glyph_t` (which requires a glyph index and double-precision x/y offsets) must be guaranteed.
 
-2.  **Vector Path Export (Stage 5)**: To support vector-based document tools like ReportLab, a method is needed to serialize geometry.
-    *   Add `export_vector_paths_as_primitives(text)` to the `typfpy.Typf` class. This method exports the vector outlines generated in Stage 5 as an idiomatic Python list of dictionary primitives (e.g., `{'type': 'lineTo', 'x': 10.0, 'y': 20.0}`) for consumption by `reportlab.pdfgen.canvas`.
+   - The `typfpy` bindings **MUST** include a Python method, `get_cairo_glyphs_view(text)`, which converts the Rust `typf::PositionedGlyph` into an array of `#[repr(C)]` Rust structures (`CairoGlyph`).
+   - This method returns a NumPy `ndarray` view of this Rust-owned memory via `PyArray::borrow_from_array`, enabling near-zero-copy transfer to Python consumers like Pycairo.
 
-3.  **Metadata Access (Stage 3)**: To support font auditing via tools like `fontTools`, internal metadata must be exposed idiomatically.
-    *   Add `get_font_metrics(font_name)` to return complex font metadata (metrics, variations) as standard Python dictionaries or lists.
+1. **Vector Path Export (Stage 5)**: To support vector-based document tools like ReportLab, a method is needed to serialize geometry.
+
+   - Add `export_vector_paths_as_primitives(text)` to the `typfpy.Typf` class. This method exports the vector outlines generated in Stage 5 as an idiomatic Python list of dictionary primitives (e.g., `{'type': 'lineTo', 'x': 10.0, 'y': 20.0}`) for consumption by `reportlab.pdfgen.canvas`.
+
+1. **Metadata Access (Stage 3)**: To support font auditing via tools like `fontTools`, internal metadata must be exposed idiomatically.
+
+   - Add `get_font_metrics(font_name)` to return complex font metadata (metrics, variations) as standard Python dictionaries or lists.
 
 ## 4. Concrete Integration Recipes
 
@@ -172,7 +175,7 @@ ctx.write_to_png("cairo_output.png") #
 
 **Scope rule:** Convert vector outlines from Rust (Stage 5 geometry) into ReportLab's low-level drawing primitives for high-fidelity PDF output.
 
-```python
+````python
 import typfpy
 from reportlab.pdfgen import canvas
 
@@ -2816,3 +2819,4 @@ includes proposing necessary API amendments to my library to facilitate
 seamless interoperability, and drafting the comprehensive, step-by-step code
 recipes for all targeted Rust and Python applications.
 
+````

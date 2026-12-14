@@ -1,4 +1,5 @@
 <!-- this_file: DEPENDENCIES.md -->
+
 # Dependencies
 
 This project has a deliberately broad dependency surface because it targets multiple shaping/rendering backends across platforms. This document records the **major external dependencies** and why they exist.

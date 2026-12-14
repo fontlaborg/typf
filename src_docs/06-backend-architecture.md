@@ -39,6 +39,7 @@ pub trait Exporter: Send + Sync {
 ## Shaping Backends
 
 ### NoneShaper
+
 The simplest shaper. No shaping, just character-to-glyph mapping.
 
 ```rust
@@ -67,6 +68,7 @@ impl Shaper for NoneShaper {
 **Limitations:** No ligatures, no complex script support, no kerning.
 
 ### HarfBuzz Shaper
+
 Industry-standard text shaping.
 
 ```rust
@@ -98,6 +100,7 @@ impl Shaper for HarfBuzzShaper {
 **Features:** Full Unicode support, ligatures, kerning, complex scripts.
 
 ### CoreText Shaper
+
 macOS native shaping engine.
 
 ```rust
@@ -121,6 +124,7 @@ impl Shaper for CoreTextShaper {
 ## Rendering Backends
 
 ### Opixa Renderer
+
 Pure Rust rasterizer. No external dependencies.
 
 ```rust
@@ -156,6 +160,7 @@ impl Renderer for OpixaRenderer {
 **Features:** Anti-aliasing, subpixel rendering, parallel processing.
 
 ### Skia Renderer
+
 Cross-platform GPU-accelerated rendering.
 
 ```rust
@@ -195,6 +200,7 @@ impl Renderer for SkiaRenderer {
 **Features:** GPU rendering, complex effects, cross-platform.
 
 ### Vello Renderer
+
 Modern compute-centric GPU renderer using wgpu.
 
 ```rust
@@ -230,6 +236,7 @@ impl Renderer for VelloRenderer {
 **Limitation (current):** The vendored `vello_hybrid` renderer does not render bitmap/COLR glyph types yet, so color fonts may appear blank or monochrome. Prefer `vello-cpu` for color fonts until the vendored Vello version is updated (upstream added bitmap/COLR support in vello#937).
 
 ### Vello CPU Renderer
+
 Pure Rust CPU renderer using vello_cpu. No GPU required.
 
 ```rust
@@ -279,8 +286,8 @@ The project’s reference renderer is **linra-mac** (CoreText + CoreGraphics sin
 Renderers SHOULD become **metrics-first**:
 
 1. Compute **font metrics** at the requested size/variation location (`ascent`, `descent`, `line_gap`).
-2. Compute **actual glyph extents** for the shaped run (max above baseline, max below baseline) as a safety net.
-3. Allocate output so it contains both:
+1. Compute **actual glyph extents** for the shaped run (max above baseline, max below baseline) as a safety net.
+1. Allocate output so it contains both:
    - the font’s line box (`ascent/descent`), and
    - any glyphs that exceed the metrics (e.g. color glyph effects, extreme accents).
 
@@ -377,32 +384,32 @@ fn default_renderer() -> &'static str {
 
 Common combinations:
 
-| Use Case | Shaper | Renderer | Exporter | Performance |
-|----------|--------|----------|----------|-------------|
-| Fastest data | none | json | json | 25K ops/sec |
-| GPU high-throughput | harfbuzz | vello | png | 10K+ ops/sec |
-| Pure Rust quality | harfbuzz | vello-cpu | png | 3.5K ops/sec |
-| Complex scripts | harfbuzz | zeno | png | 3K ops/sec |
-| macOS best | mac | mac | png | 4K ops/sec |
-| Pure Rust minimal | harfbuzz | opixa | pnm | 2K ops/sec |
-| Web rendering | harfbuzz | skia | svg | 3.5K ops/sec |
-| Mobile apps | mac | skia | png | 4K ops/sec |
+| Use Case            | Shaper   | Renderer  | Exporter | Performance  |
+| ------------------- | -------- | --------- | -------- | ------------ |
+| Fastest data        | none     | json      | json     | 25K ops/sec  |
+| GPU high-throughput | harfbuzz | vello     | png      | 10K+ ops/sec |
+| Pure Rust quality   | harfbuzz | vello-cpu | png      | 3.5K ops/sec |
+| Complex scripts     | harfbuzz | zeno      | png      | 3K ops/sec   |
+| macOS best          | mac      | mac       | png      | 4K ops/sec   |
+| Pure Rust minimal   | harfbuzz | opixa     | pnm      | 2K ops/sec   |
+| Web rendering       | harfbuzz | skia      | svg      | 3.5K ops/sec |
+| Mobile apps         | mac      | skia      | png      | 4K ops/sec   |
 
 ## Performance Characteristics
 
-| Backend | Memory | Speed | Quality | Platform |
-|---------|--------|-------|---------|----------|
-| NoneShaper | Low | 25K ops/sec | Basic | All |
-| HarfBuzz | Medium | 4K ops/sec | High | All |
-| ICU-HarfBuzz | Medium | 3.5K ops/sec | High | All |
-| CoreText (mac) | Medium | 4.5K ops/sec | High | macOS only |
-| Opixa | Low | 2K ops/sec | Medium | All |
-| Skia | High | 3.5K ops/sec | High | All |
-| Zeno | Medium | 3K ops/sec | High | All |
-| Vello CPU | Medium | 3.5K ops/sec | High | All (pure Rust) |
-| Vello GPU | Medium | 10K+ ops/sec | High | GPU required |
-| CoreGraphics (mac) | High | 4K ops/sec | High | macOS only |
-| JSON | Low | 25K ops/sec | Data only | All |
+| Backend            | Memory | Speed        | Quality   | Platform        |
+| ------------------ | ------ | ------------ | --------- | --------------- |
+| NoneShaper         | Low    | 25K ops/sec  | Basic     | All             |
+| HarfBuzz           | Medium | 4K ops/sec   | High      | All             |
+| ICU-HarfBuzz       | Medium | 3.5K ops/sec | High      | All             |
+| CoreText (mac)     | Medium | 4.5K ops/sec | High      | macOS only      |
+| Opixa              | Low    | 2K ops/sec   | Medium    | All             |
+| Skia               | High   | 3.5K ops/sec | High      | All             |
+| Zeno               | Medium | 3K ops/sec   | High      | All             |
+| Vello CPU          | Medium | 3.5K ops/sec | High      | All (pure Rust) |
+| Vello GPU          | Medium | 10K+ ops/sec | High      | GPU required    |
+| CoreGraphics (mac) | High   | 4K ops/sec   | High      | macOS only      |
+| JSON               | Low    | 25K ops/sec  | Data only | All             |
 
 ## Adding New Backends
 
@@ -461,6 +468,6 @@ mod tests {
 }
 ```
 
----
+______________________________________________________________________
 
 Backends implement pipeline stages. Choose the right combination for your needs.

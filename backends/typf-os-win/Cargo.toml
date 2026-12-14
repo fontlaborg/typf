@@ -1,5 +1,16 @@
 [package]
-exclude = ["**/CLAUDE.md", "**/AGENTS.md", "**/WORK.md", "**/REVIEW.md", "**/TASKS.md", "**/.env", "**/.DS_Store", "**/__pycache__/**", "**/*.pyc", "**/*.log"]
+exclude = [
+  "**/CLAUDE.md",
+  "**/AGENTS.md",
+  "**/WORK.md",
+  "**/REVIEW.md",
+  "**/TASKS.md",
+  "**/.env",
+  "**/.DS_Store",
+  "**/__pycache__/**",
+  "**/*.pyc",
+  "**/*.log",
+]
 name = "typf-os-win"
 version.workspace = true
 rust-version.workspace = true
@@ -17,12 +28,12 @@ lru = { workspace = true }
 
 [target.'cfg(windows)'.dependencies]
 windows = { version = "0.58", features = [
-    "Foundation_Numerics",
-    "Win32_Foundation",
-    "Win32_Graphics_DirectWrite",
-    "Win32_Graphics_Direct2D",
-    "Win32_Graphics_Direct2D_Common",
-    "Win32_Graphics_Dxgi_Common",
-    "Win32_Graphics_Imaging",
-    "Win32_System_Com",
+  "Foundation_Numerics",
+  "Win32_Foundation",
+  "Win32_Graphics_DirectWrite",
+  "Win32_Graphics_Direct2D",
+  "Win32_Graphics_Direct2D_Common",
+  "Win32_Graphics_Dxgi_Common",
+  "Win32_Graphics_Imaging",
+  "Win32_System_Com",
 ] }

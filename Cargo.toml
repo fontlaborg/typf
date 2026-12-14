@@ -76,7 +76,10 @@ rayon = "1.10"
 # External dependencies
 read-fonts = "0.36"
 # TrueType hinting interpreter (hinted outlines for opixa)
-typftth = { version = "0.2.0", default-features = false, features = ["std", "loader"] }
+typftth = { version = "0.2.0", default-features = false, features = [
+  "std",
+  "loader",
+] }
 # SVG glyph rendering
 resvg = "0.45"
 skrifa = "0.39"
@@ -190,7 +193,7 @@ codegen-units = 1
 
 [profile.minimal]
 inherits = "release"
-opt-level = "z"  # Optimize for size
+opt-level = "z"      # Optimize for size
 
 [profile.release-with-debug]
 inherits = "release"

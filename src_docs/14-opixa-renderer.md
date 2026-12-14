@@ -19,16 +19,16 @@ pub struct OpixaRenderer {
 
 ## Performance
 
-| Text Size | Speed | Memory | Quality |
-|-----------|-------|---------|---------|
-| Small (12pt) | Baseline | Minimal | Good |
-| Medium (24pt) | 2x CPU | 100KB | Better |
-| Large (48pt) | 3x CPU | 200KB | Excellent |
+| Text Size     | Speed    | Memory  | Quality   |
+| ------------- | -------- | ------- | --------- |
+| Small (12pt)  | Baseline | Minimal | Good      |
+| Medium (24pt) | 2x CPU   | 100KB   | Better    |
+| Large (48pt)  | 3x CPU   | 200KB   | Excellent |
 
 ## When to Use Opixa
 
 - **Minimal builds** - No heavy dependencies
-- **Embedded systems** - Small binary size  
+- **Embedded systems** - Small binary size
 - **Simple text** - Basic rendering needs
 - **Debugging** - Predictable output
 
@@ -59,8 +59,8 @@ Outlines → Fill Coverage → Grayscale → Bitmap
 ```
 
 1. **Outline processing** - Bezier curves to edges
-2. **Scan conversion** - Edge accumulation into coverage
-3. **Filtering** - Coverage to pixel intensities
+1. **Scan conversion** - Edge accumulation into coverage
+1. **Filtering** - Coverage to pixel intensities
 
 ## Anti-aliasing Options
 
@@ -78,12 +78,12 @@ renderer.set_aa_mode(AntiAliasingMode::Grayscale)?;
 
 ### Quality vs Speed
 
-| Mode | Quality | Speed | Memory |
-|------|---------|-------|---------|
-| 16x SS | Best | Slow | High |
-| Grayscale | Good | Fast | Low |
-| 4x SS | Better | Medium | Medium |
-| None | Poor | Fastest | Minimal |
+| Mode      | Quality | Speed   | Memory  |
+| --------- | ------- | ------- | ------- |
+| 16x SS    | Best    | Slow    | High    |
+| Grayscale | Good    | Fast    | Low     |
+| 4x SS     | Better  | Medium  | Medium  |
+| None      | Poor    | Fastest | Minimal |
 
 ## Memory Management
 
@@ -160,10 +160,10 @@ renderer.set_gamma(2.2);
 ## Performance Tips
 
 1. **Reuse renderers** - expensive to create
-2. **Pool buffers** - avoid allocations
-3. **Batch glyphs** - process runs together
-4. **Choose AA carefully** - balance quality/speed
-5. **Prefer grayscale** - best quality/speed trade-off
+1. **Pool buffers** - avoid allocations
+1. **Batch glyphs** - process runs together
+1. **Choose AA carefully** - balance quality/speed
+1. **Prefer grayscale** - best quality/speed trade-off
 
 ## Debug Mode
 
@@ -182,11 +182,11 @@ println!("Render time: {} μs", stats.render_time_us);
 
 Opixa performance on different platforms:
 
-| Platform | Glyphs/sec | Memory/Glyph |
-|----------|------------|--------------|
-| x86_64 (Linux) | 50K | 200B |
-| ARM64 (Mac) | 45K | 200B |
-| x86_64 (Windows) | 48K | 200B |
+| Platform         | Glyphs/sec | Memory/Glyph |
+| ---------------- | ---------- | ------------ |
+| x86_64 (Linux)   | 50K        | 200B         |
+| ARM64 (Mac)      | 45K        | 200B         |
+| x86_64 (Windows) | 48K        | 200B         |
 
 ## Memory Layout
 
@@ -279,6 +279,6 @@ fn test_rendering_consistency() {
 }
 ```
 
----
+______________________________________________________________________
 
 Opixa provides solid text rendering with minimal dependencies. Use it for embedded systems, minimal builds, or when you need predictable, lightweight rasterization.

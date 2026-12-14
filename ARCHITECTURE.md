@@ -44,6 +44,7 @@ Central types and traits that all components share:
 ### `typf-fontdb` — Font Loading
 
 Loads fonts from files or memory with:
+
 - TrueType Collection (TTC) face index support
 - On-demand `FontRef` creation (no memory leaks)
 - Units-per-em and glyph metrics access
@@ -51,6 +52,7 @@ Loads fonts from files or memory with:
 ### `typf-unicode` — Text Analysis
 
 Unicode processing for complex scripts:
+
 - Bidirectional text (Arabic, Hebrew)
 - Script detection and segmentation
 - Cluster boundaries
@@ -58,6 +60,7 @@ Unicode processing for complex scripts:
 ### `typf-export` — File Encoding
 
 Converts rendered output to file formats:
+
 - PNG export with proper IHDR/IDAT/IEND
 - Format validation and error handling
 
@@ -65,15 +68,16 @@ Converts rendered output to file formats:
 
 Shapers transform text into positioned glyphs, applying OpenType features and script rules.
 
-| Backend | Crate | Description |
-|---------|-------|-------------|
-| **HarfBuzz** | `typf-shape-hb` | Industry-standard shaper via harfbuzz-rs |
-| **HarfBuzz Rust** | `typf-shape-hr` | Pure Rust HarfBuzz alternative via harfrust |
-| **ICU+HarfBuzz** | `typf-shape-icu-hb` | HarfBuzz with ICU for enhanced Unicode |
-| **CoreText** | `typf-shape-ct` | macOS native shaping |
-| **None** | `typf-shape-none` | Pass-through (testing only) |
+| Backend           | Crate               | Description                                 |
+| ----------------- | ------------------- | ------------------------------------------- |
+| **HarfBuzz**      | `typf-shape-hb`     | Industry-standard shaper via harfbuzz-rs    |
+| **HarfBuzz Rust** | `typf-shape-hr`     | Pure Rust HarfBuzz alternative via harfrust |
+| **ICU+HarfBuzz**  | `typf-shape-icu-hb` | HarfBuzz with ICU for enhanced Unicode      |
+| **CoreText**      | `typf-shape-ct`     | macOS native shaping                        |
+| **None**          | `typf-shape-none`   | Pass-through (testing only)                 |
 
 All shapers support:
+
 - OpenType features (`liga`, `kern`, `smcp`, etc.)
 - Variable font axes (`wght`, `wdth`, etc.)
 - Script/language tags
@@ -84,19 +88,20 @@ All shapers support:
 
 Renderers convert positioned glyphs into visual output.
 
-| Backend | Crate | Output | Color Glyphs | Description |
-|---------|-------|--------|--------------|-------------|
-| **Opixa** | `typf-render-opixa` | Bitmap | ❌ | Pure Rust, high-quality antialiasing, SIMD |
-| **Skia** | `typf-render-skia` | Bitmap | ✅ COLR/SVG/bitmap | Uses tiny-skia for path rendering |
-| **Zeno** | `typf-render-zeno` | Bitmap | ✅ COLR/SVG/bitmap | Pure Rust, zeno rasterizer |
-| **SVG** | `typf-render-svg` | Vector | ❌ | Scalable vector output |
-| **JSON** | `typf-render-json` | Data | ❌ | Glyph data for debugging |
-| **CoreGraphics** | `typf-render-cg` | Bitmap | ⚠️ via OS | macOS native rendering |
-| **Color** | `typf-render-color` | Bitmap | ✅ All | Color glyph support (COLR/CPAL/SVG/bitmap) |
+| Backend          | Crate               | Output | Color Glyphs       | Description                                |
+| ---------------- | ------------------- | ------ | ------------------ | ------------------------------------------ |
+| **Opixa**        | `typf-render-opixa` | Bitmap | ❌                 | Pure Rust, high-quality antialiasing, SIMD |
+| **Skia**         | `typf-render-skia`  | Bitmap | ✅ COLR/SVG/bitmap | Uses tiny-skia for path rendering          |
+| **Zeno**         | `typf-render-zeno`  | Bitmap | ✅ COLR/SVG/bitmap | Pure Rust, zeno rasterizer                 |
+| **SVG**          | `typf-render-svg`   | Vector | ❌                 | Scalable vector output                     |
+| **JSON**         | `typf-render-json`  | Data   | ❌                 | Glyph data for debugging                   |
+| **CoreGraphics** | `typf-render-cg`    | Bitmap | ⚠️ via OS          | macOS native rendering                     |
+| **Color**        | `typf-render-color` | Bitmap | ✅ All             | Color glyph support (COLR/CPAL/SVG/bitmap) |
 
 ### Renderer Features
 
 All raster renderers share:
+
 - Canvas sizing from actual glyph bounds (ascent/descent/bbox)
 - 32-bit glyph ID support (>65k glyphs)
 - Foreground/background colors
@@ -104,6 +109,7 @@ All raster renderers share:
 - Antialiasing options
 
 The SVG renderer additionally supports:
+
 - Variable font variations
 - Perfect scaling (vector output)
 
@@ -124,11 +130,12 @@ For each glyph in ShapingResult:
 ```
 
 **GlyphSource priority order (default):**
+
 1. `glyf` / `cff` / `cff2` — outline sources (first match)
-2. `colr1` — COLR v1 with gradients
-3. `colr0` — COLR v0 layered colors
-4. `svg` — SVG table glyphs
-5. `sbix` / `cbdt` / `ebdt` — bitmap sources
+1. `colr1` — COLR v1 with gradients
+1. `colr0` — COLR v0 layered colors
+1. `svg` — SVG table glyphs
+1. `sbix` / `cbdt` / `ebdt` — bitmap sources
 
 Use `--glyph-source prefer=X,Y` to customize priority or `--glyph-source deny=X` to disable sources.
 
@@ -188,14 +195,14 @@ RenderParams {
 
 ## Platform Support
 
-| Feature | macOS | Linux | Windows |
-|---------|-------|-------|---------|
-| HarfBuzz shaping | ✓ | ✓ | ✓ |
-| CoreText shaping | ✓ | - | - |
-| Opixa rendering | ✓ | ✓ | ✓ |
-| Skia rendering | ✓ | ✓ | ✓ |
-| CoreGraphics rendering | ✓ | - | - |
-| System font discovery | ✓ | ✓ | ✓ |
+| Feature                | macOS | Linux | Windows |
+| ---------------------- | ----- | ----- | ------- |
+| HarfBuzz shaping       | ✓     | ✓     | ✓       |
+| CoreText shaping       | ✓     | -     | -       |
+| Opixa rendering        | ✓     | ✓     | ✓       |
+| Skia rendering         | ✓     | ✓     | ✓       |
+| CoreGraphics rendering | ✓     | -     | -       |
+| System font discovery  | ✓     | ✓     | ✓       |
 
 ## Caching (v5.0.1+)
 

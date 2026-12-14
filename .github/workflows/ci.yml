@@ -2,21 +2,17 @@
 #
 # Runs on push to main and PRs. Tests on multiple platforms with various
 # feature configurations. Includes MSRV check, security audits, and coverage.
-
 name: CI
-
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: 0
   RUST_BACKTRACE: 1
   MSRV: "1.86"
-
 jobs:
   # Format and lint check (fast fail)
   lint:
@@ -24,12 +20,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
-
       - name: Verify SSIM visual-regression fixtures exist
         # The 21 SSIM tests skip silently when their fonts are missing, which
         # would turn the visual-regression suite into no-ops. Fail fast here if
@@ -52,13 +46,10 @@ jobs:
             exit 1
           fi
           echo "All SSIM visual-regression fixtures present."
-
       - name: Check formatting
         run: cargo fmt --check
-
       - name: Clippy (default features)
         run: cargo clippy --workspace -- -D warnings
-
   # Test matrix
   test:
     name: Test (${{ matrix.os }}, ${{ matrix.rust }}, ${{ matrix.features }})
@@ -82,143 +73,113 @@ jobs:
     env:
       # Windows runners expose a software GPU adapter that crashes wgpu tests.
       TYPF_SKIP_GPU_TESTS: ${{ startsWith(matrix.os, 'windows') && '1' || '' }}
-
     steps:
       - uses: actions/checkout@v4
-
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@master
         with:
           toolchain: ${{ matrix.rust }}
           components: clippy
-
       - name: Install system dependencies (Linux)
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y libharfbuzz-dev
           echo "HB_VERSION=$(dpkg-query -W -f='${Version}' libharfbuzz-dev)" >> "$GITHUB_ENV"
-
       - name: Install system dependencies (macOS)
         if: runner.os == 'macOS'
         run: |
           brew install harfbuzz
           echo "HB_VERSION=$(brew list --versions harfbuzz | tr ' ' '-')" >> "$GITHUB_ENV"
-
       # Build scripts cache absolute harfbuzz link paths (e.g. the Homebrew
       # Cellar version), so key the cache on the installed harfbuzz version.
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
         with:
           key: ${{ matrix.features }}-hb-${{ env.HB_VERSION }}
-
       - name: Clippy (minimal)
         if: matrix.features == 'minimal'
         run: cargo clippy --workspace --no-default-features --features minimal -- -D warnings
         continue-on-error: ${{ matrix.rust == 'nightly' }}
-
       - name: Clippy (default)
         if: matrix.features == 'default'
         run: cargo clippy --workspace -- -D warnings
         continue-on-error: ${{ matrix.rust == 'nightly' }}
-
       - name: Clippy (full)
         if: matrix.features == 'full'
         run: cargo clippy --workspace --all-features -- -D warnings
         continue-on-error: ${{ matrix.rust == 'nightly' }}
-
       - name: Test (minimal)
         if: matrix.features == 'minimal'
         run: cargo test --workspace --no-default-features --features minimal
-
       - name: Test (default)
         if: matrix.features == 'default'
         run: cargo test --workspace
-
       - name: Test (full)
         if: matrix.features == 'full'
         run: cargo test --workspace --all-features
         continue-on-error: ${{ matrix.rust == 'nightly' }}
-
   # Documentation build
   docs:
     name: Documentation
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
-
       - name: Install system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y libharfbuzz-dev
-
       - name: Build documentation
         run: cargo doc --workspace --all-features --no-deps
         env:
           RUSTDOCFLAGS: -D warnings
-
   # Security audit
   security:
     name: Security Audit
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
-
       - name: Install cargo-deny
         run: cargo install cargo-deny
-
       - name: Run cargo-deny
         run: cargo deny check
-
       - name: Install cargo-audit
         run: cargo install cargo-audit
-
       - name: Run cargo-audit
         run: cargo audit
-
   # Code coverage
   coverage:
     name: Coverage
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
-
       - name: Install system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y libharfbuzz-dev
-
       - name: Install tarpaulin
         run: cargo install cargo-tarpaulin
-
       - name: Generate coverage
         run: cargo tarpaulin --engine llvm --workspace --exclude typf-py --all-features --timeout 300 --out xml
-
       - name: Upload coverage to codecov
         uses: codecov/codecov-action@v4
         with:
           files: ./cobertura.xml
           fail_ci_if_error: false
-
   # Binary size check
   binary-size:
     name: Binary Size Check
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
-
       - name: Build minimal release binary
         run: |
           cargo build --release --package typf-cli --no-default-features
@@ -228,7 +189,6 @@ jobs:
           if [ $size_kb -gt 1000 ]; then
             echo "WARNING: Binary size ${size_kb}KB exceeds 1MB target"
           fi
-
   # Benchmark (main branch only)
   benchmark:
     name: Benchmark
@@ -236,18 +196,14 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v4
-
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
-
       - name: Install system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y libharfbuzz-dev
-
       - name: Run benchmarks
         run: cargo bench --workspace --all-features
-
   # Python tests
   python:
     name: Python Tests (py${{ matrix.python-version }})
@@ -257,36 +213,28 @@ jobs:
         python-version: ['3.12', '3.13']
     steps:
       - uses: actions/checkout@v4
-
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
-
       - name: Install system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y libharfbuzz-dev
-
       - name: Create virtualenv
         run: |
           python -m venv .venv
           echo "VIRTUAL_ENV=$PWD/.venv" >> "$GITHUB_ENV"
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
-
       - name: Install maturin and test dependencies
         run: |
           pip install maturin pytest pytest-benchmark
-
       - name: Build Python extension
         run: maturin develop --release
-
       - name: Run Python tests
         run: pytest -v || echo "No tests found"
-
   # Deploy docs on main
   deploy-docs:
     name: Deploy Documentation
@@ -297,32 +245,25 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
-
       - name: Install system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y libharfbuzz-dev
-
       - name: Build documentation
         run: cargo doc --workspace --all-features --no-deps
-
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
       - name: Install uv
         run: pip install uv
-
       - name: Build docs site
         run: |
           if command -v zensical &>/dev/null; then
             zensical build
           fi
-
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:

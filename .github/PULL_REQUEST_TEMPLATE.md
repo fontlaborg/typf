@@ -35,6 +35,7 @@ Related to #
 <!-- Describe how you tested your changes -->
 
 ### Test Environment
+
 - **OS**: <!-- e.g., macOS 14.0, Ubuntu 22.04, Windows 11 -->
 - **Rust Version**: <!-- e.g., 1.75.0 -->
 - **Architecture**: <!-- e.g., x86_64, aarch64 -->
@@ -154,7 +155,7 @@ Related to #
 
 <!-- For reviewers: Add any notes or concerns during review -->
 
----
+______________________________________________________________________
 
 **Thank you for contributing to Typf!** 🎉
 

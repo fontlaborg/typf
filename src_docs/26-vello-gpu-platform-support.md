@@ -12,23 +12,23 @@ The `typf-render-vello` backend provides GPU-accelerated text rendering using th
 
 Vello requires GPUs with compute shader support. The following GPU generations are supported:
 
-| Platform | Minimum GPU |
-|----------|-------------|
-| **Windows** | DirectX 12 capable (GTX 600+, HD 4000+, Vega+) |
-| **Linux** | Vulkan 1.0 capable (GTX 600+, HD 4000+, GCN+) |
-| **macOS** | Metal 2 capable (all Apple Silicon, Intel 2012+) |
-| **WebGPU** | WebGPU-enabled browser (see browser matrix below) |
+| Platform    | Minimum GPU                                       |
+| ----------- | ------------------------------------------------- |
+| **Windows** | DirectX 12 capable (GTX 600+, HD 4000+, Vega+)    |
+| **Linux**   | Vulkan 1.0 capable (GTX 600+, HD 4000+, GCN+)     |
+| **macOS**   | Metal 2 capable (all Apple Silicon, Intel 2012+)  |
+| **WebGPU**  | WebGPU-enabled browser (see browser matrix below) |
 
 ### Software Requirements
 
-| Platform | Backend | Driver/Runtime |
-|----------|---------|----------------|
-| **Windows** | DirectX 12 | Windows 10 1903+ |
-| **Windows** | Vulkan | Vulkan 1.0 driver |
-| **Linux** | Vulkan | Mesa 21.0+ or proprietary driver |
-| **macOS** | Metal | macOS 10.14+ |
-| **iOS** | Metal | iOS 12+ |
-| **Android** | Vulkan | Android 7.0+ with Vulkan support |
+| Platform    | Backend    | Driver/Runtime                   |
+| ----------- | ---------- | -------------------------------- |
+| **Windows** | DirectX 12 | Windows 10 1903+                 |
+| **Windows** | Vulkan     | Vulkan 1.0 driver                |
+| **Linux**   | Vulkan     | Mesa 21.0+ or proprietary driver |
+| **macOS**   | Metal      | macOS 10.14+                     |
+| **iOS**     | Metal      | iOS 12+                          |
+| **Android** | Vulkan     | Android 7.0+ with Vulkan support |
 
 ### Rust Toolchain
 
@@ -39,29 +39,29 @@ Vello requires GPUs with compute shader support. The following GPU generations a
 
 ### Desktop Platforms
 
-| Platform | Backend | Status | Notes |
-|----------|---------|--------|-------|
-| **macOS (Apple Silicon)** | Metal | ✅ Verified | Primary development platform |
-| **macOS (Intel)** | Metal | ✅ Verified | Requires Metal 2 support |
-| **Windows 10/11** | DX12 | 🔶 Expected | Requires testing |
-| **Windows 10/11** | Vulkan | 🔶 Expected | Via Vulkan SDK |
-| **Ubuntu 22.04** | Vulkan | 🔶 Expected | Requires Mesa 21.0+ |
-| **Ubuntu 24.04** | Vulkan | 🔶 Expected | Better driver support |
-| **Fedora 38+** | Vulkan | 🔶 Expected | Recent Mesa versions |
+| Platform                  | Backend | Status      | Notes                        |
+| ------------------------- | ------- | ----------- | ---------------------------- |
+| **macOS (Apple Silicon)** | Metal   | ✅ Verified | Primary development platform |
+| **macOS (Intel)**         | Metal   | ✅ Verified | Requires Metal 2 support     |
+| **Windows 10/11**         | DX12    | 🔶 Expected | Requires testing             |
+| **Windows 10/11**         | Vulkan  | 🔶 Expected | Via Vulkan SDK               |
+| **Ubuntu 22.04**          | Vulkan  | 🔶 Expected | Requires Mesa 21.0+          |
+| **Ubuntu 24.04**          | Vulkan  | 🔶 Expected | Better driver support        |
+| **Fedora 38+**            | Vulkan  | 🔶 Expected | Recent Mesa versions         |
 
 Legend: ✅ Verified | 🔶 Expected to work | ❌ Not supported | ⚠️ Known issues
 
 ### WebGPU Browser Support
 
-| Browser | Status | Notes |
-|---------|--------|-------|
-| **Chrome 113+** | ✅ Enabled by default | Best compatibility |
-| **Edge 113+** | ✅ Enabled by default | Chromium-based |
-| **Firefox** | ⚠️ Behind flag | `dom.webgpu.enabled` in about:config |
-| **Safari 17+** | ✅ Enabled by default | Limited to macOS/iOS |
-| **Safari 16** | ⚠️ Behind flag | Developer menu enable |
-| **Mobile Chrome** | ⚠️ Limited | Android 12+ required |
-| **Mobile Safari** | ⚠️ Limited | iOS 17+ required |
+| Browser           | Status                | Notes                                |
+| ----------------- | --------------------- | ------------------------------------ |
+| **Chrome 113+**   | ✅ Enabled by default | Best compatibility                   |
+| **Edge 113+**     | ✅ Enabled by default | Chromium-based                       |
+| **Firefox**       | ⚠️ Behind flag        | `dom.webgpu.enabled` in about:config |
+| **Safari 17+**    | ✅ Enabled by default | Limited to macOS/iOS                 |
+| **Safari 16**     | ⚠️ Behind flag        | Developer menu enable                |
+| **Mobile Chrome** | ⚠️ Limited            | Android 12+ required                 |
+| **Mobile Safari** | ⚠️ Limited            | iOS 17+ required                     |
 
 ### CI/Testing Recommendations
 
@@ -95,25 +95,28 @@ strategy:
 ### GPU-Specific Issues
 
 1. **Intel Integrated Graphics (Linux)**
+
    - Some older Intel drivers have NULL function pointers for certain extensions
    - Workaround: Update Mesa to 23.0+ or use `MESA_LOADER_DRIVER_OVERRIDE`
 
-2. **AMD (Windows)**
+1. **AMD (Windows)**
+
    - Some AMD drivers may require Vulkan SDK installation
    - DirectX 12 backend typically more reliable
 
-3. **NVIDIA (Linux)**
+1. **NVIDIA (Linux)**
+
    - Proprietary driver recommended over Nouveau
    - Ensure `libnvidia-gl` package is installed
 
 ### Feature Limitations
 
-| Feature | Vello GPU | Notes |
-|---------|-----------|-------|
-| **Color fonts (COLR v0/v1)** | ⚠️ Limited | Upstream WIP; use `vello-cpu` |
-| **SVG-in-OpenType** | ⚠️ Limited | Complex paths may fail |
-| **Bitmap glyphs (sbix/CBDT)** | ⚠️ Limited | Texture upload overhead |
-| **Very large text** | ⚠️ | GPU memory limits apply |
+| Feature                       | Vello GPU  | Notes                         |
+| ----------------------------- | ---------- | ----------------------------- |
+| **Color fonts (COLR v0/v1)**  | ⚠️ Limited | Upstream WIP; use `vello-cpu` |
+| **SVG-in-OpenType**           | ⚠️ Limited | Complex paths may fail        |
+| **Bitmap glyphs (sbix/CBDT)** | ⚠️ Limited | Texture upload overhead       |
+| **Very large text**           | ⚠️         | GPU memory limits apply       |
 
 For color fonts, the CLI will warn users to prefer `vello-cpu` or other CPU renderers.
 
@@ -123,13 +126,13 @@ For color fonts, the CLI will warn users to prefer `vello-cpu` or other CPU rend
 
 Vello GPU has initialization costs:
 
-| Phase | Typical Time |
-|-------|--------------|
-| wgpu Instance creation | 5-20ms |
-| Adapter discovery | 10-50ms |
-| Device/Queue creation | 20-100ms |
-| Shader compilation (first use) | 50-200ms |
-| **Total cold start** | ~100-400ms |
+| Phase                          | Typical Time |
+| ------------------------------ | ------------ |
+| wgpu Instance creation         | 5-20ms       |
+| Adapter discovery              | 10-50ms      |
+| Device/Queue creation          | 20-100ms     |
+| Shader compilation (first use) | 50-200ms     |
+| **Total cold start**           | ~100-400ms   |
 
 After initialization, rendering is significantly faster for repeated operations.
 
@@ -137,21 +140,21 @@ After initialization, rendering is significantly faster for repeated operations.
 
 Approximate throughput on Apple M1 Max:
 
-| Workload | Frames/sec | Notes |
-|----------|------------|-------|
-| Simple text (100 glyphs) | 500+ fps | GPU-bound |
-| Complex text (1000 glyphs) | 200+ fps | GPU-bound |
-| Large document (10K glyphs) | 50+ fps | Memory-bound |
+| Workload                    | Frames/sec | Notes        |
+| --------------------------- | ---------- | ------------ |
+| Simple text (100 glyphs)    | 500+ fps   | GPU-bound    |
+| Complex text (1000 glyphs)  | 200+ fps   | GPU-bound    |
+| Large document (10K glyphs) | 50+ fps    | Memory-bound |
 
 ### Memory Usage
 
 GPU memory consumption depends on scene complexity:
 
-| Workload | GPU Memory |
-|----------|------------|
-| Small text | ~10-50 MB |
-| Medium document | ~50-200 MB |
-| Large document | ~200-500 MB |
+| Workload        | GPU Memory  |
+| --------------- | ----------- |
+| Small text      | ~10-50 MB   |
+| Medium document | ~50-200 MB  |
+| Large document  | ~200-500 MB |
 
 ## Fallback Behavior
 
@@ -218,7 +221,7 @@ typf render "Test" --renderer vello-cpu -o test.png
 ### "Failed to find a suitable GPU adapter"
 
 1. Check GPU driver is installed
-2. Verify Vulkan/Metal/DX12 support:
+1. Verify Vulkan/Metal/DX12 support:
    - Windows: `dxdiag` or `vulkaninfo`
    - Linux: `vulkaninfo`
    - macOS: Metal is built-in
@@ -226,16 +229,16 @@ typf render "Test" --renderer vello-cpu -o test.png
 ### "Shader compilation failed"
 
 1. Update GPU drivers to latest version
-2. Try `use_cpu_fallback: true`
-3. Report issue with driver/GPU information
+1. Try `use_cpu_fallback: true`
+1. Report issue with driver/GPU information
 
 ### Poor Performance
 
 1. Check `power_preference` setting
-2. Ensure discrete GPU is being used (not integrated)
-3. Monitor GPU memory usage
-4. Consider `vello-cpu` for smaller workloads
+1. Ensure discrete GPU is being used (not integrated)
+1. Monitor GPU memory usage
+1. Consider `vello-cpu` for smaller workloads
 
----
+______________________________________________________________________
 
 For the most up-to-date information, see the [wgpu compatibility matrix](https://github.com/gfx-rs/wgpu/wiki) and [Vello project](https://github.com/linebender/vello).

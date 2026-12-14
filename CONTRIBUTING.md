@@ -95,6 +95,7 @@ chmod +x .git/hooks/pre-commit
 Automatically checks formatting, warnings, tests, and debug statements.
 
 To bypass (not recommended):
+
 ```bash
 git commit --no-verify
 ```
@@ -108,16 +109,19 @@ Follow the commit format below. Push your branch. Open a pull request.
 ### Test Types
 
 1. **Unit Tests**: Individual functions/modules
+
    ```bash
    cargo test --package typf-core
    ```
 
-2. **Integration Tests**: Complete workflows
+1. **Integration Tests**: Complete workflows
+
    ```bash
    cargo test --test integration_test
    ```
 
-3. **Example Tests**: Verify examples compile/run
+1. **Example Tests**: Verify examples compile/run
+
    ```bash
    cargo test --examples
    ```
@@ -173,7 +177,7 @@ cargo clippy --workspace --all-features -- -D warnings
 
 Add rustdoc comments to public items. Include examples. Document panics and errors.
 
-```rust
+````rust
 /// Renders text using the specified font.
 ///
 /// # Arguments
@@ -195,12 +199,12 @@ Add rustdoc comments to public items. Include examples. Document panics and erro
 pub fn render_text(text: &str, font: Arc<dyn FontRef>, params: &RenderParams) -> Result<RenderOutput> {
     // Implementation
 }
-```
+````
 
 ### Organization
 
-- Functions: <20 lines
-- Files: <200 lines
+- Functions: \<20 lines
+- Files: \<200 lines
 - Indentation: max 3 levels
 - Extract complex logic into helpers
 
@@ -274,10 +278,10 @@ Fixes #123
 ### Before Submitting
 
 1. ✅ All tests pass
-2. ✅ Code formatted (`cargo fmt`)
-3. ✅ No clippy warnings
-4. ✅ Documentation updated
-5. ✅ CHANGELOG.md updated (if users will notice the change)
+1. ✅ Code formatted (`cargo fmt`)
+1. ✅ No clippy warnings
+1. ✅ Documentation updated
+1. ✅ CHANGELOG.md updated (if users will notice the change)
 
 ### PR Template
 
@@ -309,10 +313,10 @@ How changes were tested.
 ### Review Process
 
 1. CI checks must pass
-2. A maintainer must approve
-3. Fix the feedback you get
-4. Squash commits if asked
-5. Maintainer merges
+1. A maintainer must approve
+1. Fix the feedback you get
+1. Squash commits if asked
+1. Maintainer merges
 
 ## Project Structure
 
@@ -340,19 +344,19 @@ typf/
 ### Adding a New Crate
 
 1. Create crate in `crates/` or `backends/`
-2. Add to workspace in root `Cargo.toml`
-3. Add feature flag if optional
-4. Update `ARCHITECTURE.md`
-5. Add tests and documentation
+1. Add to workspace in root `Cargo.toml`
+1. Add feature flag if optional
+1. Update `ARCHITECTURE.md`
+1. Add tests and documentation
 
 ### Adding a New Backend
 
 1. Create crate in `backends/typf-{stage}-{name}/`
-2. Implement appropriate trait (`Shaper`, `Renderer`, etc.)
-3. Add feature flag: `{stage}-{name}`
-4. Update backend registry
-5. Add comprehensive tests
-6. Document in `ARCHITECTURE.md`
+1. Implement appropriate trait (`Shaper`, `Renderer`, etc.)
+1. Add feature flag: `{stage}-{name}`
+1. Update backend registry
+1. Add comprehensive tests
+1. Document in `ARCHITECTURE.md`
 
 ### Caching Guidelines
 
@@ -445,12 +449,12 @@ GitHub Actions will build 8 Rust binaries + 40+ Python wheels and publish to cra
 
 ### Development Scripts
 
-| Script | Purpose |
-|--------|---------|
-| `./test.sh` | Canonical verification entrypoint |
-| `./scripts/build.sh` | Build workspace + wheel |
-| `./scripts/test.sh` | Run fmt, clippy, tests |
-| `./scripts/publish.sh --dry-run` | Test publishing |
+| Script                           | Purpose                           |
+| -------------------------------- | --------------------------------- |
+| `./test.sh`                      | Canonical verification entrypoint |
+| `./scripts/build.sh`             | Build workspace + wheel           |
+| `./scripts/test.sh`              | Run fmt, clippy, tests            |
+| `./scripts/publish.sh --dry-run` | Test publishing                   |
 
 ## Getting Help
 

@@ -116,6 +116,7 @@ Options:
 ### Input Format (JSONL)
 
 Each line contains a JSON object:
+
 ```jsonl
 {"text": "Hello World", "size": 24, "output": "hello.png"}
 {"text": "Big Title", "size": 48, "output": "title.png", "shaper": "harfbuzz"}
@@ -173,9 +174,9 @@ export Typf_CONFIG=~/my-typf-config.toml
 ### Command Precedence
 
 1. Command line flags (highest)
-2. Environment variables
-3. Config file
-4. Defaults (lowest)
+1. Environment variables
+1. Config file
+1. Defaults (lowest)
 
 ## Backend Selection
 
@@ -220,13 +221,13 @@ typf render "Text" --font font.ttf  # Uses defaults
 
 ### Format Support
 
-| Format | Extension | Type | Features |
-|--------|-----------|------|----------|
-| PNG | .png | Raster | Transparency, compression |
-| SVG | .svg | Vector | Scalable, web-friendly |
-| PDF | .pdf | Document | Print-optimized, fonts |
-| PNM | .pnm/.pbm/.pgm | Raster | Simple, uncompressed |
-| JSON | .json | Data | Debug information |
+| Format | Extension      | Type     | Features                  |
+| ------ | -------------- | -------- | ------------------------- |
+| PNG    | .png           | Raster   | Transparency, compression |
+| SVG    | .svg           | Vector   | Scalable, web-friendly    |
+| PDF    | .pdf           | Document | Print-optimized, fonts    |
+| PNM    | .pnm/.pbm/.pgm | Raster   | Simple, uncompressed      |
+| JSON   | .json          | Data     | Debug information         |
 
 ### Format Options
 
@@ -398,12 +399,14 @@ If you're upgrading from Typf v1.x, the CLI has changed significantly:
 ### Command Structure Changes
 
 **Before (v1.x)**:
+
 ```bash
 typf "Hello" --font font.ttf --output hello.png --size 48
 python -m typfpy render "Hello" hello.png --font=/path/to/font.ttf
 ```
 
 **After (v2.0.0)**:
+
 ```bash
 typf render "Hello" -f font.ttf -o hello.png -s 48
 typfpy render "Hello" -f /path/to/font.ttf -o hello.png
@@ -425,6 +428,6 @@ typfpy render "Hello" -f /path/to/font.ttf -o hello.png
 
 For complete migration details, see the main repository's `CLI_MIGRATION.md` file.
 
----
+______________________________________________________________________
 
 The CLI provides fast, scriptable text rendering from the command line. Use batch mode for bulk processing, benchmark for performance testing, and the REPL for interactive experimentation.

@@ -13,9 +13,11 @@ import click
 # Our Rust-Python bridge must be available
 try:
     from typfpy import Typf, __version__, export_image, render_simple
+
     # Try to import linra support (may not be available on all platforms)
     try:
         from typfpy import TypfLinra, __linra_available__
+
         LINRA_AVAILABLE = __linra_available__
     except ImportError:
         TypfLinra = None
@@ -87,7 +89,11 @@ def detect_available_linra_renderers():
     # Try to create each linra backend
     test_backends = [
         ("linra-mac", "mac", "CoreText CTLineDraw (macOS, optimal performance)"),
-        ("linra-win", "win", "DirectWrite DrawTextLayout (Windows, optimal performance)"),
+        (
+            "linra-win",
+            "win",
+            "DirectWrite DrawTextLayout (Windows, optimal performance)",
+        ),
     ]
 
     for renderer_id, renderer_name, description in test_backends:
@@ -153,7 +159,9 @@ def info(shapers: bool, renderers: bool, formats: bool):
 
     if show_all or formats:
         click.echo("Output Formats:")
-        click.echo("  pbm               - Portable Bitmap (monochrome, no antialiasing)")
+        click.echo(
+            "  pbm               - Portable Bitmap (monochrome, no antialiasing)"
+        )
         click.echo("  png1              - PNG monochrome (1-bit)")
         click.echo("  pgm               - Portable Graymap (8-bit grayscale)")
         click.echo("  png4              - PNG grayscale (4-bit)")
@@ -165,27 +173,89 @@ def info(shapers: bool, renderers: bool, formats: bool):
 
 @cli.command(name="render")
 @click.argument("text", required=False)
-@click.option("-f", "--font-file", type=click.Path(exists=True), help="Font file path (.ttf, .otf, .ttc, .otc)")
-@click.option("-y", "--face-index", type=int, default=0, help="Face index for TTC/OTC collections")
+@click.option(
+    "-f",
+    "--font-file",
+    type=click.Path(exists=True),
+    help="Font file path (.ttf, .otf, .ttc, .otc)",
+)
+@click.option(
+    "-y", "--face-index", type=int, default=0, help="Face index for TTC/OTC collections"
+)
 @click.option("-i", "--instance", help="Named/dynamic instance spec")
-@click.option("-t", "--text-arg", "text_opt", help="Input text (alternative to positional argument)")
-@click.option("-T", "--text-file", type=click.Path(exists=True), help="Read input text from file")
-@click.option("--shaper", default="auto", help="Shaping backend: auto, none, hb, icu-hb, mac, win (ignored for linra)")
-@click.option("--renderer", default="auto", help="Rendering backend: auto, opixa, skia, zeno, mac, win, json, linra-mac, linra-win")
-@click.option("-d", "--direction", default="auto", help="Text direction: auto, ltr, rtl, ttb, btt")
+@click.option(
+    "-t",
+    "--text-arg",
+    "text_opt",
+    help="Input text (alternative to positional argument)",
+)
+@click.option(
+    "-T", "--text-file", type=click.Path(exists=True), help="Read input text from file"
+)
+@click.option(
+    "--shaper",
+    default="auto",
+    help="Shaping backend: auto, none, hb, icu-hb, mac, win (ignored for linra)",
+)
+@click.option(
+    "--renderer",
+    default="auto",
+    help="Rendering backend: auto, opixa, skia, zeno, mac, win, json, linra-mac, linra-win",
+)
+@click.option(
+    "-d", "--direction", default="auto", help="Text direction: auto, ltr, rtl, ttb, btt"
+)
 @click.option("-l", "--language", help="Language tag (BCP 47), e.g., en, ar, zh-Hans")
-@click.option("-S", "--script", default="auto", help="Script tag (ISO 15924), e.g., Latn, Arab, Hans")
-@click.option("-F", "--features", help="Font feature settings (comma or space separated)")
-@click.option("-s", "--font-size", default="200", help="Font size in pixels (or 'em' for UPM)")
-@click.option("-L", "--line-height", type=int, default=120, help="Line height as %% of font size")
-@click.option("-W", "--width-height", default="none", help="Canvas size spec: <width>x<height>, <width>x, x<height>, or none")
+@click.option(
+    "-S",
+    "--script",
+    default="auto",
+    help="Script tag (ISO 15924), e.g., Latn, Arab, Hans",
+)
+@click.option(
+    "-F", "--features", help="Font feature settings (comma or space separated)"
+)
+@click.option(
+    "-s", "--font-size", default="200", help="Font size in pixels (or 'em' for UPM)"
+)
+@click.option(
+    "-L", "--line-height", type=int, default=120, help="Line height as %% of font size"
+)
+@click.option(
+    "-W",
+    "--width-height",
+    default="none",
+    help="Canvas size spec: <width>x<height>, <width>x, x<height>, or none",
+)
 @click.option("-m", "--margin", type=int, default=10, help="Margin in pixels")
-@click.option("--font-optical-sizing", default="auto", help="Optical sizing: auto, none")
-@click.option("-c", "--foreground", default="000000FF", help="Text color (RRGGBB or RRGGBBAA)")
-@click.option("-b", "--background", default="FFFFFF00", help="Background color (RRGGBB or RRGGBBAA)")
-@click.option("-p", "--color-palette", type=int, default=0, help="Font CPAL palette index")
-@click.option("-o", "--output-file", type=click.Path(), help="Output file path (stdout if omitted)")
-@click.option("-O", "--format", "output_format", default="png", help="Output format: pbm, png1, pgm, png4, png8, png, svg")
+@click.option(
+    "--font-optical-sizing", default="auto", help="Optical sizing: auto, none"
+)
+@click.option(
+    "-c", "--foreground", default="000000FF", help="Text color (RRGGBB or RRGGBBAA)"
+)
+@click.option(
+    "-b",
+    "--background",
+    default="FFFFFF00",
+    help="Background color (RRGGBB or RRGGBBAA)",
+)
+@click.option(
+    "-p", "--color-palette", type=int, default=0, help="Font CPAL palette index"
+)
+@click.option(
+    "-o",
+    "--output-file",
+    type=click.Path(),
+    help="Output file path (stdout if omitted)",
+)
+@click.option(
+    "-O",
+    "--format",
+    "output_format",
+    default="png",
+    help="Output format: pbm, png1, pgm, png4, png8, png, svg",
+)
 @click.option("-q", "--quiet", is_flag=True, help="Silent mode (no progress info)")
 @click.option("--verbose", is_flag=True, help="Verbose output")
 def render(
@@ -226,7 +296,11 @@ def render(
         actual_renderer = renderer
         if renderer == "auto":
             # Auto-select: use linra if available, but not for SVG output
-            use_linra = LINRA_AVAILABLE and output_format.lower() != "svg" and font_file is not None
+            use_linra = (
+                LINRA_AVAILABLE
+                and output_format.lower() != "svg"
+                and font_file is not None
+            )
             if not use_linra:
                 actual_renderer = "opixa"  # Default traditional renderer
         else:
@@ -237,7 +311,7 @@ def render(
                 click.echo(
                     "⚠ SVG export needs shaping results. Falling back to HarfBuzz shaper "
                     "(linra combines shaping+rendering atomically).",
-                    err=True
+                    err=True,
                 )
                 use_linra = False
                 actual_renderer = "opixa"  # Fall back to traditional renderer
@@ -270,13 +344,19 @@ def render(
                 )
 
             if not font_file:
-                raise ValueError("Linra rendering requires a font file (-f/--font-file)")
+                raise ValueError(
+                    "Linra rendering requires a font file (-f/--font-file)"
+                )
 
             # Note: SVG is handled before entering this branch - we fall back to traditional pipeline
 
             # Map renderer name to linra backend name ("auto" uses platform default)
-            linra_backend = "auto" if renderer == "auto" else (
-                "mac" if renderer in ("linra", "linra-mac", "linra-os") else "win"
+            linra_backend = (
+                "auto"
+                if renderer == "auto"
+                else (
+                    "mac" if renderer in ("linra", "linra-mac", "linra-os") else "win"
+                )
             )
             linra = TypfLinra(renderer=linra_backend)
 
@@ -302,8 +382,10 @@ def render(
             )
         else:
             # Traditional mode: separate shaper + renderer
-            typf = Typf(shaper=shaper if shaper != "auto" else "hb",
-                        renderer=actual_renderer if actual_renderer != "auto" else "opixa")
+            typf = Typf(
+                shaper=shaper if shaper != "auto" else "hb",
+                renderer=actual_renderer if actual_renderer != "auto" else "opixa",
+            )
 
             if font_file:
                 if verbose:
@@ -340,7 +422,7 @@ def render(
                 size=size,
                 color=fg_color,
                 padding=margin,
-            ).encode('utf-8')
+            ).encode("utf-8")
         else:
             output_data = export_image(image_data, output_format)
 
@@ -369,7 +451,9 @@ def render(
         sys.exit(1)
 
 
-def get_input_text(text: Optional[str], text_opt: Optional[str], text_file: Optional[str]) -> str:
+def get_input_text(
+    text: Optional[str], text_opt: Optional[str], text_file: Optional[str]
+) -> str:
     """Get input text from various sources"""
 
     # Priority: text positional > --text > --text-file > stdin
@@ -404,7 +488,7 @@ def decode_unicode_escapes(text: str) -> str:
         result.append(text[i])
         i += 1
 
-    return ''.join(result)
+    return "".join(result)
 
 
 HEX_DIGITS = frozenset("0123456789abcdefABCDEF")
@@ -431,7 +515,7 @@ def _parse_braced_unicode_escape(text: str, start: int) -> Optional[tuple[str, i
     if end < 0:
         return None
 
-    hex_str = text[start + 3:end]
+    hex_str = text[start + 3 : end]
     if not 1 <= len(hex_str) <= 6:
         return None
     if any(ch not in HEX_DIGITS for ch in hex_str):
@@ -468,10 +552,10 @@ def _parse_u4_unicode_escape(text: str, start: int) -> Optional[tuple[str, int]]
 def _parse_u8_unicode_escape(text: str, start: int) -> Optional[tuple[str, int]]:
     if start + 10 > len(text):
         return None
-    if text[start:start + 2] != "\\U":
+    if text[start : start + 2] != "\\U":
         return None
 
-    hex_str = text[start + 2:start + 10]
+    hex_str = text[start + 2 : start + 10]
     if len(hex_str) != 8:
         return None
     if any(ch not in HEX_DIGITS for ch in hex_str):
@@ -490,10 +574,10 @@ def _parse_u8_unicode_escape(text: str, start: int) -> Optional[tuple[str, int]]
 def _parse_u16_escape(text: str, start: int) -> Optional[int]:
     if start + 6 > len(text):
         return None
-    if text[start:start + 2] != "\\u":
+    if text[start : start + 2] != "\\u":
         return None
 
-    hex_str = text[start + 2:start + 6]
+    hex_str = text[start + 2 : start + 6]
     if len(hex_str) != 4:
         return None
     if any(ch not in HEX_DIGITS for ch in hex_str):
@@ -505,10 +589,10 @@ def _parse_u16_escape(text: str, start: int) -> Optional[int]:
 def parse_color(color_str: str) -> tuple:
     """Parse color in RGB, RGBA, RRGGBB, or RRGGBBAA format"""
     normalized = color_str.strip()
-    hex_str = normalized.lstrip('#')
+    hex_str = normalized.lstrip("#")
 
     if len(hex_str) in (3, 4):
-        hex_str = ''.join(ch * 2 for ch in hex_str)
+        hex_str = "".join(ch * 2 for ch in hex_str)
 
     if len(hex_str) == 6:
         # RRGGBB format
@@ -532,17 +616,17 @@ def parse_color(color_str: str) -> tuple:
 def parse_features(features_str: str) -> list:
     """Parse OpenType feature settings"""
     result = []
-    for part in features_str.replace(',', ' ').split():
+    for part in features_str.replace(",", " ").split():
         part = part.strip()
         if not part:
             continue
 
-        if part.startswith('+'):
+        if part.startswith("+"):
             result.append((part[1:], 1))
-        elif part.startswith('-'):
+        elif part.startswith("-"):
             result.append((part[1:], 0))
-        elif '=' in part:
-            tag, val = part.split('=', 1)
+        elif "=" in part:
+            tag, val = part.split("=", 1)
             result.append((tag, int(val)))
         else:
             result.append((part, 1))

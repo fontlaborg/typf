@@ -26,17 +26,17 @@ Input Text → ICU Analysis → Script Segmentation → HarfBuzz → Glyphs
 ```
 
 1. ICU detects scripts and text boundaries
-2. Bidi processor handles right-to-left text
-3. Text splits by script changes
-4. HarfBuzz shapes each script segment
+1. Bidi processor handles right-to-left text
+1. Text splits by script changes
+1. HarfBuzz shapes each script segment
 
 ## Performance Impact
 
-| Text Type | vs HarfBuzz Alone | Memory | Quality |
-|-----------|------------------|---------|---------|
-| Mixed Arabic/English | +5% shaping time | +2% | Better script detection |
-| Complex scripts | +8% shaping time | +3% | Proper boundaries |
-| RTL + LTR | +12% shaping time | +5% | Correct visual order |
+| Text Type            | vs HarfBuzz Alone | Memory | Quality                 |
+| -------------------- | ----------------- | ------ | ----------------------- |
+| Mixed Arabic/English | +5% shaping time  | +2%    | Better script detection |
+| Complex scripts      | +8% shaping time  | +3%    | Proper boundaries       |
+| RTL + LTR            | +12% shaping time | +5%    | Correct visual order    |
 
 ## Code Usage
 
@@ -99,11 +99,11 @@ fn process_bidi(text: &str, base_dir: TextDirection) -> Vec<TextRun> {
 
 ### Bidi Examples
 
-| Input | Output Order |
-|-------|--------------|
-| "abc מקף" | "abc ףקמ" |
+| Input         | Output Order  |
+| ------------- | ------------- |
+| "abc מקף"     | "abc ףקמ"     |
 | "مرحبا world" | "world مرحبا" |
-| "123 אבג" | "123 גבא" |
+| "123 אבג"     | "123 גבא"     |
 
 ## OpenType Features
 
@@ -183,8 +183,8 @@ fn test_mixed_script_shaping() {
 Switching is straightforward:
 
 1. Enable `shaping-icu-harfbuzz` feature
-2. Replace `HarfBuzzShaper` with `IcuHarfBuzzShaper`
-3. Results should match, with better script handling
+1. Replace `HarfBuzzShaper` with `IcuHarfBuzzShaper`
+1. Results should match, with better script handling
 
 ```rust
 // Before
@@ -197,10 +197,10 @@ let shaper = IcuHarfBuzzShaper::new()?;
 ## Performance Tips
 
 1. **Cache script analysis** - scripts don't change for repeated text
-2. **Reuse ICU breakers** - expensive to create
-3. **Minimize bidi processing** - only for RTL content
-4. **Pool HarfBuzz buffers** - reuse across segments
+1. **Reuse ICU breakers** - expensive to create
+1. **Minimize bidi processing** - only for RTL content
+1. **Pool HarfBuzz buffers** - reuse across segments
 
----
+______________________________________________________________________
 
 ICU + HarfBuzz gives you robust text shaping for real-world multilingual content while maintaining high performance.

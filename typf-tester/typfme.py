@@ -37,11 +37,13 @@ except ImportError:
     print("Error: typfpy Python bindings not installed.")
     print("\nTo install:")
     print("  cd bindings/python")
-    print("  maturin develop --release --features shaping-hb,export-png,export-svg,linra,linra-mac,render-cg")
+    print(
+        "  maturin develop --release --features shaping-hb,export-png,export-svg,linra,linra-mac,render-cg"
+    )
     sys.exit(1)
 
 # Check for linra support
-LINRA_AVAILABLE = getattr(typf, '__linra_available__', False)
+LINRA_AVAILABLE = getattr(typf, "__linra_available__", False)
 
 # Try importing PIL for PNG verification
 try:
@@ -599,14 +601,16 @@ class TypfTester:
                                 (current_time - baseline_time) / baseline_time
                             ) * 100
                             if slowdown_pct > 10:  # >10% slower
-                                regressions.append({
-                                    "backend": r.config.description,
-                                    "text": r.text,
-                                    "size": r.font_size,
-                                    "baseline_ms": baseline_time,
-                                    "current_ms": current_time,
-                                    "slowdown_pct": slowdown_pct,
-                                })
+                                regressions.append(
+                                    {
+                                        "backend": r.config.description,
+                                        "text": r.text,
+                                        "size": r.font_size,
+                                        "baseline_ms": baseline_time,
+                                        "current_ms": current_time,
+                                        "slowdown_pct": slowdown_pct,
+                                    }
+                                )
             except (json.JSONDecodeError, KeyError):
                 pass  # No valid baseline, skip regression detection
 
@@ -1508,17 +1512,21 @@ class TypfTester:
 
                     size_kb = len(png_bytes) / 1024
                     dims = f"{result['width']}x{result['height']}"
-                    print(f"  ✓ {font_name}/{text_name}: {dims} {size_kb:.1f}KB ({elapsed*1000:.2f}ms)")
+                    print(
+                        f"  ✓ {font_name}/{text_name}: {dims} {size_kb:.1f}KB ({elapsed * 1000:.2f}ms)"
+                    )
 
-                    results.append({
-                        "font": font_name,
-                        "text": text_name,
-                        "width": result["width"],
-                        "height": result["height"],
-                        "size_kb": size_kb,
-                        "time_ms": elapsed * 1000,
-                        "output": output_name,
-                    })
+                    results.append(
+                        {
+                            "font": font_name,
+                            "text": text_name,
+                            "width": result["width"],
+                            "height": result["height"],
+                            "size_kb": size_kb,
+                            "time_ms": elapsed * 1000,
+                            "output": output_name,
+                        }
+                    )
                     success_count += 1
 
                 except Exception as e:
@@ -1531,14 +1539,19 @@ class TypfTester:
 
         # Save results
         report_path = self.output_dir / "linra_render_results.json"
-        report_path.write_text(json.dumps({
-            "renderer": linra.get_renderer(),
-            "size": size,
-            "iterations": iterations,
-            "success": success_count,
-            "failed": fail_count,
-            "results": results,
-        }, indent=2))
+        report_path.write_text(
+            json.dumps(
+                {
+                    "renderer": linra.get_renderer(),
+                    "size": size,
+                    "iterations": iterations,
+                    "success": success_count,
+                    "failed": fail_count,
+                    "results": results,
+                },
+                indent=2,
+            )
+        )
         print(f"Results saved to: {report_path}")
 
         return 0 if fail_count == 0 else 1
@@ -1612,18 +1625,22 @@ class TypfTester:
                         max_ms = max(times) * 1000
                         ops_sec = 1000 / avg_ms
 
-                        print(f"  {font_name}/{text_name} @{size}px: {avg_ms:.3f}ms avg ({ops_sec:.0f} ops/s)")
+                        print(
+                            f"  {font_name}/{text_name} @{size}px: {avg_ms:.3f}ms avg ({ops_sec:.0f} ops/s)"
+                        )
 
-                        results.append({
-                            "font": font_name,
-                            "text": text_name,
-                            "size": size,
-                            "iterations": len(times),
-                            "avg_ms": avg_ms,
-                            "min_ms": min_ms,
-                            "max_ms": max_ms,
-                            "ops_per_sec": ops_sec,
-                        })
+                        results.append(
+                            {
+                                "font": font_name,
+                                "text": text_name,
+                                "size": size,
+                                "iterations": len(times),
+                                "avg_ms": avg_ms,
+                                "min_ms": min_ms,
+                                "max_ms": max_ms,
+                                "ops_per_sec": ops_sec,
+                            }
+                        )
 
         # Summary
         print("\n" + "=" * 80)
@@ -1633,13 +1650,18 @@ class TypfTester:
 
         # Save results
         report_path = self.output_dir / "linra_benchmark.json"
-        report_path.write_text(json.dumps({
-            "renderer": linra.get_renderer(),
-            "iterations": iterations,
-            "warmup": warmup,
-            "test_count": len(results),
-            "results": results,
-        }, indent=2))
+        report_path.write_text(
+            json.dumps(
+                {
+                    "renderer": linra.get_renderer(),
+                    "iterations": iterations,
+                    "warmup": warmup,
+                    "test_count": len(results),
+                    "results": results,
+                },
+                indent=2,
+            )
+        )
         print(f"Results saved to: {report_path}")
 
         return 0

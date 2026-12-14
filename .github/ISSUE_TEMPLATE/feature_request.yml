@@ -7,7 +7,6 @@ body:
     attributes:
       value: |
         Thanks for suggesting a feature! Please fill out the information below.
-
   - type: textarea
     id: problem
     attributes:
@@ -16,7 +15,6 @@ body:
       placeholder: I'm trying to... but there's no way to...
     validations:
       required: true
-
   - type: textarea
     id: solution
     attributes:
@@ -25,13 +23,11 @@ body:
       placeholder: Add a new function/API that...
     validations:
       required: true
-
   - type: textarea
     id: alternatives
     attributes:
       label: Alternatives Considered
       description: Have you considered any alternative solutions or workarounds?
-
   - type: dropdown
     id: component
     attributes:
@@ -51,7 +47,6 @@ body:
         - Other
     validations:
       required: true
-
   - type: dropdown
     id: priority
     attributes:
@@ -64,7 +59,6 @@ body:
         - Low - Minor improvement
     validations:
       required: true
-
   - type: textarea
     id: example
     attributes:
@@ -74,7 +68,6 @@ body:
       placeholder: |
         // Proposed API
         let result = typf.new_feature(...)?;
-
   - type: textarea
     id: benefits
     attributes:
@@ -84,7 +77,6 @@ body:
         - Enables use case X
         - Improves performance by Y
         - Makes API more intuitive
-
   - type: checkboxes
     id: willingness
     attributes:
@@ -93,7 +85,6 @@ body:
         - label: I am willing to implement this feature
         - label: I am willing to write tests for this feature
         - label: I am willing to update documentation
-
   - type: checkboxes
     id: checklist
     attributes:

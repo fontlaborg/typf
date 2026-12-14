@@ -4,15 +4,15 @@ Make Typf fast through strategic optimization techniques.
 
 ## Performance Summary
 
-| Metric | Target | Current |
-|--------|--------|---------|
-| Simple Latin shaping | <10µs/100 chars | ~5µs |
-| Complex Arabic shaping | <50µs/100 chars | ~45µs |
-| Glyph rasterization (16px) | <1µs/glyph | ~0.8µs |
-| RGBA blending (SIMD) | >10GB/s | ~12GB/s |
-| L1 cache hit latency | <50ns | ~40ns |
-| Binary size (minimal) | <500KB | ~500KB |
-| Memory (1M chars) | <100MB | ~85MB |
+| Metric                     | Target           | Current |
+| -------------------------- | ---------------- | ------- |
+| Simple Latin shaping       | \<10µs/100 chars | ~5µs    |
+| Complex Arabic shaping     | \<50µs/100 chars | ~45µs   |
+| Glyph rasterization (16px) | \<1µs/glyph      | ~0.8µs  |
+| RGBA blending (SIMD)       | >10GB/s          | ~12GB/s |
+| L1 cache hit latency       | \<50ns           | ~40ns   |
+| Binary size (minimal)      | \<500KB          | ~500KB  |
+| Memory (1M chars)          | \<100MB          | ~85MB   |
 
 ## Backend Performance
 
@@ -20,33 +20,33 @@ Make Typf fast through strategic optimization techniques.
 
 Based on extensive benchmark testing across different scripts, sizes, and font types:
 
-| Backend | Performance | Quality | Use Case |
-|---------|-------------|---------|----------|
-| JSON Export | 15,506-22,661 ops/sec | Data only | Analysis, debug |
-| CoreGraphics | 3,805-4,583 ops/sec | High quality | macOS best |
-| Zeno | 3,048-3,675 ops/sec | High | Vector quality |
-| Opixa | 1,959-2,302 ops/sec | Medium | Pure Rust, SIMD |
-| Skia | 1,611-1,829 ops/sec | High quality | Cross-platform |
+| Backend      | Performance           | Quality      | Use Case        |
+| ------------ | --------------------- | ------------ | --------------- |
+| JSON Export  | 15,506-22,661 ops/sec | Data only    | Analysis, debug |
+| CoreGraphics | 3,805-4,583 ops/sec   | High quality | macOS best      |
+| Zeno         | 3,048-3,675 ops/sec   | High         | Vector quality  |
+| Opixa        | 1,959-2,302 ops/sec   | Medium       | Pure Rust, SIMD |
+| Skia         | 1,611-1,829 ops/sec   | High quality | Cross-platform  |
 
 ### Shaper Performance Analysis
 
-| Shaper | Avg Time | Ops/sec | Recommendations |
-|--------|----------|---------|----------------|
-| none | 0.041ms | 24,673 | Testing/debug only |
-| HarfBuzz | 0.050ms | 20,630 | **Best overall choice** |
-| ICU-HarfBuzz | 0.061ms | 17,368 | Complex scripts only |
-| CoreText | 0.065ms | 22,799 | macOS native apps |
+| Shaper       | Avg Time | Ops/sec | Recommendations         |
+| ------------ | -------- | ------- | ----------------------- |
+| none         | 0.041ms  | 24,673  | Testing/debug only      |
+| HarfBuzz     | 0.050ms  | 20,630  | **Best overall choice** |
+| ICU-HarfBuzz | 0.061ms  | 17,368  | Complex scripts only    |
+| CoreText     | 0.065ms  | 22,799  | macOS native apps       |
 
 **Key Insight**: HarfBuzz provides the best balance of speed and correctness for cross-platform applications.
 
 ### Renderer Performance Analysis
 
-| Renderer | Avg Time | Ops/sec | Strengths | Weaknesses |
-|----------|----------|---------|-----------|------------|
-| CoreGraphics | 0.353ms | 5,045 | Fastest rasterization | macOS only |
-| Opixa | 1.125ms | 2,538 | Pure Rust, portable | Medium quality |
-| Zeno | 1.738ms | 785 | Vector quality | Slower rasterization |
-| Skia | 1.762ms | 913 | Cross-platform, color | Larger dependency |
+| Renderer     | Avg Time | Ops/sec | Strengths             | Weaknesses           |
+| ------------ | -------- | ------- | --------------------- | -------------------- |
+| CoreGraphics | 0.353ms  | 5,045   | Fastest rasterization | macOS only           |
+| Opixa        | 1.125ms  | 2,538   | Pure Rust, portable   | Medium quality       |
+| Zeno         | 1.738ms  | 785     | Vector quality        | Slower rasterization |
+| Skia         | 1.762ms  | 913     | Cross-platform, color | Larger dependency    |
 
 ### Platform-Specific Recommendations
 
@@ -59,12 +59,12 @@ Based on extensive benchmark testing across different scripts, sizes, and font t
 
 Recent benchmarks identified several performance regressions requiring attention:
 
-| Backend | Script | Size | Slowdown | Likely Cause |
-|---------|--------|------|----------|--------------|
-| coretext + JSON | arab | 128px | **+786%** | May be measurement noise |
-| coretext + JSON | latn | 64px | +136% | Possible CoreText issue |
-| HarfBuzz + zeno | mixd | 64px | +129% | Zeno backend regression |
-| HarfBuzz + zeno | mixd | 128px | +101% | Mixed script overhead |
+| Backend         | Script | Size  | Slowdown  | Likely Cause             |
+| --------------- | ------ | ----- | --------- | ------------------------ |
+| coretext + JSON | arab   | 128px | **+786%** | May be measurement noise |
+| coretext + JSON | latn   | 64px  | +136%     | Possible CoreText issue  |
+| HarfBuzz + zeno | mixd   | 64px  | +129%     | Zeno backend regression  |
+| HarfBuzz + zeno | mixd   | 128px | +101%     | Mixed script overhead    |
 
 **Action Required**: Profile the Zeno backend and validate CoreText measurements.
 
@@ -119,13 +119,13 @@ let pipeline = PipelineBuilder::new()
 
 Based on testing with emoji, CBDT, sbix, COLR and mixed SVG fonts:
 
-| Shaper | Renderer | COLR | SVG | sbix | CBDT | Notes |
-|--------|----------|------|-----|------|------|-------|
-| HarfBuzz | opixa | ✓ | ✓ | ✓ | ⚠️ | CBDT renders blank |
-| HarfBuzz | skia | ✓ | ✓ | ✓ | ✗ | CBDT fails entirely |
-| HarfBuzz | zeno | ✓ | ✓ | ✓ | ✗ | CBDT fails entirely |
-| HarfBuzz | coregraphics | ✓ | ✓ | ✓ | ✗ | CBDT fails entirely |
-| CoreText | opixa | ✓ | ✓ | ✓ | ✗ | CBDT can't shape |
+| Shaper   | Renderer     | COLR | SVG | sbix | CBDT | Notes               |
+| -------- | ------------ | ---- | --- | ---- | ---- | ------------------- |
+| HarfBuzz | opixa        | ✓    | ✓   | ✓    | ⚠️   | CBDT renders blank  |
+| HarfBuzz | skia         | ✓    | ✓   | ✓    | ✗    | CBDT fails entirely |
+| HarfBuzz | zeno         | ✓    | ✓   | ✓    | ✗    | CBDT fails entirely |
+| HarfBuzz | coregraphics | ✓    | ✓   | ✓    | ✗    | CBDT fails entirely |
+| CoreText | opixa        | ✓    | ✓   | ✓    | ✗    | CBDT can't shape    |
 
 **Recommendation**: Use HarfBuzz + Opixa for maximum compatibility. Avoid CBDT fonts for production use.
 
@@ -574,24 +574,28 @@ pub fn debug_pipeline_performance(pipeline: &Pipeline) {
 ## Optimization Checklist
 
 ### Before Optimization
+
 - [ ] Profile current performance
 - [ ] Identify bottlenecks (shaping vs rendering)
 - [ ] Measure memory usage
 - [ ] Check cache hit rates
 
 ### Quick Optimizations
+
 - [ ] Enable appropriate platform backends
 - [ ] Configure font caching
 - [ ] Use output-specific renderers
 - [ ] Preload frequently used fonts
 
 ### Advanced Optimizations
+
 - [ ] Implement custom caching strategies
 - [ ] Use parallel processing for batches
 - [ ] Enable GPU acceleration when available
 - [ ] Optimize memory allocation patterns
 
 ### Monitoring
+
 - [ ] Set up performance metrics
 - [ ] Monitor memory usage over time
 - [ ] Track cache effectiveness
@@ -642,23 +646,23 @@ fn print_production_pipeline() -> Pipeline {
 
 #### Font Format Compatibility Matrix
 
-| Font Type | Recommended Backend | Performance | Notes |
-|-----------|-------------------|-------------|-------|
-| Standard TTF/OTF | HarfBuzz + Opixa | 2,584 ops/sec | Best balance |
-| Color Fonts (COLR) | HarfBuzz + Skia | 913 ops/sec | Full color support |
-| SVG Fonts | HarfBuzz + Zeno | 785 ops/sec | Best vector output |
-| CBDT Bitmap | HarfBuzz + Opixa | ~1,000 ops/sec | Limited support |
-| Emoji Fonts | HarfBuzz + Skia | 913 ops/sec | Color essential |
+| Font Type          | Recommended Backend | Performance    | Notes              |
+| ------------------ | ------------------- | -------------- | ------------------ |
+| Standard TTF/OTF   | HarfBuzz + Opixa    | 2,584 ops/sec  | Best balance       |
+| Color Fonts (COLR) | HarfBuzz + Skia     | 913 ops/sec    | Full color support |
+| SVG Fonts          | HarfBuzz + Zeno     | 785 ops/sec    | Best vector output |
+| CBDT Bitmap        | HarfBuzz + Opixa    | ~1,000 ops/sec | Limited support    |
+| Emoji Fonts        | HarfBuzz + Skia     | 913 ops/sec    | Color essential    |
 
 ### Performance Budget Guidelines
 
-| Operation | Target | Maximum |
-|-----------|--------|---------|
-| Simple shaping (Latin) | 50µs | 100µs |
-| Complex shaping (Arabic) | 100µs | 200µs |
-| Rasterization (16px) | 500µs | 1ms |
-| Color font rendering | 1ms | 2ms |
-| Total pipeline | 2ms | 5ms |
+| Operation                | Target | Maximum |
+| ------------------------ | ------ | ------- |
+| Simple shaping (Latin)   | 50µs   | 100µs   |
+| Complex shaping (Arabic) | 100µs  | 200µs   |
+| Rasterization (16px)     | 500µs  | 1ms     |
+| Color font rendering     | 1ms    | 2ms     |
+| Total pipeline           | 2ms    | 5ms     |
 
 **Note**: These targets are based on the benchmark analysis showing optimal backend combinations achieving 2,500-4,500 ops/sec.
 
@@ -787,20 +791,23 @@ impl ProductionMonitor {
 ### Optimization Roadmap
 
 #### Short-term (1-2 weeks)
+
 - [ ] Fix Zeno performance regression (mixed scripts +100% slower)
 - [ ] Implement CBDT font detection and graceful handling
 - [ ] Add performance regression alerts to monitoring
 
 #### Medium-term (1-2 months)
+
 - [ ] Implement multi-level caching (memory + disk)
 - [ ] Add automatic backend selection based on content
 - [ ] Optimize HarfBuzz + Skia combination for color fonts
 
 #### Long-term (3-6 months)
+
 - [ ] Develop GPU-accelerated renderers for batch processing
 - [ ] Implement predictive caching based on usage patterns
 - [ ] Add CBDT bitmap rendering support to all backends
 
----
+______________________________________________________________________
 
 Performance optimization starts with measurement. The benchmark analysis provides clear guidance: use HarfBuzz + CoreGraphics on macOS, HarfBuzz + Opixa cross-platform, and avoid CBDT fonts in production. Profile first, optimize the bottlenecks, implement smart caching, and monitor continuously to maintain speed.

@@ -1,4 +1,5 @@
 <!-- this_file: README.md -->
+
 # Typf v5.1.1
 
 [![CI](https://github.com/fontlaborg/typf/workflows/CI/badge.svg)](https://github.com/fontlaborg/typf/actions)
@@ -79,7 +80,7 @@ renderer implementations = 35 valid backend combinations.
 
 - **Complex scripts**: Arabic, Hindi, Thai, Hebrew, CJK — correct shaping for all
 - **Mixed directions**: RTL and LTR in the same line, handled automatically
-- **Fast output**: PNG, SVG, JSON in <1ms with optional two-level caching
+- **Fast output**: PNG, SVG, JSON in \<1ms with optional two-level caching
 - **Small footprint**: 500 KB minimal build; pay only for the backends you enable
 - **35 combinations**: 5 shapers × 7 renderers, all sharing the same pipeline API
 - **Color fonts**: COLR v0/v1, SVG glyphs, bitmap glyphs (sbix/CBDT/EBDT)
@@ -87,44 +88,44 @@ renderer implementations = 35 valid backend combinations.
 
 ## Choose your setup
 
-| Need | Command | Speed | Quality |
-|------|---------|-------|---------|
-| Fastest data | `none + JSON` | 25K ops/sec | Glyph data only |
-| Complex scripts | `harfbuzz + zeno` | 3K ops/sec | 247 grayscales |
-| macOS best | `coretext + coregraphics` | 4K ops/sec | 254 levels |
-| Pure Rust | `harfbuzz + opixa` | 2K ops/sec | 25 levels (mono) |
+| Need            | Command                   | Speed       | Quality          |
+| --------------- | ------------------------- | ----------- | ---------------- |
+| Fastest data    | `none + JSON`             | 25K ops/sec | Glyph data only  |
+| Complex scripts | `harfbuzz + zeno`         | 3K ops/sec  | 247 grayscales   |
+| macOS best      | `coretext + coregraphics` | 4K ops/sec  | 254 levels       |
+| Pure Rust       | `harfbuzz + opixa`        | 2K ops/sec  | 25 levels (mono) |
 
 ## Backend comparison
 
 ### Shapers
 
-| Backend | Scripts | Features | Performance | Platform |
-|---------|---------|----------|-------------|----------|
-| **none** | Latin only | Simple LTR | 25K ops/sec | All |
-| **harfbuzz** | All (200+) | Full OpenType | 4K ops/sec | All |
-| **icu-hb** | All + normalization | Unicode + OpenType | 3.5K ops/sec | All |
-| **coretext** | All | Native macOS | 4.5K ops/sec | macOS only |
+| Backend      | Scripts             | Features           | Performance  | Platform   |
+| ------------ | ------------------- | ------------------ | ------------ | ---------- |
+| **none**     | Latin only          | Simple LTR         | 25K ops/sec  | All        |
+| **harfbuzz** | All (200+)          | Full OpenType      | 4K ops/sec   | All        |
+| **icu-hb**   | All + normalization | Unicode + OpenType | 3.5K ops/sec | All        |
+| **coretext** | All                 | Native macOS       | 4.5K ops/sec | macOS only |
 
 ### Renderers
 
-| Backend | Anti-alias | Color | Output | Performance | Platform |
-|---------|------------|-------|--------|-------------|----------|
-| **opixa** | Monochrome | No | Bitmap | 2K ops/sec | All (pure Rust) |
-| **skia** | 256 levels | Yes (COLR/SVG/bitmap) | Bitmap/SVG | 3.5K ops/sec | All |
-| **zeno** | 256 levels | Yes (COLR/SVG/bitmap) | Bitmap/SVG | 3K ops/sec | All (pure Rust) |
-| **vello-cpu** | 256 levels | Yes (COLR/bitmap) | Bitmap | 3.5K ops/sec | All (pure Rust) |
-| **vello** | 256 levels | ⚠️ Limited (outline-only today) | Bitmap | 10K+ ops/sec | GPU required |
-| **coregraphics** | 256 levels | Yes (sbix/COLR) | Bitmap | 4K ops/sec | macOS only |
-| **json** | N/A | N/A | JSON data | 25K ops/sec | All |
+| Backend          | Anti-alias | Color                           | Output     | Performance  | Platform        |
+| ---------------- | ---------- | ------------------------------- | ---------- | ------------ | --------------- |
+| **opixa**        | Monochrome | No                              | Bitmap     | 2K ops/sec   | All (pure Rust) |
+| **skia**         | 256 levels | Yes (COLR/SVG/bitmap)           | Bitmap/SVG | 3.5K ops/sec | All             |
+| **zeno**         | 256 levels | Yes (COLR/SVG/bitmap)           | Bitmap/SVG | 3K ops/sec   | All (pure Rust) |
+| **vello-cpu**    | 256 levels | Yes (COLR/bitmap)               | Bitmap     | 3.5K ops/sec | All (pure Rust) |
+| **vello**        | 256 levels | ⚠️ Limited (outline-only today) | Bitmap     | 10K+ ops/sec | GPU required    |
+| **coregraphics** | 256 levels | Yes (sbix/COLR)                 | Bitmap     | 4K ops/sec   | macOS only      |
+| **json**         | N/A        | N/A                             | JSON data  | 25K ops/sec  | All             |
 
 ### GPU Renderers (Vello)
 
 The Vello renderers use compute-centric GPU rendering for maximum performance:
 
-| Backend | Hardware | Performance | Use Case |
-|---------|----------|-------------|----------|
-| **vello** | GPU (Metal/Vulkan/DX12) | 10K+ ops/sec | High-throughput, large text |
-| **vello-cpu** | CPU only | 3.5K ops/sec | Server, no GPU |
+| Backend       | Hardware                | Performance  | Use Case                    |
+| ------------- | ----------------------- | ------------ | --------------------------- |
+| **vello**     | GPU (Metal/Vulkan/DX12) | 10K+ ops/sec | High-throughput, large text |
+| **vello-cpu** | CPU only                | 3.5K ops/sec | Server, no GPU              |
 
 ```bash
 # GPU rendering (requires GPU)
@@ -140,42 +141,42 @@ Both use the [Vello](https://github.com/linebender/vello) engine with skrifa for
 
 For maximum performance, linra renderers combine shaping and rendering in a single OS call:
 
-| Backend | Speed vs Separate | Platform | Use Case |
-|---------|------------------|----------|----------|
-| **coretext-linra** | 2.52x faster | macOS only | High-throughput rendering |
+| Backend            | Speed vs Separate | Platform   | Use Case                  |
+| ------------------ | ----------------- | ---------- | ------------------------- |
+| **coretext-linra** | 2.52x faster      | macOS only | High-throughput rendering |
 
 The linra renderer bypasses the intermediate glyph extraction step, allowing CoreText to optimize the entire pipeline internally.
 
 ### Export Formats
 
-| Format | Size | Antialiasing | Use Case |
-|--------|------|--------------|----------|
-| **PNG** | Small | Yes | Web, print |
-| **SVG** | Scalable | Vector | Icons, logos |
-| **JSON** | Smallest | N/A | Analysis, debug |
-| **PGM/PPM** | Large | Yes/No | Testing, legacy |
+| Format      | Size     | Antialiasing | Use Case        |
+| ----------- | -------- | ------------ | --------------- |
+| **PNG**     | Small    | Yes          | Web, print      |
+| **SVG**     | Scalable | Vector       | Icons, logos    |
+| **JSON**    | Smallest | N/A          | Analysis, debug |
+| **PGM/PPM** | Large    | Yes/No       | Testing, legacy |
 
 ### Font Feature Support Matrix
 
-| Feature | none | harfbuzz | icu-hb | coretext |
-|---------|------|----------|--------|----------|
-| OpenType Layout (GPOS/GSUB) | ❌ | ✅ | ✅ | ✅ |
-| OpenType Variations (fvar) | ✅ | ✅ | ✅ | ✅ |
-| Complex scripts (Arabic, Devanagari) | ❌ | ✅ | ✅ | ✅ |
-| Emoji (segmentation) | ❌ | ⚠️ | ✅ | ✅ |
+| Feature                              | none | harfbuzz | icu-hb | coretext |
+| ------------------------------------ | ---- | -------- | ------ | -------- |
+| OpenType Layout (GPOS/GSUB)          | ❌   | ✅       | ✅     | ✅       |
+| OpenType Variations (fvar)           | ✅   | ✅       | ✅     | ✅       |
+| Complex scripts (Arabic, Devanagari) | ❌   | ✅       | ✅     | ✅       |
+| Emoji (segmentation)                 | ❌   | ⚠️       | ✅     | ✅       |
 
 ### Glyph Format Support
 
-| Format | opixa | skia | zeno | vello-cpu | vello | coregraphics | svg |
-|--------|-------|------|------|-----------|-------|--------------|-----|
-| TrueType outlines (glyf) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| CFF outlines (CFF ) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| CFF2 outlines (CFF2) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Variable fonts (gvar) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| COLR v0 (layered colors) | ❌ | ✅ | ✅ | ✅ | ❌ | ⚠️ | ❌ |
-| COLR v1 (gradients) | ❌ | ✅ | ✅ | ✅ | ❌ | ⚠️ | ❌ |
-| SVG glyphs (SVG table) | ❌ | ✅ | ✅ | ❌ | ❌ | ⚠️ | ❌ |
-| Bitmap glyphs (CBDT/sbix) | ❌ | ✅ | ✅ | ✅ | ❌ | ✅ | ❌ |
+| Format                    | opixa | skia | zeno | vello-cpu | vello | coregraphics | svg |
+| ------------------------- | ----- | ---- | ---- | --------- | ----- | ------------ | --- |
+| TrueType outlines (glyf)  | ✅    | ✅   | ✅   | ✅        | ✅    | ✅           | ✅  |
+| CFF outlines (CFF )       | ✅    | ✅   | ✅   | ✅        | ✅    | ✅           | ✅  |
+| CFF2 outlines (CFF2)      | ✅    | ✅   | ✅   | ✅        | ✅    | ✅           | ✅  |
+| Variable fonts (gvar)     | ✅    | ✅   | ✅   | ✅        | ✅    | ✅           | ✅  |
+| COLR v0 (layered colors)  | ❌    | ✅   | ✅   | ✅        | ❌    | ⚠️           | ❌  |
+| COLR v1 (gradients)       | ❌    | ✅   | ✅   | ✅        | ❌    | ⚠️           | ❌  |
+| SVG glyphs (SVG table)    | ❌    | ✅   | ✅   | ❌        | ❌    | ⚠️           | ❌  |
+| Bitmap glyphs (CBDT/sbix) | ❌    | ✅   | ✅   | ✅        | ❌    | ✅           | ❌  |
 
 **Legend:** ✅ Full support | ⚠️ Partial/via OS | ❌ Not supported
 
@@ -188,6 +189,7 @@ Typf includes scan-resistant caches (Moka TinyLFU) for shaping and rendering res
 ### Enable caching
 
 **Rust:**
+
 ```rust
 use typf::cache_config;
 
@@ -204,6 +206,7 @@ cache_config::set_caching_enabled(false);
 ```
 
 **Python:**
+
 ```python
 import typf
 
@@ -213,19 +216,20 @@ typf.set_caching_enabled(False)  # Disable
 ```
 
 **Environment variable:**
+
 ```bash
 TYPF_CACHE=1 ./your_app          # Enable at startup
 ```
 
 ### When to use caching
 
-| Scenario | Caching | Reason |
-|----------|---------|--------|
-| One-shot CLI renders | Off (default) | No repeated work |
-| Interactive UI | On | Same text re-rendered often |
-| Batch processing different texts | Off | Each text unique |
-| Batch processing same text/fonts | On | Cache hits save time |
-| Memory-constrained environment | Off | Caches use memory |
+| Scenario                         | Caching       | Reason                      |
+| -------------------------------- | ------------- | --------------------------- |
+| One-shot CLI renders             | Off (default) | No repeated work            |
+| Interactive UI                   | On            | Same text re-rendered often |
+| Batch processing different texts | Off           | Each text unique            |
+| Batch processing same text/fonts | On            | Cache hits save time        |
+| Memory-constrained environment   | Off           | Caches use memory           |
 
 ### Cache behavior (v5.0.1+)
 
@@ -257,12 +261,14 @@ cargo build --release --features export-svg
 The linra CLI supports both Rust (`typf`) and Python (`typfpy`) with identical syntax.
 
 **Show available backends:**
+
 ```bash
 typf info
 typf info --shapers --renderers --formats
 ```
 
 **Basic rendering:**
+
 ```bash
 # Simple text
 typf render "Hello World" -o output.png
@@ -275,6 +281,7 @@ typf render "Vector" -f font.ttf -O svg -o vector.svg
 ```
 
 **Advanced options:**
+
 ```bash
 # Arabic text with proper shaping
 typf render "مرحبا بالعالم" \
@@ -313,6 +320,7 @@ typf render "Text" -f color.ttf \
 ```
 
 **TrueType hinting** (opixa renderer, via the [`typftth`](https://github.com/fontlaborg/typftth) interpreter):
+
 ```bash
 # Run the font's fpgm/prep/glyph programs at 16 ppem and rasterize the hinted outline
 typf render "Hinted" -f hinted.ttf -s 16 --hinting tt -o hinted.png
@@ -323,11 +331,13 @@ typf render "Hinted" -f hinted.ttf -s 48 --hinting tt --ppem 12 -o zoomed.png
 # Does this font carry TrueType instructions at all?
 typf info --font hinted.ttf
 ```
+
 `--hinting tt` is a no-op for CFF fonts and for `glyf` fonts without
 instructions; other renderers ignore it. Dropout control follows the font's
 SCANCTRL/SCANTYPE settings.
 
 **Batch processing:**
+
 ```bash
 # Create jobs file
 cat > jobs.jsonl << 'EOF'
@@ -341,6 +351,7 @@ typf batch -i jobs.jsonl -o ./rendered/
 ```
 
 **Python CLI** (identical syntax):
+
 ```bash
 typfpy info
 typfpy render "Hello" -f font.ttf -o output.png -s 72
@@ -351,6 +362,7 @@ See [CLI_MIGRATION.md](./CLI_MIGRATION.md) for complete documentation.
 ## Use in code
 
 **Rust:**
+
 ```rust
 use typf::{Shaper, Renderer, Exporter};
 
@@ -361,6 +373,7 @@ let exported = exporter.export(&rendered)?;
 ```
 
 **Python:**
+
 ```python
 from typf import Typf, export_image
 
@@ -420,6 +433,7 @@ The benchmark tool tests all shaper × renderer combinations across fonts, sizes
 ## Limits
 
 **Bitmap width**: ~10,000 pixels max
+
 - 48px font: ~200 characters
 - 24px font: ~400 characters
 - 12px font: ~800 characters
@@ -429,10 +443,12 @@ Fix: Use smaller fonts, line wrapping, or SVG (no width limit).
 ## Troubleshooting
 
 **Build errors:**
+
 - "undeclared type" → `cargo build --all-features`
 - "Package not found" → `cargo build --no-default-features --features minimal`
 
 **Runtime errors:**
+
 - "no attribute 'Typf'" → Rebuild Python bindings
 - "Invalid bitmap dimensions" → Text too wide, use smaller font or SVG
 - "Font not found" → Check path and format (TrueType/OpenType)

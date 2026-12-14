@@ -227,7 +227,7 @@ cargo build --release --features shaping-hb,render-skia
 - [Architecture](03-architecture-overview.md) - How it works
 - [Six-Stage Pipeline](05-six-stage-pipeline.md) - Core concepts
 
----
+______________________________________________________________________
 
 Typf is installed. Start rendering text.
 

@@ -6,7 +6,9 @@ from typfpy import Typf, export_image
 
 if len(sys.argv) < 3:
     print("Usage: python render_with_font.py <font_path> <text>")
-    print("Example: python render_with_font.py /System/Library/Fonts/Arial.ttf 'Hello World'")
+    print(
+        "Example: python render_with_font.py /System/Library/Fonts/Arial.ttf 'Hello World'"
+    )
     sys.exit(1)
 
 font_path = sys.argv[1]

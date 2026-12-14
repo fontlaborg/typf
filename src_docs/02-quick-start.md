@@ -24,16 +24,19 @@ That's it. The build script installs everything you need.
 ## Your First Render
 
 Rust CLI:
+
 ```bash
 typf render "Hello, 世界!" -f /System/Library/Fonts/Arial.ttf -o hello.png
 ```
 
 Python CLI:
+
 ```bash
 typfpy render "Hello, 世界!" -f /System/Library/Fonts/Arial.ttf -o hello.png
 ```
 
 Python API:
+
 ```python
 from typfpy import Typf, export_image
 
@@ -56,11 +59,11 @@ typf render "Sample" -f font.ttf --shaper harfbuzz --renderer skia -o out.png
 ## What Just Happened
 
 1. **Input**: Your text entered the pipeline
-2. **Unicode**: Script detection and bidi analysis
-3. **Font**: Font loaded and matched to your text
-4. **Shaping**: HarfBuzz positioned each glyph
-5. **Rendering**: Skia drew the pixels
-6. **Export**: PNG file written to disk
+1. **Unicode**: Script detection and bidi analysis
+1. **Font**: Font loaded and matched to your text
+1. **Shaping**: HarfBuzz positioned each glyph
+1. **Rendering**: Skia drew the pixels
+1. **Export**: PNG file written to disk
 
 ## Next Steps
 

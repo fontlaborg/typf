@@ -4,13 +4,13 @@ Typf exports rendered text to multiple formats for different use cases.
 
 ## Available Formats
 
-| Format | Type | Use Case | Size | Quality |
-|--------|------|----------|------|---------|
-| PNG | Raster | Web, documents | Medium | High |
-| SVG | Vector | Web, print | Small | Excellent |
-| PDF | Vector | Print, documents | Small | Excellent |
-| PNM | Raster | Testing, debugging | Large | Medium |
-| JSON | Data | Debugging, analysis | Medium | N/A |
+| Format | Type   | Use Case            | Size   | Quality   |
+| ------ | ------ | ------------------- | ------ | --------- |
+| PNG    | Raster | Web, documents      | Medium | High      |
+| SVG    | Vector | Web, print          | Small  | Excellent |
+| PDF    | Vector | Print, documents    | Small  | Excellent |
+| PNM    | Raster | Testing, debugging  | Large  | Medium    |
+| JSON   | Data   | Debugging, analysis | Medium | N/A       |
 
 ## Quick Export
 
@@ -106,6 +106,7 @@ SVG creates scalable vector graphics perfect for web and print.
 ```
 
 **Solution**: Detect CBDT fonts and handle them appropriately:
+
 ```rust
 fn safe_svg_export(output: &RenderOutput, font: &Font) -> Result<String> {
     if is_cbdt_font(font) {
@@ -353,21 +354,25 @@ let pretty_json = json_exporter.export_pretty(&output, 2)?;
 Choose the right format for your needs:
 
 ### Web Use
+
 - **PNG**: For raster images with transparency
 - **SVG**: For scalable icons and graphics
 - **Size**: Prefer PNG for photos, SVG for text/shapes
 
 ### Print Production
+
 - **PDF**: For final documents with proper fonts
 - **SVG**: For vector graphics in design software
 - **High-DPI PNG**: For raster images in layouts
 
 ### Development/Testing
+
 - **JSON**: For debugging and analysis
 - **PNM**: Simple format for unit tests
 - **SVG**: Easy to inspect in browsers
 
 ### Data Processing
+
 - **JSON**: Structured data for pipelines
 - **PNG**: Compressed image data
 - **Raw buffers**: For further processing
@@ -375,12 +380,12 @@ Choose the right format for your needs:
 ## Performance Comparison
 
 | Format | Export Speed | File Size | Memory |
-|--------|--------------|-----------|---------|
-| PNG | 15ms | 45KB | 8MB |
-| SVG | 5ms | 12KB | 2MB |
-| PDF | 25ms | 18KB | 6MB |
-| PNM | 2ms | 1.5MB | 8MB |
-| JSON | 8ms | 89KB | 4MB |
+| ------ | ------------ | --------- | ------ |
+| PNG    | 15ms         | 45KB      | 8MB    |
+| SVG    | 5ms          | 12KB      | 2MB    |
+| PDF    | 25ms         | 18KB      | 6MB    |
+| PNM    | 2ms          | 1.5MB     | 8MB    |
+| JSON   | 8ms          | 89KB      | 4MB    |
 
 ## Advanced Configuration
 
@@ -554,6 +559,6 @@ fn test_json_structure() {
 }
 ```
 
----
+______________________________________________________________________
 
 Export formats let you deliver rendered text exactly where it's needed. Pick the right format for your use case and configure the options for optimal results.

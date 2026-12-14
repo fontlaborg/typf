@@ -1,5 +1,16 @@
 [package]
-exclude = ["**/CLAUDE.md", "**/AGENTS.md", "**/WORK.md", "**/REVIEW.md", "**/TASKS.md", "**/.env", "**/.DS_Store", "**/__pycache__/**", "**/*.pyc", "**/*.log"]
+exclude = [
+  "**/CLAUDE.md",
+  "**/AGENTS.md",
+  "**/WORK.md",
+  "**/REVIEW.md",
+  "**/TASKS.md",
+  "**/.env",
+  "**/.DS_Store",
+  "**/__pycache__/**",
+  "**/*.pyc",
+  "**/*.log",
+]
 name = "typf-export-svg"
 version.workspace = true
 rust-version.workspace = true
@@ -24,4 +35,8 @@ typf-render-color = { workspace = true, optional = true }
 [features]
 default = []
 # Enable embedding bitmap glyphs as base64 PNG images in SVG
-bitmap-embed = ["dep:base64", "dep:typf-render-color", "typf-render-color/bitmap"]
+bitmap-embed = [
+  "dep:base64",
+  "dep:typf-render-color",
+  "typf-render-color/bitmap",
+]

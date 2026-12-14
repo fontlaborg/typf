@@ -65,9 +65,10 @@ impl GlyphCache {
 ```
 
 Cache layers:
+
 1. **Bitmap cache** - Final rendered pixels
-2. **Outline cache** - Vector outlines for scaling
-3. **Metrics cache** - Glyph measurements
+1. **Outline cache** - Vector outlines for scaling
+1. **Metrics cache** - Glyph measurements
 
 LRU eviction keeps memory usage bounded.
 
@@ -184,6 +185,7 @@ impl SharedResources {
 ```
 
 Different synchronization for different use cases:
+
 - **DashMap** - Lock-free concurrent hash map
 - **RwLock** - Multiple readers, exclusive writer
 - **Mutex** - Exclusive access for complex operations
@@ -350,11 +352,11 @@ pub fn allocate_font_data(path: &Path) -> Result<&'static [u8]> {
 ## Best Practices
 
 1. **Load once, share everywhere** - Font data is immutable
-2. **Cache aggressively, evict intelligently** - LRU for most things
-3. **Reuse buffers** - Object pools for temporary data
-4. **Track usage** - Know where memory goes
-5. **Clean up periodically** - Don't let caches grow forever
-6. **Profile in debug** - Find memory leaks early
+1. **Cache aggressively, evict intelligently** - LRU for most things
+1. **Reuse buffers** - Object pools for temporary data
+1. **Track usage** - Know where memory goes
+1. **Clean up periodically** - Don't let caches grow forever
+1. **Profile in debug** - Find memory leaks early
 
 ## Common Pitfalls
 
@@ -389,6 +391,6 @@ if cache.total_size() < MAX_CACHE_SIZE {
 }
 ```
 
----
+______________________________________________________________________
 
 Smart memory management makes text rendering fast. Load once, cache wisely, clean up regularly.

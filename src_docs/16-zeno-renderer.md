@@ -5,6 +5,7 @@ Zeno renders high-quality vector graphics with precise curve handling and smooth
 ## What Zeno Does
 
 Zeno transforms shaped glyphs into vector paths with:
+
 - Exact Bézier curve preservation
 - Anti-aliased edge rendering
 - Gradient and transparency support
@@ -23,24 +24,26 @@ pub struct ZenoRenderer {
 ## When to Use Zeno
 
 Choose Zeno when you need:
+
 - Vector output (SVG, PDF)
 - High-quality printed typography
 - Complex visual effects
 - Precise curve control
 
 Skip Zeno for:
+
 - Simple bitmap rendering
 - Maximum speed requirements
 - Minimal binary size
 
 ## Performance Profile
 
-| Task | Skia | Opixa | Zeno |
-|------|------|------|------|
-| Small text (12pt) | 0.8ms | 0.3ms | 1.2ms |
+| Task               | Skia  | Opixa | Zeno  |
+| ------------------ | ----- | ----- | ----- |
+| Small text (12pt)  | 0.8ms | 0.3ms | 1.2ms |
 | Medium text (24pt) | 1.5ms | 0.7ms | 2.1ms |
-| Large text (48pt) | 3.2ms | 1.8ms | 3.8ms |
-| Vector export | 0.5ms | N/A | 0.3ms |
+| Large text (48pt)  | 3.2ms | 1.8ms | 3.8ms |
+| Vector export      | 0.5ms | N/A   | 0.3ms |
 
 Zeno excels at vector export quality but is slower than raster renderers.
 
@@ -365,6 +368,6 @@ renderer.set_quality(RenderQuality::High); // Similar to Skia quality
 renderer.set_antialiasing(AntialiasingLevel::High); // Like Skia anti-aliasing
 ```
 
----
+______________________________________________________________________
 
 Zeno provides the highest quality vector rendering with precise curve control and advanced effects. Use it when visual quality matters more than raw speed.

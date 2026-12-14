@@ -19,6 +19,7 @@ Input → Unicode → Fonts → Shape → Render → Export
 ```
 
 Mix and match backends:
+
 - **Shapers**: HarfBuzz, CoreText, DirectWrite, or None
 - **Renderers**: Skia, Opixa, Zeno, CoreGraphics, or JSON
 - **Exports**: PNG, SVG, PNM, or structured data
@@ -31,9 +32,9 @@ Typf gives you the right tool for the job. Use only what you need.
 
 ## Performance
 
-- **<1ms** rendering for most text
+- **\<1ms** rendering for most text
 - **>10 GB/s** throughput with SIMD
-- **<500KB** minimal builds
+- **\<500KB** minimal builds
 - **Zero-copy** font loading
 
 ## Where it works

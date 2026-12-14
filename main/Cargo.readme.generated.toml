@@ -30,25 +30,25 @@ fontdb = ["dep:typf-fontdb"]
 input = ["dep:typf-input"]
 # Export formats
 export-pnm = ["dep:typf-export"]
-export-png = []  # Future: requires image crate
-export-svg = []  # Future: requires svg crate
-export-pdf = []  # Future: requires pdf writer
+export-png = []                  # Future: requires image crate
+export-svg = []                  # Future: requires svg crate
+export-pdf = []                  # Future: requires pdf writer
 # Shaping backends
 shaping-none = ["dep:typf-shape-none"]
 shaping-hb = ["dep:typf-shape-hb"]
-shaping-icu-hb = ["shaping-hb"]  # Future: ["dep:typf-shape-icu-hb"]
-shaping-mac = []  # Future: ["dep:typf-shape-mac"]
-shaping-win = []  # Future: ["dep:typf-shape-win"]
+shaping-icu-hb = ["shaping-hb"]        # Future: ["dep:typf-shape-icu-hb"]
+shaping-mac = []                       # Future: ["dep:typf-shape-mac"]
+shaping-win = []                       # Future: ["dep:typf-shape-win"]
 # Rendering backends
 render-opixa = ["dep:typf-render-opixa"]
-render-skia = []  # Future: ["dep:typf-render-skia"]
-render-zeno = []  # Future: ["dep:typf-render-zeno"]
-render-mac = []  # Future: ["dep:typf-render-mac"]
-render-win = []  # Future: ["dep:typf-render-win"]
+render-skia = []                         # Future: ["dep:typf-render-skia"]
+render-zeno = []                         # Future: ["dep:typf-render-zeno"]
+render-mac = []                          # Future: ["dep:typf-render-mac"]
+render-win = []                          # Future: ["dep:typf-render-win"]
 # Advanced features
-simd = []  # Enable SIMD optimizations
-parallel = []  # Enable parallel processing
-auto-backend = []  # Auto-select best backend for platform
+simd = []         # Enable SIMD optimizations
+parallel = []     # Enable parallel processing
+auto-backend = [] # Auto-select best backend for platform
 # Full build with all features
 full = [
   "unicode",

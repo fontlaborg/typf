@@ -1,19 +1,20 @@
 <!-- this_file: src_docs/28-gpu-vs-cpu-vello.md -->
+
 # GPU vs CPU Vello
 
 Typf ships **two** renderers built on the [Vello](https://github.com/linebender/vello)
 engine, and they are routinely confused. They share path-rasterization code but
 target completely different execution environments.
 
-| | `vello` (GPU) | `vello-cpu` (CPU) |
-|---|---|---|
-| Crate | `typf-render-vello` | `typf-render-vello-cpu` |
-| Feature flag | `render-vello` | `render-vello-cpu` |
-| Executes on | GPU via `wgpu` (Metal / Vulkan / DX12) | CPU only, pure Rust |
-| Requires a GPU | **Yes** | No |
-| Throughput | 10K+ ops/sec (large text) | ~3.5K ops/sec |
-| Colour glyphs | ⚠️ Outline-only today (no COLR / SVG / bitmap) | COLR + bitmap supported |
-| Typical use | High-throughput / large canvases on a GPU host | Servers, CI, headless, no-GPU machines |
+|                | `vello` (GPU)                                  | `vello-cpu` (CPU)                      |
+| -------------- | ---------------------------------------------- | -------------------------------------- |
+| Crate          | `typf-render-vello`                            | `typf-render-vello-cpu`                |
+| Feature flag   | `render-vello`                                 | `render-vello-cpu`                     |
+| Executes on    | GPU via `wgpu` (Metal / Vulkan / DX12)         | CPU only, pure Rust                    |
+| Requires a GPU | **Yes**                                        | No                                     |
+| Throughput     | 10K+ ops/sec (large text)                      | ~3.5K ops/sec                          |
+| Colour glyphs  | ⚠️ Outline-only today (no COLR / SVG / bitmap) | COLR + bitmap supported                |
+| Typical use    | High-throughput / large canvases on a GPU host | Servers, CI, headless, no-GPU machines |
 
 ## Which one should I use?
 

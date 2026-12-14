@@ -21,21 +21,21 @@ typf = { git = "https://github.com/fontlaborg/typf.git", features = ["full"] }
 
 ### Feature flags
 
-| Feature | Description |
-|---------|-------------|
-| `minimal` | NoneShaper + OpixaRenderer (pure Rust, no deps) |
-| `shaping-hb` | HarfBuzz shaper (complex scripts) |
-| `shaping-hr` | Pure Rust HarfBuzz alternative (harfrust) |
-| `shaping-ct` | CoreText shaper (macOS only) |
-| `shaping-icu-hb` | ICU + HarfBuzz (best Unicode support) |
-| `render-opixa` | Opixa rasterizer (pure Rust, SIMD) |
-| `render-zeno` | Zeno rasterizer (pure Rust, 256-level AA) |
-| `render-skia` | tiny-skia renderer (color fonts) |
-| `render-vello-cpu` | Vello CPU renderer (high quality) |
-| `render-cg` | CoreGraphics renderer (macOS only) |
-| `export-png` | PNG export via image crate |
-| `export-svg` | SVG export |
-| `fontdb` | System font discovery |
+| Feature            | Description                                     |
+| ------------------ | ----------------------------------------------- |
+| `minimal`          | NoneShaper + OpixaRenderer (pure Rust, no deps) |
+| `shaping-hb`       | HarfBuzz shaper (complex scripts)               |
+| `shaping-hr`       | Pure Rust HarfBuzz alternative (harfrust)       |
+| `shaping-ct`       | CoreText shaper (macOS only)                    |
+| `shaping-icu-hb`   | ICU + HarfBuzz (best Unicode support)           |
+| `render-opixa`     | Opixa rasterizer (pure Rust, SIMD)              |
+| `render-zeno`      | Zeno rasterizer (pure Rust, 256-level AA)       |
+| `render-skia`      | tiny-skia renderer (color fonts)                |
+| `render-vello-cpu` | Vello CPU renderer (high quality)               |
+| `render-cg`        | CoreGraphics renderer (macOS only)              |
+| `export-png`       | PNG export via image crate                      |
+| `export-svg`       | SVG export                                      |
+| `fontdb`           | System font discovery                           |
 
 ## Basic usage
 
@@ -156,13 +156,13 @@ TYPF_CACHE=1 cargo run --release
 
 ### When to enable caching
 
-| Use case | Enable caching? |
-|----------|-----------------|
-| One-shot renders (CLI) | No (default) |
-| Interactive UI with re-renders | Yes |
-| Server rendering same content | Yes |
-| Batch processing unique texts | No |
-| Memory-constrained systems | No |
+| Use case                       | Enable caching? |
+| ------------------------------ | --------------- |
+| One-shot renders (CLI)         | No (default)    |
+| Interactive UI with re-renders | Yes             |
+| Server rendering same content  | Yes             |
+| Batch processing unique texts  | No              |
+| Memory-constrained systems     | No              |
 
 ### Cache behavior
 

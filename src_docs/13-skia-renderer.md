@@ -19,11 +19,11 @@ pub struct SkiaRenderer {
 
 ## Performance
 
-| Text Size | vs Opixa Renderer | Memory | Quality |
-|-----------|------------------|---------|---------|
-| Small (12pt) | 2x faster | +50% | Better anti-aliasing |
-| Medium (24pt) | 3x faster | +40% | Superior subpixel |
-| Large (48pt) | 4x faster | +30% | Hardware acceleration |
+| Text Size     | vs Opixa Renderer | Memory | Quality               |
+| ------------- | ----------------- | ------ | --------------------- |
+| Small (12pt)  | 2x faster         | +50%   | Better anti-aliasing  |
+| Medium (24pt) | 3x faster         | +40%   | Superior subpixel     |
+| Large (48pt)  | 4x faster         | +30%   | Hardware acceleration |
 
 ## When to Use Skia
 
@@ -123,11 +123,11 @@ let renderer = SkiaRenderer::with_gpu(context, width, height)?;
 
 ### GPU Performance
 
-| Operation | CPU vs GPU | Speedup |
-|-----------|------------|---------|
-| Large text (1000+ glyphs) | 5x faster | |
-| Complex transforms | 8x faster | |
-| Heavy blending | 10x faster | |
+| Operation                 | CPU vs GPU | Speedup |
+| ------------------------- | ---------- | ------- |
+| Large text (1000+ glyphs) | 5x faster  |         |
+| Complex transforms        | 8x faster  |         |
+| Heavy blending            | 10x faster |         |
 
 ## Export Formats
 
@@ -213,10 +213,10 @@ renderer.set_mask_filter(mask_filter);
 ## Performance Tips
 
 1. **Reuse surfaces** - expensive to create
-2. **Batch operations** - minimize state changes
-3. **Use GPU** - for large text or complex effects
-4. **Cache fonts** - avoid repeated loading
-5. **Optimize transforms** - combine when possible
+1. **Batch operations** - minimize state changes
+1. **Use GPU** - for large text or complex effects
+1. **Cache fonts** - avoid repeated loading
+1. **Optimize transforms** - combine when possible
 
 ## Memory Management
 
@@ -257,6 +257,6 @@ let bitmap = renderer.render(&shaped_text)?;
 // Results should match, with better quality
 ```
 
----
+______________________________________________________________________
 
 Skia provides the highest quality text rendering with hardware acceleration. Use it when you need superior visual output or advanced graphics features.

@@ -64,7 +64,7 @@ class LinraReport:
         quality_data = {}
 
         for png_file in png_files:
-            parts = png_file.stem.split('-')
+            parts = png_file.stem.split("-")
             if len(parts) >= 4:
                 shaper = parts[1]
                 renderer = parts[2]
@@ -72,7 +72,7 @@ class LinraReport:
 
                 try:
                     img = Image.open(png_file)
-                    arr = np.array(img.convert('L'))
+                    arr = np.array(img.convert("L"))
 
                     # Calculate metrics
                     coverage = float(np.sum(arr < 255) / arr.size * 100)
@@ -81,14 +81,14 @@ class LinraReport:
 
                     key = f"{shaper}+{renderer}+{text}"
                     quality_data[key] = {
-                        'shaper': shaper,
-                        'renderer': renderer,
-                        'text': text,
-                        'coverage': coverage,
-                        'unique_grays': unique_grays,
-                        'file_size_kb': file_size,
-                        'width': img.width,
-                        'height': img.height
+                        "shaper": shaper,
+                        "renderer": renderer,
+                        "text": text,
+                        "coverage": coverage,
+                        "unique_grays": unique_grays,
+                        "file_size_kb": file_size,
+                        "width": img.width,
+                        "height": img.height,
                     }
                 except Exception as e:
                     print(f"⚠ Failed to analyze {png_file}: {e}")
@@ -121,23 +121,29 @@ class LinraReport:
             lines.append("### Overall Statistics")
             lines.append("")
 
-            if 'summary' in benchmark_data:
-                summary = benchmark_data['summary']
+            if "summary" in benchmark_data:
+                summary = benchmark_data["summary"]
                 lines.append(f"- **Total Runs**: {summary.get('total_runs', 0)}")
                 lines.append(f"- **Successful**: {summary.get('successful', 0)}")
                 lines.append(f"- **Failed**: {summary.get('failed', 0)}")
-                lines.append(f"- **Success Rate**: {summary.get('success_rate', 0):.1f}%")
+                lines.append(
+                    f"- **Success Rate**: {summary.get('success_rate', 0):.1f}%"
+                )
                 lines.append("")
 
             # Top performers
-            if 'benchmarks' in benchmark_data:
-                benchmarks = benchmark_data['benchmarks']
+            if "benchmarks" in benchmark_data:
+                benchmarks = benchmark_data["benchmarks"]
 
                 # Find fastest
-                fastest = min(benchmarks, key=lambda x: x.get('avg_time_ms', float('inf')))
+                fastest = min(
+                    benchmarks, key=lambda x: x.get("avg_time_ms", float("inf"))
+                )
                 lines.append("### ⚡ Fastest Configuration")
                 lines.append("")
-                lines.append(f"- **Backend**: {fastest['shaper']} + {fastest['renderer']}")
+                lines.append(
+                    f"- **Backend**: {fastest['shaper']} + {fastest['renderer']}"
+                )
                 lines.append(f"- **Text**: {fastest['text']}")
                 lines.append(f"- **Avg Time**: {fastest['avg_time_ms']:.2f} ms")
                 lines.append(f"- **Ops/sec**: {fastest['ops_per_sec']:.1f}")
@@ -149,7 +155,7 @@ class LinraReport:
                 lines.append("| Shaper | Renderer | Text | Avg Time (ms) | Ops/sec |")
                 lines.append("|--------|----------|------|---------------|---------|")
 
-                for b in sorted(benchmarks, key=lambda x: x.get('avg_time_ms', 0))[:10]:
+                for b in sorted(benchmarks, key=lambda x: x.get("avg_time_ms", 0))[:10]:
                     lines.append(
                         f"| {b['shaper']} | {b['renderer']} | {b['text']} | "
                         f"{b['avg_time_ms']:.2f} | {b['ops_per_sec']:.1f} |"
@@ -166,17 +172,19 @@ class LinraReport:
             lines.append("")
 
             for key, data in sorted(pixel_diff_data.items()):
-                shaper = data['shaper']
-                text = data['text']
-                comparisons = data['comparisons']
+                shaper = data["shaper"]
+                text = data["text"]
+                comparisons = data["comparisons"]
 
                 lines.append(f"#### {shaper.upper()} Shaper - {text.upper()} Text")
                 lines.append("")
                 lines.append("| Renderer 1 | Renderer 2 | MSE | PSNR (dB) | Max Diff |")
                 lines.append("|------------|------------|-----|-----------|----------|")
 
-                for comp in sorted(comparisons, key=lambda x: x['psnr'], reverse=True):
-                    psnr_str = "∞" if comp['psnr'] == float('inf') else f"{comp['psnr']:.2f}"
+                for comp in sorted(comparisons, key=lambda x: x["psnr"], reverse=True):
+                    psnr_str = (
+                        "∞" if comp["psnr"] == float("inf") else f"{comp['psnr']:.2f}"
+                    )
                     lines.append(
                         f"| {comp['renderer1']} | {comp['renderer2']} | "
                         f"{comp['mse']:.2f} | {psnr_str} | {comp['max_diff']:.1f} |"
@@ -186,16 +194,16 @@ class LinraReport:
             # Best matches
             all_comparisons = []
             for data in pixel_diff_data.values():
-                for comp in data['comparisons']:
-                    comp['shaper'] = data['shaper']
-                    comp['text'] = data['text']
+                for comp in data["comparisons"]:
+                    comp["shaper"] = data["shaper"]
+                    comp["text"] = data["text"]
                     all_comparisons.append(comp)
 
             if all_comparisons:
                 best_matches = sorted(
-                    [c for c in all_comparisons if c['psnr'] != float('inf')],
-                    key=lambda x: x['psnr'],
-                    reverse=True
+                    [c for c in all_comparisons if c["psnr"] != float("inf")],
+                    key=lambda x: x["psnr"],
+                    reverse=True,
                 )[:5]
 
                 lines.append("### 🏆 Most Similar Renderer Pairs")
@@ -207,15 +215,16 @@ class LinraReport:
                     )
                 lines.append("")
 
-                worst_matches = sorted(
-                    all_comparisons,
-                    key=lambda x: x['psnr']
-                )[:5]
+                worst_matches = sorted(all_comparisons, key=lambda x: x["psnr"])[:5]
 
                 lines.append("### ⚠️ Most Different Renderer Pairs")
                 lines.append("")
                 for i, comp in enumerate(worst_matches, 1):
-                    psnr_str = "N/A" if comp['psnr'] == float('inf') else f"{comp['psnr']:.2f} dB"
+                    psnr_str = (
+                        "N/A"
+                        if comp["psnr"] == float("inf")
+                        else f"{comp['psnr']:.2f} dB"
+                    )
                     lines.append(
                         f"{i}. **{comp['renderer1']}** vs **{comp['renderer2']}** "
                         f"({comp['shaper']}/{comp['text']}): {psnr_str}"
@@ -230,7 +239,7 @@ class LinraReport:
             # Group by renderer
             by_renderer = {}
             for key, data in quality_data.items():
-                renderer = data['renderer']
+                renderer = data["renderer"]
                 if renderer not in by_renderer:
                     by_renderer[renderer] = []
                 by_renderer[renderer].append(data)
@@ -242,9 +251,9 @@ class LinraReport:
             lines.append("|----------|--------------|-----------|---------------|")
 
             for renderer, items in sorted(by_renderer.items()):
-                avg_coverage = sum(i['coverage'] for i in items) / len(items)
-                avg_grays = sum(i['unique_grays'] for i in items) / len(items)
-                avg_size = sum(i['file_size_kb'] for i in items) / len(items)
+                avg_coverage = sum(i["coverage"] for i in items) / len(items)
+                avg_grays = sum(i["unique_grays"] for i in items) / len(items)
+                avg_size = sum(i["file_size_kb"] for i in items) / len(items)
 
                 lines.append(
                     f"| {renderer} | {avg_coverage:.2f}% | {avg_grays:.1f} | {avg_size:.2f} |"
@@ -252,10 +261,12 @@ class LinraReport:
             lines.append("")
 
             # Best anti-aliasing
-            best_aa = max(quality_data.values(), key=lambda x: x['unique_grays'])
+            best_aa = max(quality_data.values(), key=lambda x: x["unique_grays"])
             lines.append("### 🎨 Best Anti-Aliasing")
             lines.append("")
-            lines.append(f"**{best_aa['renderer']}** ({best_aa['shaper']}/{best_aa['text']})")
+            lines.append(
+                f"**{best_aa['renderer']}** ({best_aa['shaper']}/{best_aa['text']})"
+            )
             lines.append(f"- {best_aa['unique_grays']} unique gray levels")
             lines.append(f"- {best_aa['coverage']:.2f}% coverage")
             lines.append("")
@@ -264,10 +275,10 @@ class LinraReport:
         lines.append("## 4. Recommendations")
         lines.append("")
 
-        if benchmark_data and 'benchmarks' in benchmark_data:
+        if benchmark_data and "benchmarks" in benchmark_data:
             fastest = min(
-                benchmark_data['benchmarks'],
-                key=lambda x: x.get('avg_time_ms', float('inf'))
+                benchmark_data["benchmarks"],
+                key=lambda x: x.get("avg_time_ms", float("inf")),
             )
             lines.append("### ⚡ For Maximum Performance")
             lines.append(f"Use **{fastest['shaper']}** + **{fastest['renderer']}**")
@@ -282,9 +293,11 @@ class LinraReport:
 
         if quality_data:
             lines.append("### 🎨 For Visual Quality")
-            best_aa = max(quality_data.values(), key=lambda x: x['unique_grays'])
+            best_aa = max(quality_data.values(), key=lambda x: x["unique_grays"])
             lines.append(f"Use **{best_aa['renderer']}** for best anti-aliasing")
-            lines.append(f"- {best_aa['unique_grays']} gray levels for smooth rendering")
+            lines.append(
+                f"- {best_aa['unique_grays']} gray levels for smooth rendering"
+            )
             lines.append("")
 
         lines.append("---")
@@ -297,10 +310,10 @@ class LinraReport:
     def generate_json_report(self) -> Dict[str, Any]:
         """Generate comprehensive JSON report."""
         return {
-            'generated_at': datetime.now().isoformat(),
-            'performance': self.load_benchmark_data(),
-            'visual_quality': self.load_pixel_diff_data(),
-            'image_quality': self.analyze_quality_metrics()
+            "generated_at": datetime.now().isoformat(),
+            "performance": self.load_benchmark_data(),
+            "visual_quality": self.load_pixel_diff_data(),
+            "image_quality": self.analyze_quality_metrics(),
         }
 
     def save_reports(self):
@@ -311,14 +324,14 @@ class LinraReport:
         # Generate markdown report
         markdown = self.generate_markdown_report()
         md_path = self.output_dir / "linra_analysis.md"
-        with open(md_path, 'w') as f:
+        with open(md_path, "w") as f:
             f.write(markdown)
         print(f"✅ Saved markdown report: {md_path}")
 
         # Generate JSON report
         json_data = self.generate_json_report()
         json_path = self.output_dir / "linra_analysis.json"
-        with open(json_path, 'w') as f:
+        with open(json_path, "w") as f:
             json.dump(json_data, f, indent=2)
         print(f"✅ Saved JSON report: {json_path}")
 

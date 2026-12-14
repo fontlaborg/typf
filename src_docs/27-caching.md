@@ -1,4 +1,5 @@
 <!-- this_file: src_docs/27-caching.md -->
+
 # Caching
 
 Typf can cache the two most expensive intermediate results in the pipeline:
@@ -7,10 +8,10 @@ one-shot renders stay predictable and allocate no extra memory.
 
 ## What is cached
 
-| Cache | Crate type | Keyed on |
-|-------|------------|----------|
+| Cache             | Crate type                               | Keyed on                                                            |
+| ----------------- | ---------------------------------------- | ------------------------------------------------------------------- |
 | **Shaping cache** | `typf_core::shaping_cache::ShapingCache` | text + font hash + size + features + variations + language + script |
-| **Glyph cache** | `typf_core::glyph_cache::GlyphCache` | shaped glyph stream + render params + font identity + renderer name |
+| **Glyph cache**   | `typf_core::glyph_cache::GlyphCache`     | shaped glyph stream + render params + font identity + renderer name |
 
 A cache hit on the shaping cache skips the (relatively expensive) HarfBuzz/ICU
 shaping step. A glyph-cache hit skips rasterization entirely and returns the
@@ -70,13 +71,13 @@ the cache in one test cannot leak into another.
 
 ## When to turn it on
 
-| Scenario | Caching | Why |
-|----------|---------|-----|
-| One-shot CLI renders | Off (default) | Nothing is repeated |
-| Interactive UI re-rendering the same string | On | Frequent re-shaping of identical input |
-| Batch over *different* texts | Off | Every input is unique — pure overhead |
-| Batch over the *same* text/font set | On | Cache hits pay for themselves |
-| Memory-constrained host | Off | Caches reserve memory |
+| Scenario                                    | Caching       | Why                                    |
+| ------------------------------------------- | ------------- | -------------------------------------- |
+| One-shot CLI renders                        | Off (default) | Nothing is repeated                    |
+| Interactive UI re-rendering the same string | On            | Frequent re-shaping of identical input |
+| Batch over *different* texts                | Off           | Every input is unique — pure overhead  |
+| Batch over the *same* text/font set         | On            | Cache hits pay for themselves          |
+| Memory-constrained host                     | Off           | Caches reserve memory                  |
 
 ## Rule of thumb
 

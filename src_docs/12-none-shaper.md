@@ -31,7 +31,7 @@ impl Shaper for NoneShaper {
 ## Performance
 
 | Text Length | vs HarfBuzz | Memory Usage |
-|-------------|-------------|--------------|
+| ----------- | ----------- | ------------ |
 | 100 chars   | 10x faster  | 80% less     |
 | 1000 chars  | 15x faster  | 85% less     |
 | 10000 chars | 20x faster  | 90% less     |
@@ -72,8 +72,8 @@ What you **don't** get:
 
 ### Example: Missing Ligatures
 
-Input: "ffi"  
-Expected with shaping: "ﬃ" (single ligature glyph)  
+Input: "ffi"\
+Expected with shaping: "ﬃ" (single ligature glyph)\
 None shaper output: "ffi" (three separate glyphs)
 
 ## Use Cases
@@ -210,6 +210,6 @@ if needs_complex_text() {
 let shaper = select_shaper_for_use_case(use_case);
 ```
 
----
+______________________________________________________________________
 
 The None shaper gives you a fast, predictable baseline for text processing. Use it to test your pipeline, measure performance, or handle simple text where complex shaping isn't needed.

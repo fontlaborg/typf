@@ -1,5 +1,16 @@
 [package]
-exclude = ["**/CLAUDE.md", "**/AGENTS.md", "**/WORK.md", "**/REVIEW.md", "**/TASKS.md", "**/.env", "**/.DS_Store", "**/__pycache__/**", "**/*.pyc", "**/*.log"]
+exclude = [
+  "**/CLAUDE.md",
+  "**/AGENTS.md",
+  "**/WORK.md",
+  "**/REVIEW.md",
+  "**/TASKS.md",
+  "**/.env",
+  "**/.DS_Store",
+  "**/__pycache__/**",
+  "**/*.pyc",
+  "**/*.log",
+]
 name = "typf"
 version.workspace = true
 authors.workspace = true
@@ -97,13 +108,13 @@ typf-shape-none = { workspace = true }
 
 [features]
 default = ["export-pnm", "fontdb", "minimal", "unicode"]
-auto-backend = []  # Auto-select best backend for platform
+auto-backend = []                                           # Auto-select best backend for platform
 console_error_panic_hook = ["dep:console_error_panic_hook"]
-export-pdf = []  # Future: requires pdf writer
-export-png = []  # Future: requires image crate
+export-pdf = []                                             # Future: requires pdf writer
+export-png = []                                             # Future: requires image crate
 # Export formats
 export-pnm = ["dep:typf-export"]
-export-svg = []  # Future: requires svg crate
+export-svg = []                  # Future: requires svg crate
 fontdb = ["dep:typf-fontdb"]
 # Full build with all features
 full = [
@@ -125,26 +136,26 @@ full = [
 input = ["dep:typf-input"]
 # Minimal configuration (no external dependencies)
 minimal = ["render-opixa", "shaping-none"]
-parallel = []  # Enable parallel processing
+parallel = []                              # Enable parallel processing
 render-cg = ["dep:typf-render-cg"]
 # Rendering backends
 render-json = ["dep:typf-render-json"]
-render-mac = ["render-cg"]  # Alias for CoreGraphics
+render-mac = ["render-cg"]                            # Alias for CoreGraphics
 render-opixa = ["dep:typf-render-opixa"]
 render-skia = ["dep:typf-render-skia"]
 render-vello-cpu = ["dep:typf-render-vello-cpu"]
 render-vello = ["dep:typf-render-vello"]
-render-win = []  # Future: ["dep:typf-render-win"] - requires Windows
+render-win = []                                       # Future: ["dep:typf-render-win"] - requires Windows
 render-zeno = ["dep:typf-render-zeno"]
 shaping-ct = ["dep:typf-shape-ct"]
 shaping-hb = ["dep:typf-shape-hb"]
 shaping-icu-hb = ["dep:typf-shape-icu-hb", "unicode"]
-shaping-mac = ["shaping-ct"]  # Alias for CoreText
+shaping-mac = ["shaping-ct"]                          # Alias for CoreText
 # Shaping backends
 shaping-none = ["dep:typf-shape-none"]
-shaping-win = []  # Future: ["dep:typf-shape-win"] - requires Windows
+shaping-win = []                       # Future: ["dep:typf-shape-win"] - requires Windows
 # Advanced features
-simd = []  # Enable SIMD optimizations
+simd = [] # Enable SIMD optimizations
 # Component features
 unicode = ["dep:typf-unicode"]
 wasm = ["dep:wasm-bindgen"]

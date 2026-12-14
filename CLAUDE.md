@@ -113,6 +113,7 @@ All processing traits require `Send + Sync` for concurrent pipeline execution.
 ### Caching
 
 Uses Moka TinyLFU (scan-resistant). Two cache layers:
+
 - **ShapingCache**: keyed on text + font hash + size + features + variations + language + script
 - **GlyphCache**: keyed on font + glyph ID + size + render params (byte-weighted)
 
@@ -181,9 +182,11 @@ Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`. Scop
 ## Known technical debt
 
 See REVIEW.md (detailed code quality audit) and TASKS.md (actionable improvement plan). Key areas:
+
 - Cache module still has duplicate key types; the vestigial L1/L2 naming is now documented in-code as historical (single Moka TinyLFU cache underneath)
 - Doc/code value mismatches in `core/src/lib.rs` for bitmap dimension constants
 
 Resolved (kept here for history):
+
 - ~~Dead code modules in CLI (`batch.rs`, `jsonl.rs`, `repl.rs`)~~ — removed (along with the unused `repl` feature and `rustyline`/`colored` deps)
 - ~~SVG exporters silently swallow write errors (`let _ = write!(...)`)~~ — `export-svg` and `typf-render-svg` now propagate write errors via `Result`

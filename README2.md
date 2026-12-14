@@ -10,12 +10,12 @@ The motivation for its architecture stems from the limitations of monolithic sol
 
 The entire operation is structured around a mandatory **six-stage pipeline** that guarantees separation of concerns and correctness:
 
-1.  **Input Parsing**: Raw text and parameters (language, script) are processed into structured data.
-2.  **Unicode Processing** (`typf-unicode`): Detects scripts, handles bidirectional text, and performs text segmentation.
-3.  **Font Selection** (`typf-fontdb`): Finds and loads the correct font, handling font fallback and TrueType Collection (TTC) indexing.
-4.  **Shaping**: Converts characters into positioned glyphs (`ShapingResult`), applying OpenType features and script rules.
-5.  **Rendering**: Converts positioned glyphs into pixel data or vectors (`RenderOutput`), handling colors and anti-aliasing.
-6.  **Export**: Encodes the rendered output into file formats like PNG, SVG, or JSON.
+1. **Input Parsing**: Raw text and parameters (language, script) are processed into structured data.
+1. **Unicode Processing** (`typf-unicode`): Detects scripts, handles bidirectional text, and performs text segmentation.
+1. **Font Selection** (`typf-fontdb`): Finds and loads the correct font, handling font fallback and TrueType Collection (TTC) indexing.
+1. **Shaping**: Converts characters into positioned glyphs (`ShapingResult`), applying OpenType features and script rules.
+1. **Rendering**: Converts positioned glyphs into pixel data or vectors (`RenderOutput`), handling colors and anti-aliasing.
+1. **Export**: Encodes the rendered output into file formats like PNG, SVG, or JSON.
 
 This sequence is managed by the central `Pipeline` structure defined in `typf-core`, which chains components implementing the `Stage` trait.
 
@@ -27,32 +27,32 @@ The codebase is organized as a Rust workspace (`Cargo.toml`) composed of modular
 
 The fundamental logic, shared data types, and infrastructure reside here.
 
-| Crate | Role and Contents |
-| :--- | :--- |
-| `typf-core` | Defines the central types, the `Pipeline`, and the core abstraction traits (`Shaper`, `Renderer`, `Exporter`, `FontRef`, `Stage`). It also contains the cache implementation (`cache.rs`). |
-| `typf-fontdb` | Handles font loading from files or memory and implements the `FontRef` trait, providing glyph metrics and TTC support. |
-| `typf-unicode` | Provides Unicode processing, including bidirectional text handling, script detection, and normalization. |
-| `typf-export` | Manages file encoding, notably PNG export, and format validation. |
-| `typf-cli` | The main command-line application wrapper. |
-| `typf` | The main library facade crate, typically re-exporting core functionality. |
+| Crate          | Role and Contents                                                                                                                                                                          |
+| :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `typf-core`    | Defines the central types, the `Pipeline`, and the core abstraction traits (`Shaper`, `Renderer`, `Exporter`, `FontRef`, `Stage`). It also contains the cache implementation (`cache.rs`). |
+| `typf-fontdb`  | Handles font loading from files or memory and implements the `FontRef` trait, providing glyph metrics and TTC support.                                                                     |
+| `typf-unicode` | Provides Unicode processing, including bidirectional text handling, script detection, and normalization.                                                                                   |
+| `typf-export`  | Manages file encoding, notably PNG export, and format validation.                                                                                                                          |
+| `typf-cli`     | The main command-line application wrapper.                                                                                                                                                 |
+| `typf`         | The main library facade crate, typically re-exporting core functionality.                                                                                                                  |
 
 ### B. Backends (`backends/`)
 
 These crates implement the primary logic using specialized algorithms or external libraries. They rely on feature flags for conditional compilation.
 
-| Type | Crate(s) | Description and Notes |
-| :--- | :--- | :--- |
-| **Shapers** | `typf-shape-hb`, `typf-shape-icu-hb`, `typf-shape-ct`, `typf-shape-none` | Implement the `Shaper` trait. HarfBuzz is the industry standard; CoreText (`ct`) is macOS native; `icu-hb` adds enhanced Unicode features. |
+| Type          | Crate(s)                                                                                                                                                           | Description and Notes                                                                                                                                                   |
+| :------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Shapers**   | `typf-shape-hb`, `typf-shape-icu-hb`, `typf-shape-ct`, `typf-shape-none`                                                                                           | Implement the `Shaper` trait. HarfBuzz is the industry standard; CoreText (`ct`) is macOS native; `icu-hb` adds enhanced Unicode features.                              |
 | **Renderers** | `typf-render-opixa`, `typf-render-skia`, `typf-render-zeno`, `typf-render-cg`, `typf-render-json`, `typf-render-svg`, `typf-render-vello-cpu`, `typf-render-vello` | Implement the `Renderer` trait. Opixa is pure Rust SIMD rasterization. Skia, Zeno, and Vello offer varying levels of quality and color glyph support (COLR/SVG/bitmap). |
-| **Linra** | `typf-os-mac`, `typf-os-win` | Implement the `LinraRenderer` trait (single-pass shape+render) for platform APIs like CoreText (macOS) and DirectWrite (Windows). |
+| **Linra**     | `typf-os-mac`, `typf-os-win`                                                                                                                                       | Implement the `LinraRenderer` trait (single-pass shape+render) for platform APIs like CoreText (macOS) and DirectWrite (Windows).                                       |
 
 ### C. Development Infrastructure
 
 The project emphasizes verification and tooling:
 
-*   **Fuzzing** (`fuzz/`): Includes targets like `fuzz_font_parse` and `fuzz_harfbuzz_shape` to find crashes using malformed inputs.
-*   **Benchmarking** (`benches/`, `typf-tester/`): Provides comprehensive performance testing scripts and analysis tools (`typfme.py`, `compare_quality.py`).
-*   **Caching**: Features a multi-level cache (L1 HashMap + L2 LRU) to cache shaped results and glyph data, significantly speeding up repeated operations. Caching is opt-in by default.
+- **Fuzzing** (`fuzz/`): Includes targets like `fuzz_font_parse` and `fuzz_harfbuzz_shape` to find crashes using malformed inputs.
+- **Benchmarking** (`benches/`, `typf-tester/`): Provides comprehensive performance testing scripts and analysis tools (`typfme.py`, `compare_quality.py`).
+- **Caching**: Features a multi-level cache (L1 HashMap + L2 LRU) to cache shaped results and glyph data, significantly speeding up repeated operations. Caching is opt-in by default.
 
 ## 4. Public API Description
 
@@ -66,11 +66,11 @@ The Rust API exposes core functionality via traits and the `Pipeline` builder pa
 
 All custom components must implement one of these traits from `typf-core`:
 
-*   `FontRef`: Defines methods to access font data, metrics (units per em), and character-to-glyph mapping.
-*   `Shaper`: The contract for transforming raw text into `ShapingResult` (positioned glyphs).
-*   `Renderer`: The contract for converting `ShapingResult` into `RenderOutput` (pixel or vector data).
-*   `Exporter`: The contract for converting `RenderOutput` into raw file bytes.
-*   `LinraRenderer`: An optional trait used by platform-specific backends (e.g., CoreText) to perform shaping and rendering in a single, optimized operation.
+- `FontRef`: Defines methods to access font data, metrics (units per em), and character-to-glyph mapping.
+- `Shaper`: The contract for transforming raw text into `ShapingResult` (positioned glyphs).
+- `Renderer`: The contract for converting `ShapingResult` into `RenderOutput` (pixel or vector data).
+- `Exporter`: The contract for converting `RenderOutput` into raw file bytes.
+- `LinraRenderer`: An optional trait used by platform-specific backends (e.g., CoreText) to perform shaping and rendering in a single, optimized operation.
 
 #### Pipeline Integration
 

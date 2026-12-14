@@ -1,4 +1,5 @@
 <!-- this_file: CHANGELOG.md -->
+
 # Changelog
 
 Changes to Typf.
@@ -11,6 +12,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 ## [5.1.1] - 2026-11-17
 
 ### Fixed
+
 - `renderer=auto` selects linra only where a macOS or Windows backend exists, so Linux no longer picks an unavailable renderer.
 - The Python bindings always include the Opixa renderer, so builds without default features work.
 - CoreText, CoreGraphics and linra-mac code in the CLI and `typf-bench` compiles only on macOS.
@@ -18,17 +20,20 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 - Rustdoc warnings that failed the docs build are fixed, and the bindings crate no longer clashes with `typf` in `cargo doc`.
 
 ### Changed
+
 - `lru` 0.16 → 0.18 and `crossbeam-epoch` 0.9.21 to clear security advisories; `deny.toml` uses the cargo-deny v2 schema.
 - The SSIM test fonts in `test-fonts/` (SIL OFL) are now committed.
 - Golden-file tests ignore CRLF line endings; `TYPF_SKIP_GPU_TESTS` skips the Vello GPU tests.
 - CI and release builds run macOS jobs on `macos-15`.
 
 ### Known issues
+
 - pyo3 0.22 advisories RUSTSEC-2025-0020 and RUSTSEC-2026-0177 are ignored; typf does not call the affected functions. Fixing them needs pyo3 0.30.
 
 ## [5.1.0] - 2026-10-15
 
 ### Release packaging
+
 - Align all 27 workspace packages and internal dependency requirements at 5.1.0.
 - Publish the Python distribution as `typf`, retaining `typfpy` imports and CLI compatibility; add the `typf` console command.
 - Require standard CPython 3.11+, classify through 3.14, and build `cp311-abi3` wheels.
@@ -41,6 +46,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 - Align the root and binding Python build metadata and document the supported installation names.
 
 ### Release review corrections
+
 - Separate tag asset releases from explicit manual registry uploads, and validate both Python lockfiles.
 - Enforce exact sdist metadata before uploading and audit native CLI payloads as well as Python distributions.
 - Make the native dispatcher compile on unsupported platforms without advertising native rendering; gate Python native dependencies and exports by OS.
@@ -50,13 +56,14 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 - Exercise installed musllinux wheels and macOS/Windows native rendering with a pinned Noto Sans fixture instead of varying system fonts.
 
 ### Verification
+
 - Workspace tests and clippy with all targets pass on the local macOS host; formatting passes after normalizing existing hinting/fontdb formatting.
 - Static HarfBuzz ABI3 wheel passes all 28 Python tests on each of CPython 3.11, 3.12, 3.13 and 3.14, plus real-font CPU rendering and a Vello GPU smoke.
 - Full-feature Rust workspace: 556 passed, 18 ignored; all-target/all-feature clippy passes. Wheel and sdist pass payload and metadata audits; all 27 crate payload lists exclude private notes.
 - Multi-platform CI artifacts remain subject to controller verification before publication.
 
-
 ### Added
+
 - **TrueType hinting via `typftth`.** `RenderParams` gains `hinting: HintingMode`
   (`None` | `TrueType`) and `ppem: Option<u32>`. The `opixa` backend (feature
   `tth`, on by default) runs the font's `fpgm`/`prep`/glyph programs with the
@@ -67,8 +74,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
   access, bit-exact FreeType CVT scaling). When hinting is
   active and no dropout mode is requested, `prep`'s SCANCTRL/SCANTYPE select
   opixa's `DropoutMode` (simple/smart/none) per ppem like FreeType.
-- CLI: `typf render --hinting tt|none [--ppem N]`; `typf info --font FILE
-  [--face-index N]` prints units-per-em, axes, outline flavour, `fpgm`/`prep`/
+- CLI: `typf render --hinting tt|none [--ppem N]`; `typf info --font FILE [--face-index N]` prints units-per-em, axes, outline flavour, `fpgm`/`prep`/
   `cvt` sizes and the number of instructed glyphs.
 - `typf-fontdb`: `TypfFontFace::font_ref()` (face-index aware `read-fonts`
   `FontRef`), `outline_glyphs()` (skrifa outline collection) and
@@ -76,18 +82,19 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
   so downstream code can use `read-fonts`/`skrifa` directly on a loaded face.
 
 ### Changed
+
 - `read-fonts` and `skrifa` are workspace dependencies; the skia, zeno and
   export-svg crates now inherit them instead of pinning their own versions.
 
 ### Fixed
+
 - SVG path builders no longer swallow formatting errors: `typf-export-svg` and
   `typf-render-svg` capture the first `write!` error and propagate it as a
   `Result` (`ExportError::WriteFailed` / `RenderError::PathBuildingFailed`)
   instead of discarding it with `let _ = write!(...)`.
 - Stale test-fixture paths that resolved *outside* the repository, so every
   font-dependent test silently skipped (or, for the CLI smoke tests, hard
-  panicked). Fixed in `main/tests/{visual_regression,baseline_consistency,
-  color_font_regression,integration_test}.rs`, `fontdb/tests/lib.rs`, and the
+  panicked). Fixed in `main/tests/{visual_regression,baseline_consistency, color_font_regression,integration_test}.rs`, `fontdb/tests/lib.rs`, and the
   CLI test helpers. The 21 SSIM visual-regression tests now actually execute.
 - CLI smoke tests now locate the binary via `CARGO_BIN_EXE_typf` instead of a
   hand-rolled `target/debug/typf` path (which assumed a `crates/<name>` layout
@@ -100,6 +107,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
   error on `TinySkiaColorPainter::new` in `typf-render-color`.
 
 ### Changed
+
 - `typf-render-opixa` SIMD: removed the half-wired aarch64 `blend_over_neon`
   placeholder that loaded NEON vectors and then silently fell back to scalar.
   `blend_over` now dispatches aarch64 directly to the scalar blend, producing
@@ -109,11 +117,13 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
   underneath; the names are retained only for API compatibility.
 
 ### Removed
+
 - Dead CLI modules `cli/src/batch.rs`, `cli/src/jsonl.rs`, and `cli/src/repl.rs`
   (unreachable legacy code), along with the now-unused `repl` cargo feature and
   its `rustyline`/`colored` optional dependencies.
 
 ### Added
+
 - `typf info` now prints the full 5 shapers × 7 renderers = 35 backend
   combination matrix plus the single-pass linra backends, independent of
   compiled features (covered by a new `cli_smoke` test).
@@ -122,6 +132,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
   baseline fonts are missing, instead of letting all 21 SSIM tests skip silently.
 
 ### Documentation
+
 - New `src_docs/27-caching.md` (Moka TinyLFU caching strategy) and
   `src_docs/28-gpu-vs-cpu-vello.md` (GPU `vello` vs CPU `vello-cpu`), wired into
   `zensical.toml` navigation.
@@ -136,6 +147,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 ## [5.0.2] - 2025-12-16
 
 ### Added
+
 - Stage 4 (Shaping) C-ABI contract: `PositionedGlyphC`, `ShapingResultC`, `GlyphIterator` for zero-copy consumers
 - Stage 5 (Rendering) geometry output: `PathOp`, `GlyphPath`, `GeometryData` for GPU pipelines
 - Stage 5 mesh ABI: `Vertex2D`, `VertexUV`, `VertexColor`, `RenderMesh` for wgpu integration
@@ -148,17 +160,20 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 - API stability markers in REVIEW.md
 
 ### Changed
+
 - Test count increased from 449 to 490 (including visual regression suite)
 
 ### Documentation
+
 - Added WASM/WebGPU constraints to `src_docs/21-webassembly-integration.md`
 - Documented SDF as out-of-scope for v5.x with rationale
 
----
+______________________________________________________________________
 
 ## [5.0.1] - 2025-12-16
 
 ### Fixed
+
 - Cache test stabilization using `cache_config::scoped_caching_enabled()` to prevent test interference
 - Bitmap PNG decoding for indexed/paletted PNGs in bitmap glyphs (sbix/CBDT/EBDT)
 - Flaky cache tests in typf-shape-icu-hb and typf-shape-hr backends
@@ -166,6 +181,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 - Dead code warnings in test helpers
 
 ### Added
+
 - `color_palette` field to `LinraRenderParams` for CPAL palette index specification
 - Zero-copy font bytes access via `FontRef::data_shared()` for performance optimization
 - Font metrics API with `FontRef::metrics()` and standard `FontMetrics` type
@@ -176,6 +192,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 - `DEPENDENCIES.md` documenting major external dependencies and rationale
 
 ### Changed
+
 - Standardized baseline computation across all renderers (Opixa/Skia/Zeno/Vello/Vello-CPU/CoreGraphics)
 - Improved cache architecture with Moka TinyLFU replacing custom L1/L2 caches
 - Enhanced bitmap glyph handling with centralized decoding in `typf-render-color`
@@ -183,33 +200,38 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 - Updated planning documentation structure (TASKS.md index + PLANSTEPS/ directory)
 
 ### Performance
+
 - Zero-copy font data access reduces memory allocations in Vello renderers
 - Improved caching efficiency with TinyLFU admission policies
 - Better baseline consistency reduces visual artifacts across renderer backends
 
 ### Documentation
+
 - Created comprehensive QUICKSTART.md with caching, variable fonts, and color font examples
 - Added DEPENDENCIES.md documenting project dependencies
 - Expanded caching documentation in README.md
 - Reorganized planning documents into PLANSTEPS/ structure
 
----
+______________________________________________________________________
 
 ## [2.4.5] - 2025-12-02
 
 ### Fixed
+
 - Memory leak issues in FontDatabase with path-based deduplication (Issue #450)
 - Backend detection mismatches in Rust CLI for macOS CoreText/CoreGraphics
 - Feature flag inconsistencies between CLI and actual backend packages
 - Test script font dictionary keys in benchmark suite
 
 ### Added
+
 - Comprehensive test coverage for typf-core with new test suite
 - Property-based tests for typf-unicode module
 - Glyph cache optimizations in opixa renderer
 - TASKS.md for structured development planning
 
 ### Changed
+
 - Updated rendering pipeline for improved performance across all backends
 - Enhanced shaping cache implementation in typf-core
 - Improved linra integration for native rendering on macOS/Windows
@@ -220,6 +242,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 ## [5.1.0] - 2026-10-15
 
 ### Release packaging
+
 - Align all 27 workspace packages and internal dependency requirements at 5.1.0.
 - Publish the Python distribution as `typf`, retaining `typfpy` imports and CLI compatibility; add the `typf` console command.
 - Require standard CPython 3.11+, classify through 3.14, and build `cp311-abi3` wheels.
@@ -232,16 +255,18 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 - Align the root and binding Python build metadata and document the supported installation names.
 
 ### Verification
+
 - Workspace tests and clippy with all targets pass on the local macOS host; formatting passes after normalizing existing hinting/fontdb formatting.
 - Static HarfBuzz ABI3 wheel passes all 28 Python tests on each of CPython 3.11, 3.12, 3.13 and 3.14, plus real-font CPU rendering and a Vello GPU smoke.
 - Full-feature Rust workspace: 556 passed, 18 ignored; all-target/all-feature clippy passes. Wheel and sdist pass payload and metadata audits; all 27 crate payload lists exclude private notes.
 - Multi-platform CI artifacts remain subject to controller verification before publication.
 
-
 ### Fixed
+
 - Fixed doc comment for `get_max_bitmap_height()` in `crates/typf-core/src/lib.rs` to reflect the actual default value of 16384 pixels.
 
 ### Maintenance (2026-02-11)
+
 - `typf render` now rejects ambiguous multi-source text input combinations (positional text + `--text` + `--text-file`) with explicit guidance
 - Render CLI text ingestion for `--text-file` and stdin now uses a capped read path (`MAX_TEXT_CONTENT_BYTES=1_000_000`) to prevent over-limit reads before full allocation
 - `typf render` backend parsing now normalizes `--shaper` and `--renderer` tokens (trim + case-insensitive + blank→`auto`) for parity with batch backend normalization
@@ -333,6 +358,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 - Added missing `this_file` markers for all `crates/typf-cli/src/*.rs` and `crates/typf-cli/src/commands/*.rs` sources
 
 ### Added
+
 - **Color Glyph Renderer**: New `typf-render-color` crate for emoji and color fonts
   - COLR v0/v1 support with full gradient rendering (linear, radial)
   - SVG table glyph rendering via resvg (gzip decompression included)
@@ -364,6 +390,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 - **SVG Color Embedding**: SVG renderer now detects COLR/SVG/bitmap glyphs via `typf-render-color`, embeds CPAL-aware PNGs (gradients preserved), and adds palette regression tests using Abelone COLRv1.
 
 ### Fixed
+
 - **Memory Leak in FontDatabase** (Critical - Issue #450)
   - Added path-based deduplication to prevent duplicate font loading
   - New `path_cache: HashMap<PathBuf, Arc<Font>>` tracks loaded fonts by path
@@ -374,11 +401,13 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 - **Rust CLI Direction + SVG**: Rewired `typf-cli` to depend on `typf-unicode`, restored `resolve_direction` auto-bidi detection, and added SVG exporter passthrough so `typf render -O svg` succeeds again.
 
 ### Added
+
 - **Backend Documentation**: Comprehensive comparison tables for shapers, renderers, and export formats in README.md
 - **Quickstart Example**: New `examples/quickstart_backends.rs` demonstrating all major backend combinations with conditional compilation
 - **Cargo Integration**: Registered quickstart_backends example in Cargo.toml for easy execution
 
 ### Fixed
+
 - **macOS Backend Detection**: Both `typf` and `typfpy` CLIs now correctly report macOS-native backends (CoreText shaper, CoreGraphics renderer) in `info` command output
 - **Rust CLI Feature Flags**: Fixed mismatch between feature flag names (`shaping-mac`/`render-mac`) and actual backend packages (`typf-shape-ct`/`typf-render-cg`)
 - **Python CLI Dynamic Detection**: Replaced hardcoded backend lists with dynamic probing of available backends
@@ -386,6 +415,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 - **Documentation**: Fixed duplicate heading in WORK.md
 
 ### Improved
+
 - **Platform-Aware Builds**: Enhanced build.sh with platform-specific feature selection for macOS backends
 - **Backend Aliases**: Added support for mac/ct/cg aliases in CLI backend selection
 - **Documentation Structure**: Better organization of backend comparison information
@@ -397,18 +427,21 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 ### Added
 
 **Core Architecture**
+
 - Six-stage pipeline: Input → Unicode → Font → Unicode → Font → Shaping → Rendering → Export
 - Trait-based backends with selective compilation via Cargo features
 - Builder pattern with comprehensive error handling
 - Multi-level caching system (L1 glyph cache, font database)
 
 **Shaping Backends** (4)
+
 - `NoneShaper` - Simple LTR advancement
 - `HarfBuzz` - Complex scripts (Arabic, Devanagari, Hebrew, Thai, CJK)
 - `ICU-HarfBuzz` - Unicode normalization + HarfBuzz
 - `CoreText` - Native macOS shaping with caching
 
 **Rendering Backends** (5)
+
 - `Opixa` - Pure Rust rasterization with SIMD
 - `Skia` - Anti-aliased rendering via tiny-skia
 - `Zeno` - Pure Rust 2D rasterization with 256x anti-aliasing
@@ -416,34 +449,40 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 - `JSON` - HarfBuzz-compatible shaping data export
 
 **Export Formats**
+
 - Bitmap: PNG, PNM (PPM/PGM/PBM) with alpha
 - Vector: SVG with glyph paths
 - Data: JSON with shaping metrics and glyph info
 
 **Command-Line Interface**
+
 - Rust CLI: Clap v4 with subcommands (`info`, `render`, `batch`)
 - Python CLI: Click v8 with identical feature parity
 - 30+ command-line options for full pipeline control
 - Unicode escape sequences, color parsing, font feature specs
 
 **Language Bindings**
+
 - Python: PyO3 bindings with maturin packaging
 - Rust: Full API with feature-gated backends
 - Cross-platform wheel support (Linux, macOS, Windows)
 
 **Performance**
+
 - SIMD blending: 12.5 GB/s (AVX2), 8.4 GB/s (SSE4.1)
 - Shaping: ~5µs/100 chars (None), ~45µs/100 chars (HarfBuzz + Arabic)
 - L1 cache: ~40ns, Glyph rasterization: ~0.8µs/glyph at 16px
 - Binary: ~500KB (minimal build, stripped)
 
 **Platform Support**
+
 - Linux (x86_64, aarch64)
 - macOS (x86_64, Apple Silicon)
 - Windows (x86_64)
 - WASM (basic)
 
 **Testing & Quality**
+
 - 446 tests passing (206 unit + 240 integration)
 - Property-based testing with proptest
 - Golden snapshot tests for regression detection
@@ -452,6 +491,7 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 - All outputs verified (JSON, PNG, SVG)
 
 **Documentation**
+
 - `README.md` - Updated with v2.0 CLI syntax
 - `CLI_MIGRATION.md` - Complete v1.x to v2.0 migration guide
 - `RELEASE_NOTES_v2.0.0.md` - Comprehensive release documentation
@@ -460,11 +500,13 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 - Complete API documentation
 
 ### Changed
+
 - **CLI**: Migrated from manual parsing to Clap v4 (Rust) and Fire to Click v8 (Python)
 - **Performance**: 71% reduction in compiler warnings (24 → 7)
 - **Build system**: Clean compilation with selective feature gating
 
 ### Fixed
+
 - **Rendering**: Fixed baseline positioning (BASELINE_RATIO 0.75)
 - **Rendering**: Fixed Y-coordinate collapse in Zeno renderer
 - **Rendering**: Fixed descender cropping in Opixa, Skia, Zeno
@@ -473,20 +515,23 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html/).
 ## [Future Roadmap]
 
 ### v2.1 (Planned)
+
 - Windows DirectWrite shaping
 - WOFF, WOFF2 font support
 - Better variable font controls
 
 ### v2.2 (Planned)
+
 - Advanced text layout (justification, hyphenation)
 - Color font support (COLR, CBDT, SBIX)
 - Mobile performance optimizations
 
 ### v3.0 (Future)
+
 - WebGPU rendering
 - Advanced typography (floating anchors, GPOS/GSUB extensions)
 - Plugin system for custom shapers/renderers
 
----
+______________________________________________________________________
 
 *81 development rounds completed over multiple months. Full backend matrix verification. Production-ready with comprehensive testing and documentation.*

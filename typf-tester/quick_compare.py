@@ -29,7 +29,7 @@ def quick_compare(shaper: str = "harfbuzz", text: str = "latn"):
 
     print(f"📊 Opening {len(files)} renderer outputs for {shaper} + {text}:")
     for f in files:
-        renderer = f.stem.split('-')[2]  # Extract renderer name
+        renderer = f.stem.split("-")[2]  # Extract renderer name
         print(f"   • {renderer:15} → {f.name}")
 
     # Open all files
@@ -40,6 +40,7 @@ def quick_compare(shaper: str = "harfbuzz", text: str = "latn"):
 def main():
     """Command-line interface."""
     import fire
+
     fire.Fire(quick_compare)
 
 

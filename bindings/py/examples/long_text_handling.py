@@ -60,7 +60,7 @@ def calculate_adaptive_font_size(char_count: int, target_width: int) -> float:
     # Assuming ~0.55 character width ratio
     char_width_ratio = 0.55
     max_font_size = 72.0  # Don't go above this
-    min_font_size = 8.0   # Don't go below this
+    min_font_size = 8.0  # Don't go below this
 
     calculated_size = target_width / (char_count * char_width_ratio)
     return max(min_font_size, min(max_font_size, calculated_size))
@@ -109,10 +109,7 @@ def main():
 
         # SVG export has no practical width limits
         svg_output = engine.render_to_svg(
-            LONG_TEXT,
-            font_path,
-            size=font_size,
-            padding=20
+            LONG_TEXT, font_path, size=font_size, padding=20
         )
 
         output_file = "long_text_output.svg"
@@ -141,7 +138,7 @@ def main():
 
     for i, line in enumerate(lines[:3]):
         preview = line[:50] + "..." if len(line) > 50 else line
-        print(f"  Line {i + 1}: {len(line)} chars - \"{preview}\"")
+        print(f'  Line {i + 1}: {len(line)} chars - "{preview}"')
 
     if len(lines) > 3:
         print(f"  ... {len(lines) - 3} more lines")
@@ -152,8 +149,10 @@ def main():
     try:
         for i, line in enumerate(lines[:2]):  # Just show first 2 as example
             result = engine.shape_text(line, font_path, size=font_size)
-            print(f"    Line {i + 1}: {result['glyph_count']} glyphs, "
-                  f"{result['width']:.0f}px wide ✓")
+            print(
+                f"    Line {i + 1}: {result['glyph_count']} glyphs, "
+                f"{result['width']:.0f}px wide ✓"
+            )
     except Exception as e:
         print(f"    Error: {e}")
     print()
@@ -180,11 +179,13 @@ def main():
     print("-" * 80)
 
     chunk_size = 200  # Characters per chunk
-    chunks = [LONG_TEXT[i:i+chunk_size] for i in range(0, len(LONG_TEXT), chunk_size)]
+    chunks = [
+        LONG_TEXT[i : i + chunk_size] for i in range(0, len(LONG_TEXT), chunk_size)
+    ]
 
     print(f"Split into {len(chunks)} chunks of ~{chunk_size} characters:")
     print("Each chunk can be rendered separately and composited")
-    print(f"Chunk 1: \"{chunks[0][:50]}...\"")
+    print(f'Chunk 1: "{chunks[0][:50]}..."')
     print()
 
     print("=" * 80)

@@ -1,5 +1,16 @@
 [package]
-exclude = ["**/CLAUDE.md", "**/AGENTS.md", "**/WORK.md", "**/REVIEW.md", "**/TASKS.md", "**/.env", "**/.DS_Store", "**/__pycache__/**", "**/*.pyc", "**/*.log"]
+exclude = [
+  "**/CLAUDE.md",
+  "**/AGENTS.md",
+  "**/WORK.md",
+  "**/REVIEW.md",
+  "**/TASKS.md",
+  "**/.env",
+  "**/.DS_Store",
+  "**/__pycache__/**",
+  "**/*.pyc",
+  "**/*.log",
+]
 name = "typf-py"
 version.workspace = true
 rust-version.workspace = true
@@ -57,7 +68,7 @@ default = [
   "render-zeno",
   "shaping-ct",
   "shaping-hb",
-  "shaping-icu-hb"
+  "shaping-icu-hb",
 ]
 export-png = ["typf/export-png"]
 export-svg = ["typf-export-svg", "typf/export-svg"]

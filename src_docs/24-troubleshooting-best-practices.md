@@ -7,6 +7,7 @@ Solve common Typf problems and avoid pitfalls.
 ### CBDT Font Rendering Failures
 
 **Problem**: CBDT bitmap fonts fail to render or cause errors
+
 ```rust
 // Symptoms you might see:
 // [CoreText] "Failed to create CGFont from data"
@@ -18,6 +19,7 @@ Solve common Typf problems and avoid pitfalls.
 **Root Cause**: CBDT (Color Bitmap Data Table) is a Google/Android format. Apple's CoreText/CoreGraphics don't support it natively, and most renderers expect outline data, not bitmap data.
 
 **Solutions**:
+
 ```rust
 // 1. Detect CBDT fonts before processing
 fn is_cbdt_font(font: &Font) -> bool {
@@ -56,6 +58,7 @@ pub fn render_with_fallback(text: &str, font: &Font, options: &RenderOptions) ->
 ### Font Loading Problems
 
 **Problem**: "Font file not found" error
+
 ```rust
 // Wrong: Relative path
 let font = TypfFontFace::from_file("Roboto.ttf")?;
@@ -67,6 +70,7 @@ let font = fontdb.load_font_by_name("Roboto")?;
 ```
 
 **Problem**: Corrupted font data
+
 ```rust
 // Validate font before loading
 fn safe_font_load(path: &Path) -> Result<Font> {
@@ -89,6 +93,7 @@ fn safe_font_load(path: &Path) -> Result<Font> {
 ### Text Rendering Issues
 
 **Problem**: Text appears upside down
+
 ```rust
 // Check coordinate system match
 let mut options = RenderOptions::default();
@@ -103,6 +108,7 @@ options.flip_y = false;
 ```
 
 **Problem**: Wrong text size
+
 ```rust
 // Points vs pixels confusion
 let options = RenderOptions {
@@ -116,6 +122,7 @@ let options = RenderOptions {
 ```
 
 **Problem**: Text gets cut off
+
 ```rust
 // Ensure sufficient bounds
 let text_bounds = measure_text(&text, &font, font_size)?;
@@ -129,6 +136,7 @@ let options = RenderOptions {
 ### Backend Selection Issues
 
 **Problem**: Backend not available
+
 ```rust
 // Check availability before using
 fn choose_best_renderer() -> RendererBackend {
@@ -152,6 +160,7 @@ match pipeline.set_renderer(RendererBackend::Skia) {
 ```
 
 **Problem**: Performance slower than expected
+
 ```rust
 // Profile to find the bottleneck
 let start = std::time::Instant::now();
@@ -571,7 +580,7 @@ impl ResourceMonitor {
 ### Health Indicators
 
 - [ ] **Render Success Rate**: Should be >95%
-- [ ] **Average Render Time**: Should be <100ms for typical text
+- [ ] **Average Render Time**: Should be \<100ms for typical text
   - **Expected**: HarfBuzz+CoreGraphics ~0.367ms, HarfBuzz+Opixa ~1.021ms
 - [ ] **Memory Usage**: Stable, not growing continuously
 - [ ] **Cache Hit Rate**: Should be >80% for repeated workloads
@@ -625,6 +634,6 @@ check_typf_health() {
 }
 ```
 
----
+______________________________________________________________________
 
 Debug systematically: isolate the problem, check inputs, verify backend availability, and measure performance. Always handle errors gracefully and monitor key health indicators in production.

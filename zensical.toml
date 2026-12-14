@@ -18,32 +18,34 @@ nav = [
     "01-introduction.md",
     "02-quick-start.md",
     "03-architecture-overview.md",
-    "04-installation.md"
+    "04-installation.md",
   ] },
   { "Core Concepts" = [
     "05-six-stage-pipeline.md",
     "06-backend-architecture.md",
     "07-memory-management.md",
     "08-performance-fundamentals.md",
-    "27-caching.md"
+    "27-caching.md",
   ] },
   { "Shaping Backends" = [
     "09-harfbuzz-shaping.md",
     "10-platform-shapers.md",
     "11-icu-harfbuzz-composition.md",
-    "12-none-shaper.md"
+    "12-none-shaper.md",
   ] },
   { "Rendering Backends" = [
     "13-skia-renderer.md",
     "14-opixa-renderer.md",
     "15-platform-renderers.md",
-    "16-zeno-renderer.md"
+    "16-zeno-renderer.md",
   ] },
-  { "Output & Export" = ["17-export-formats.md"] },
+  { "Output & Export" = [
+    "17-export-formats.md",
+  ] },
   { "API Reference" = [
     "18-rust-api.md",
     "19-python-api.md",
-    "20-cli-interface.md"
+    "20-cli-interface.md",
   ] },
   { "Advanced Topics" = [
     "21-webassembly-integration.md",
@@ -51,8 +53,8 @@ nav = [
     "23-deployment-integration.md",
     "24-troubleshooting-best-practices.md",
     "26-vello-gpu-platform-support.md",
-    "28-gpu-vs-cpu-vello.md"
-  ] }
+    "28-gpu-vs-cpu-vello.md",
+  ] },
 ]
 
 # Theme configuration - NO TABS
@@ -71,7 +73,7 @@ features = [
   "navigation.path",
   "navigation.sections",
   "navigation.top",
-  "search.highlight"
+  "search.highlight",
 ]
 
 # Palette configuration with automatic, light, and dark modes
@@ -124,26 +126,26 @@ default = "default"
 
 # Markdown extensions configuration
 [project.markdown_extensions]
-abbr = {  }
-admonition = {  }
-attr_list = {  }
-def_list = {  }
-footnotes = {  }
-md_in_html = {  }
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
 
 [project.markdown_extensions.toc]
 permalink = true
 
 [project.markdown_extensions.pymdownx]
-caret = {  }
-details = {  }
-emoji = {  }
-inlinehilite = {  }
-keys = {  }
-mark = {  }
-smartsymbols = {  }
-snippets = {  }
-tilde = {  }
+caret = {}
+details = {}
+emoji = {}
+inlinehilite = {}
+keys = {}
+mark = {}
+smartsymbols = {}
+snippets = {}
+tilde = {}
 
 [project.markdown_extensions.pymdownx.arithmatex]
 generic = true
@@ -170,5 +172,5 @@ custom_checkbox = true
 
 # Plugins configuration (zensical equivalents)
 [project.plugins]
-search = {  }
-tags = {  }
+search = {}
+tags = {}

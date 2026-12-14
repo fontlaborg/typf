@@ -20,9 +20,9 @@ result = typf.render_text("Hello, World!", "font.ttf", size=48)
 
 # Import the compiled Rust extension that brings the power
 from .typf import (
-    FontInfo,       # Font inspection and metadata
-    Typf,          # Main rendering pipeline
-    __version__,   # Version information
+    FontInfo,  # Font inspection and metadata
+    Typf,  # Main rendering pipeline
+    __version__,  # Version information
     export_image,  # Convert results to files
     render_simple,  # Quick rendering without fonts
 )

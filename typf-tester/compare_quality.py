@@ -24,7 +24,7 @@ except ImportError:
 
 def analyze_png_quality(png_path: Path) -> Dict:
     """Analyze quality metrics of a PNG file."""
-    img = Image.open(png_path).convert('L')  # Convert to grayscale
+    img = Image.open(png_path).convert("L")  # Convert to grayscale
     pixels = list(img.getdata())
     width, height = img.size
 
@@ -43,28 +43,28 @@ def analyze_png_quality(png_path: Path) -> Dict:
     smoothness = (gray_pixels / (black_pixels + gray_pixels + 1)) * 100
 
     return {
-        'width': width,
-        'height': height,
-        'total_pixels': len(pixels),
-        'black_pixels': black_pixels,
-        'white_pixels': white_pixels,
-        'gray_pixels': gray_pixels,
-        'coverage_pct': coverage,
-        'unique_grays': unique_grays,
-        'smoothness_pct': smoothness,
-        'file_size_kb': png_path.stat().st_size / 1024
+        "width": width,
+        "height": height,
+        "total_pixels": len(pixels),
+        "black_pixels": black_pixels,
+        "white_pixels": white_pixels,
+        "gray_pixels": gray_pixels,
+        "coverage_pct": coverage,
+        "unique_grays": unique_grays,
+        "smoothness_pct": smoothness,
+        "file_size_kb": png_path.stat().st_size / 1024,
     }
 
 
 def parse_filename(filename: str) -> Tuple[str, str]:
     """Extract shaper and renderer from filename."""
     # Format: render-{shaper}-{renderer}-latn.png
-    parts = filename.replace('.png', '').split('-')
+    parts = filename.replace(".png", "").split("-")
     if len(parts) >= 4:
         shaper = parts[1]
         renderer = parts[2]
         return shaper, renderer
-    return 'unknown', 'unknown'
+    return "unknown", "unknown"
 
 
 def group_by_renderer(results: Dict) -> Dict[str, List]:
@@ -78,31 +78,35 @@ def group_by_renderer(results: Dict) -> Dict[str, List]:
 
 def create_quality_table(results: Dict):
     """Create ASCII table comparing renderer quality."""
-    print("\n" + "="*100)
+    print("\n" + "=" * 100)
     print("RENDERER QUALITY COMPARISON")
-    print("="*100)
-    print(f"{'Renderer':<15} {'Coverage':<10} {'AA Grays':<10} {'Smoothness':<12} {'File Size':<10} {'Resolution'}")
-    print("-"*100)
+    print("=" * 100)
+    print(
+        f"{'Renderer':<15} {'Coverage':<10} {'AA Grays':<10} {'Smoothness':<12} {'File Size':<10} {'Resolution'}"
+    )
+    print("-" * 100)
 
     by_renderer = group_by_renderer(results)
 
     for renderer in sorted(by_renderer.keys()):
         samples = by_renderer[renderer]
         # Average metrics across shapers
-        avg_coverage = sum(s[1]['coverage_pct'] for s in samples) / len(samples)
-        avg_grays = sum(s[1]['unique_grays'] for s in samples) / len(samples)
-        avg_smoothness = sum(s[1]['smoothness_pct'] for s in samples) / len(samples)
-        avg_size = sum(s[1]['file_size_kb'] for s in samples) / len(samples)
+        avg_coverage = sum(s[1]["coverage_pct"] for s in samples) / len(samples)
+        avg_grays = sum(s[1]["unique_grays"] for s in samples) / len(samples)
+        avg_smoothness = sum(s[1]["smoothness_pct"] for s in samples) / len(samples)
+        avg_size = sum(s[1]["file_size_kb"] for s in samples) / len(samples)
         resolution = f"{samples[0][1]['width']}x{samples[0][1]['height']}"
 
-        print(f"{renderer:<15} {avg_coverage:>7.2f}%  {avg_grays:>6.1f}    {avg_smoothness:>9.2f}%  {avg_size:>7.2f} KB  {resolution}")
+        print(
+            f"{renderer:<15} {avg_coverage:>7.2f}%  {avg_grays:>6.1f}    {avg_smoothness:>9.2f}%  {avg_size:>7.2f} KB  {resolution}"
+        )
 
 
 def create_quality_insights(results: Dict):
     """Generate insights about quality differences."""
-    print("\n" + "="*100)
+    print("\n" + "=" * 100)
     print("QUALITY INSIGHTS")
-    print("="*100)
+    print("=" * 100)
 
     by_renderer = group_by_renderer(results)
 
@@ -110,15 +114,15 @@ def create_quality_insights(results: Dict):
     renderer_stats = {}
     for renderer, samples in by_renderer.items():
         renderer_stats[renderer] = {
-            'coverage': sum(s[1]['coverage_pct'] for s in samples) / len(samples),
-            'grays': sum(s[1]['unique_grays'] for s in samples) / len(samples),
-            'smoothness': sum(s[1]['smoothness_pct'] for s in samples) / len(samples),
-            'size': sum(s[1]['file_size_kb'] for s in samples) / len(samples)
+            "coverage": sum(s[1]["coverage_pct"] for s in samples) / len(samples),
+            "grays": sum(s[1]["unique_grays"] for s in samples) / len(samples),
+            "smoothness": sum(s[1]["smoothness_pct"] for s in samples) / len(samples),
+            "size": sum(s[1]["file_size_kb"] for s in samples) / len(samples),
         }
 
-    best_aa = max(renderer_stats.items(), key=lambda x: x[1]['grays'])
-    best_smooth = max(renderer_stats.items(), key=lambda x: x[1]['smoothness'])
-    smallest = min(renderer_stats.items(), key=lambda x: x[1]['size'])
+    best_aa = max(renderer_stats.items(), key=lambda x: x[1]["grays"])
+    best_smooth = max(renderer_stats.items(), key=lambda x: x[1]["smoothness"])
+    smallest = min(renderer_stats.items(), key=lambda x: x[1]["size"])
 
     print(f"\n🏆 Best Anti-Aliasing: {best_aa[0]}")
     print(f"   → {best_aa[1]['grays']:.1f} unique gray levels")
@@ -134,7 +138,7 @@ def create_quality_insights(results: Dict):
     # Check consistency across shapers
     print("\n📊 Cross-Shaper Consistency:")
     for renderer, samples in sorted(by_renderer.items()):
-        coverages = [s[1]['coverage_pct'] for s in samples]
+        coverages = [s[1]["coverage_pct"] for s in samples]
         variance = max(coverages) - min(coverages)
         status = "✓ Consistent" if variance < 0.1 else "⚠ Variance detected"
         print(f"   {renderer:<15} {status:20} (Δ {variance:.3f}% coverage)")
@@ -142,19 +146,19 @@ def create_quality_insights(results: Dict):
 
 def create_visual_chart(results: Dict):
     """Create visual bar chart of quality metrics."""
-    print("\n" + "="*100)
+    print("\n" + "=" * 100)
     print("ANTI-ALIASING QUALITY (Gray Levels)")
-    print("="*100)
+    print("=" * 100)
 
     by_renderer = group_by_renderer(results)
 
     for renderer in sorted(by_renderer.keys()):
         samples = by_renderer[renderer]
-        avg_grays = sum(s[1]['unique_grays'] for s in samples) / len(samples)
+        avg_grays = sum(s[1]["unique_grays"] for s in samples) / len(samples)
 
         # Scale to 50 characters max
         bar_length = int((avg_grays / 256) * 50)
-        bar = '█' * bar_length
+        bar = "█" * bar_length
 
         print(f"{renderer:<15} {bar} {avg_grays:.1f} levels")
 
@@ -168,7 +172,7 @@ def main():
 
     # Find all PNG files (excluding JSON renderer)
     png_files = list(output_dir.glob("render-*-latn.png"))
-    png_files = [f for f in png_files if '-json-' not in f.name]
+    png_files = [f for f in png_files if "-json-" not in f.name]
 
     if not png_files:
         print("❌ No PNG files found in output directory.")
@@ -194,9 +198,9 @@ def main():
     create_visual_chart(results)
     create_quality_insights(results)
 
-    print("\n" + "="*100)
+    print("\n" + "=" * 100)
     print(f"✅ Analyzed {len(results)} PNG files successfully")
-    print("="*100)
+    print("=" * 100)
 
     return 0
 

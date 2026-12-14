@@ -14,13 +14,13 @@ HarfBuzz shapes text. Typf uses it for complex scripts, bidirectional text, and 
 
 ## Why HarfBuzz?
 
-| Feature | What it means for you |
-|---------|---------------------|
-| Unicode Compliance | Handles the latest text rules |
-| Script Coverage | Works with virtually all writing systems |
-| OpenType Features | Ligatures, variations, font fallback |
-| Battle Tested | Powers Firefox, Chrome, LibreOffice |
-| Permissive License | Use it anywhere |
+| Feature            | What it means for you                    |
+| ------------------ | ---------------------------------------- |
+| Unicode Compliance | Handles the latest text rules            |
+| Script Coverage    | Works with virtually all writing systems |
+| OpenType Features  | Ligatures, variations, font fallback     |
+| Battle Tested      | Powers Firefox, Chrome, LibreOffice      |
+| Permissive License | Use it anywhere                          |
 
 ## Core Architecture
 
@@ -50,11 +50,11 @@ impl HarfBuzzShaper {
 
 HarfBuzz handles scripts by complexity:
 
-| Complexity | Scripts | Examples |
-|------------|---------|----------|
-| Simple | Latin, Cyrillic, Greek | "Hello world" |
-| Medium | Hebrew, Thai, Lao | "שלום", "สวัสดี" |
-| Complex | Arabic, Devanagari, Bengali | "مرحبا", "नमस्ते" |
+| Complexity | Scripts                     | Examples        |
+| ---------- | --------------------------- | --------------- |
+| Simple     | Latin, Cyrillic, Greek      | "Hello world"   |
+| Medium     | Hebrew, Thai, Lao           | "שלום", "สวัสดี"  |
+| Complex    | Arabic, Devanagari, Bengali | "مرحبا", "नमस्ते" |
 
 ## Arabic Text
 
@@ -104,19 +104,19 @@ impl HarfBuzzShaper {
 
 HarfBuzz supports color fonts through multiple formats:
 
-| Format | Use Case | Support |
-|--------|----------|---------|
-| Bitmap | Emoji, icons | ✅ |
-| SVG | Vector color | ✅ |
-| COLR/CPAL | Paletted glyphs | ✅ |
+| Format    | Use Case        | Support |
+| --------- | --------------- | ------- |
+| Bitmap    | Emoji, icons    | ✅      |
+| SVG       | Vector color    | ✅      |
+| COLR/CPAL | Paletted glyphs | ✅      |
 
 ## Performance
 
-| Text Type | Performance | Memory |
-|-----------|-------------|---------|
-| Latin (1000 chars) | 1.25M glyphs/sec | 2.4MB |
-| Arabic (500 chars) | 416K glyphs/sec | 3.1MB |
-| Devanagari (500 chars) | 333K glyphs/sec | 3.4MB |
+| Text Type              | Performance      | Memory |
+| ---------------------- | ---------------- | ------ |
+| Latin (1000 chars)     | 1.25M glyphs/sec | 2.4MB  |
+| Arabic (500 chars)     | 416K glyphs/sec  | 3.1MB  |
+| Devanagari (500 chars) | 333K glyphs/sec  | 3.4MB  |
 
 ## Cache Optimization
 
@@ -184,9 +184,9 @@ result = renderer.render_text("Variable Text", "RobotoFlex-VF.ttf", {
 ## Best Practices
 
 1. **Cache Feature Combinations**: Pre-cache common script/feature sets
-2. **Reuse Buffers**: Maintain persistent HarfBuzz buffers
-3. **Batch Processing**: Process similar text segments together
-4. **Variable Fonts**: Use variations instead of separate fonts
+1. **Reuse Buffers**: Maintain persistent HarfBuzz buffers
+1. **Batch Processing**: Process similar text segments together
+1. **Variable Fonts**: Use variations instead of separate fonts
 
 ## Error Handling
 
@@ -204,6 +204,6 @@ pub enum HarfBuzzError {
 }
 ```
 
----
+______________________________________________________________________
 
 HarfBuzz gives Typf reliable text shaping across all scripts and platforms. It handles the complex stuff so you don't have to.

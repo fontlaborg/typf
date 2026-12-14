@@ -126,6 +126,7 @@ engine = Typf(shaper="harfbuzz", renderer="opixa")
 ```
 
 **Parameters:**
+
 - `shaper` (str): Shaping backend - "none" or "harfbuzz" (default: "harfbuzz")
 - `renderer` (str): Rendering backend - "opixa" (default: "opixa")
 
@@ -136,6 +137,7 @@ engine = Typf(shaper="harfbuzz", renderer="opixa")
 Render text to an image.
 
 **Parameters:**
+
 - `text` (str): Text to render
 - `font_path` (str): Path to TrueType/OpenType font file
 - `size` (float): Font size in points (default: 16.0)
@@ -147,6 +149,7 @@ Render text to an image.
 **Returns:** Dictionary with `width`, `height`, `format`, and `data` keys
 
 **Example:**
+
 ```python
 image = engine.render_text(
     "Hello",
@@ -177,6 +180,7 @@ font = FontInfo("/path/to/font.ttf")
 ```
 
 **Attributes:**
+
 - `units_per_em` (int): Font units per em
 - `path` (str): Path to font file
 
@@ -187,6 +191,7 @@ font = FontInfo("/path/to/font.ttf")
 Get glyph ID for a character.
 
 **Example:**
+
 ```python
 from typfpy import FontInfo
 font = FontInfo("/System/Library/Fonts/Arial.ttf")
@@ -202,12 +207,14 @@ print(f"Glyph ID for 'A': {glyph_id}")
 Simple rendering with stub font (no font file needed).
 
 **Parameters:**
+
 - `text` (str): Text to render
 - `size` (float): Font size in points (default: 16.0)
 
 **Returns:** Dictionary with `width`, `height`, `format`, and `data` keys
 
 **Example:**
+
 ```python
 from typfpy import render_simple
 image = render_simple("Quick test", size=48)
@@ -218,12 +225,14 @@ image = render_simple("Quick test", size=48)
 Export image to various formats.
 
 **Parameters:**
+
 - `image_data` (dict): Image dictionary from `render_text()` or `render_simple()`
 - `format` (str): Output format - "png", "svg", "ppm", "pgm", "pbm", or "json" (default: "ppm")
 
 **Returns:** Bytes of the exported image
 
 **Example:**
+
 ```python
 from typfpy import render_simple, export_image
 image = render_simple("Test")
@@ -253,6 +262,7 @@ typfpy render [TEXT] [OPTIONS]
 ```
 
 **Options:**
+
 - `-f, --font-file` - Path to font file (.ttf, .otf, .ttc, .otc)
 - `-s, --font-size` - Font size in pixels (default: 200)
 - `--shaper` - Shaping backend: auto, none, hb, icu-hb, mac (default: auto)
@@ -273,6 +283,7 @@ typfpy info [OPTIONS]
 ```
 
 **Options:**
+
 - `--shapers` - List available shaping backends
 - `--renderers` - List available rendering backends
 - `--formats` - List available output formats
@@ -318,6 +329,6 @@ Typf achieves industry-leading performance through:
 
 EVALUATION LICENSE
 
----
+______________________________________________________________________
 
 *Community project by FontLab - https://www.fontlab.org/*

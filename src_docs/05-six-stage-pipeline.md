@@ -34,6 +34,7 @@ pub struct TextBuffer {
 The parser validates UTF-8, extracts metadata, and normalizes the input for the next stage.
 
 **What it does:**
+
 - Validates text encoding
 - Extracts language and script hints
 - Normalizes Unicode if requested
@@ -55,6 +56,7 @@ pub struct ProcessedText {
 Identifies writing systems, handles bidirectional text, and breaks text into logical segments.
 
 **What it does:**
+
 - Detects scripts (Latin, Arabic, Devanagari)
 - Analyzes bidirectional text flow
 - Segments text for proper rendering
@@ -75,6 +77,7 @@ pub struct FontSelectionResult {
 Finds fonts supporting required characters, handles fallbacks, and manages font matching.
 
 **What it does:**
+
 - Matches fonts to text segments
 - Selects fallback fonts for missing glyphs
 - Considers font style and weight
@@ -98,6 +101,7 @@ pub struct ShapingResult {
 Applies complex script rules, ligatures, kerning, and calculates glyph positions.
 
 **What it does:**
+
 - Substitutes glyphs (ligatures, contextual forms)
 - Positions glyphs with proper spacing
 - Handles complex script shaping
@@ -121,6 +125,7 @@ pub struct RenderOutput {
 Rasterizes or vectorizes glyphs, applies colors and effects.
 
 **What it does:**
+
 - Converts glyphs to pixels or vectors
 - Applies colors and effects
 - Handles subpixel rendering
@@ -142,6 +147,7 @@ pub struct ExportResult {
 Encodes to PNG, SVG, PDF, or other formats with compression and metadata.
 
 **What it does:**
+
 - Encodes to target formats
 - Applies compression
 - Embeds metadata
@@ -211,6 +217,6 @@ pub struct PipelineMetrics {
 - [Memory Management](07-memory-management.md) - Efficient resource usage
 - [Performance](08-performance-fundamentals.md) - Optimization strategies
 
----
+______________________________________________________________________
 
 Six stages transform text into pixels. Each stage handles one job well.

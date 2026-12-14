@@ -42,7 +42,7 @@ cat output/benchmark_summary.md
 
 That's it! You're now testing Typf backends.
 
----
+______________________________________________________________________
 
 ## Common Tasks
 
@@ -95,7 +95,7 @@ python typfme.py compare
 open output/compare-*.png
 ```
 
----
+______________________________________________________________________
 
 ## Understanding Output
 
@@ -121,6 +121,7 @@ typf-tester/
 ### Reading Benchmark Results
 
 **Markdown Summary** (`output/benchmark_summary.md`):
+
 ```markdown
 ## Backend Performance
 
@@ -130,11 +131,12 @@ typf-tester/
 ```
 
 **Interpretation:**
+
 - **Avg Time**: Lower is better (milliseconds per operation)
 - **Ops/sec**: Higher is better (operations per second)
 - **Success**: Should be 100%
 
----
+______________________________________________________________________
 
 ## Troubleshooting
 
@@ -163,18 +165,18 @@ cp /path/to/your/font.ttf fonts/
 ### All Backends Show "✗ Not available"
 
 1. Check Python bindings are built: `python -c "import typfpy; print(dir(typfpy))"`
-2. Rebuild if needed (see above)
-3. Verify with: `python typfme.py info`
+1. Rebuild if needed (see above)
+1. Verify with: `python typfme.py info`
 
 ### Benchmark Fails with "Invalid dimensions"
 
 Text is too long for bitmap rendering. Solutions:
 
 1. Use smaller font sizes: `python typfme.py bench --detailed=True`
-2. Use SVG export: `python typfme.py render --format=svg`
-3. See `docs/PERFORMANCE.md` for detailed strategies
+1. Use SVG export: `python typfme.py render --format=svg`
+1. See `docs/PERFORMANCE.md` for detailed strategies
 
----
+______________________________________________________________________
 
 ## Advanced Usage
 
@@ -214,27 +216,31 @@ python typfme.py bench-scaling --detailed=True
 cat output/scaling_benchmark.json | jq '.results[] | {text, char_count, us_per_char}'
 ```
 
----
+______________________________________________________________________
 
 ## Interpreting Performance Results
 
 ### Shaping Performance (~30-47µs)
 
 **Fast** (shaping is NOT the bottleneck):
+
 - NONE shaper: ~36µs (simple left-to-right)
 - HarfBuzz: ~47µs (full OpenType shaping)
 
 **What this means:**
-- Shaping takes <0.05ms per operation
+
+- Shaping takes \<0.05ms per operation
 - Optimizing shaping won't improve overall performance
 - Focus optimization efforts on rendering
 
 ### Rendering Performance (~1100µs)
 
 **Slow** (rendering IS the bottleneck):
+
 - Opixa renderer: ~1122µs (37x slower than shaping)
 
 **What this means:**
+
 - Rendering dominates total time (97%)
 - Font size scaling is super-linear (O(size²))
 - This is expected for bitmap rasterization
@@ -242,51 +248,53 @@ cat output/scaling_benchmark.json | jq '.results[] | {text, char_count, us_per_c
 ### Text Length Scaling
 
 **Linear scaling** (good):
+
 - 17 chars: ~0.7ms
 - 27 chars: ~1.5ms
 - Roughly proportional increase
 
 **Limit discovered** (~200-300 chars at 48px):
+
 - Bitmap width limit: ~10,000 pixels
 - Use SVG export or line wrapping for longer texts
 
----
+______________________________________________________________________
 
 ## Next Steps
 
 1. **Choose the right backend**: Read [Backend Comparison Guide](../docs/BACKEND_COMPARISON.md)
-2. **Learn optimization strategies**: Read [Performance Guide](../docs/PERFORMANCE.md)
-3. **Handle long texts**: See [Long Text Example](../examples/long_text_handling.rs)
-4. **Explore all examples**: Check [Examples README](../examples/README.md)
-5. **Production deployment**: Review [Project Status](../PROJECT_STATUS.md)
+1. **Learn optimization strategies**: Read [Performance Guide](../docs/PERFORMANCE.md)
+1. **Handle long texts**: See [Long Text Example](../examples/long_text_handling.rs)
+1. **Explore all examples**: Check [Examples README](../examples/README.md)
+1. **Production deployment**: Review [Project Status](../PROJECT_STATUS.md)
 
----
+______________________________________________________________________
 
 ## Command Reference
 
 ### Rendering Commands
 
-| Command | Purpose | Example |
-|---------|---------|---------|
-| `render` | Test all backends | `python typfme.py render` |
-| `render --backend=X` | Test specific shaper | `--backend=harfbuzz` |
-| `render --format=X` | Specific format | `--format=svg` |
-| `compare` | Side-by-side comparison | `python typfme.py compare` |
+| Command              | Purpose                 | Example                    |
+| -------------------- | ----------------------- | -------------------------- |
+| `render`             | Test all backends       | `python typfme.py render`  |
+| `render --backend=X` | Test specific shaper    | `--backend=harfbuzz`       |
+| `render --format=X`  | Specific format         | `--format=svg`             |
+| `compare`            | Side-by-side comparison | `python typfme.py compare` |
 
 ### Benchmarking Commands
 
-| Command | Purpose | Iterations | Output |
-|---------|---------|------------|--------|
-| `bench` | Full benchmark | 100 (default) | JSON + Markdown |
-| `bench-shaping` | Shaping only | 1000 (default) | JSON |
-| `bench-rendering` | Rendering only | 100 (default) | JSON |
-| `bench-scaling` | Text length scaling | 50 (default) | JSON |
+| Command           | Purpose             | Iterations     | Output          |
+| ----------------- | ------------------- | -------------- | --------------- |
+| `bench`           | Full benchmark      | 100 (default)  | JSON + Markdown |
+| `bench-shaping`   | Shaping only        | 1000 (default) | JSON            |
+| `bench-rendering` | Rendering only      | 100 (default)  | JSON            |
+| `bench-scaling`   | Text length scaling | 50 (default)   | JSON            |
 
 ### Information Commands
 
-| Command | Purpose |
-|---------|---------|
-| `info` | Show environment info |
+| Command | Purpose               |
+| ------- | --------------------- |
+| `info`  | Show environment info |
 
 ### Common Options
 
@@ -295,22 +303,22 @@ cat output/scaling_benchmark.json | jq '.results[] | {text, char_count, us_per_c
 - `--backend=X` - Filter by shaper (none, harfbuzz)
 - `--format=X` - Output format (png, svg, both)
 
----
+______________________________________________________________________
 
 ## Performance Targets vs. Actual
 
 From comprehensive benchmarking (see `output/benchmark_summary.md`):
 
-| Metric | Target | Actual | Status |
-|--------|--------|--------|--------|
-| Shaping (100 chars) | <50µs | ~47µs | ✅ Achieved |
-| Rendering (16px) | <1µs/glyph | ~195µs total | ✅ Good |
-| Rendering (128px) | N/A | ~2935µs | ⚠️ Super-linear |
-| Throughput | >1000 ops/sec | 2400 ops/sec | ✅ Exceeded |
+| Metric              | Target        | Actual       | Status          |
+| ------------------- | ------------- | ------------ | --------------- |
+| Shaping (100 chars) | \<50µs        | ~47µs        | ✅ Achieved     |
+| Rendering (16px)    | \<1µs/glyph   | ~195µs total | ✅ Good         |
+| Rendering (128px)   | N/A           | ~2935µs      | ⚠️ Super-linear |
+| Throughput          | >1000 ops/sec | 2400 ops/sec | ✅ Exceeded     |
 
 **Conclusion:** Performance targets met. Rendering optimization opportunities exist for large font sizes.
 
----
+______________________________________________________________________
 
 ## Getting Help
 
@@ -320,7 +328,7 @@ From comprehensive benchmarking (see `output/benchmark_summary.md`):
 - **Project Status**: Review `../PROJECT_STATUS.md`
 - **Issues**: Report at https://github.com/fontlab/typf/issues
 
----
+______________________________________________________________________
 
 **Community project by FontLab** - Professional font editing software
 https://www.fontlab.org/

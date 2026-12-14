@@ -1,5 +1,16 @@
 [package]
-exclude = ["**/CLAUDE.md", "**/AGENTS.md", "**/WORK.md", "**/REVIEW.md", "**/TASKS.md", "**/.env", "**/.DS_Store", "**/__pycache__/**", "**/*.pyc", "**/*.log"]
+exclude = [
+  "**/CLAUDE.md",
+  "**/AGENTS.md",
+  "**/WORK.md",
+  "**/REVIEW.md",
+  "**/TASKS.md",
+  "**/.env",
+  "**/.DS_Store",
+  "**/__pycache__/**",
+  "**/*.pyc",
+  "**/*.log",
+]
 name = "typf-render-vello-cpu"
 version.workspace = true
 rust-version.workspace = true
@@ -15,8 +26,15 @@ thiserror = { workspace = true }
 skrifa = { workspace = true }
 
 # Published Vello dependencies (keep CPU/common/hybrid on the same release)
-vello_cpu = { version = "=0.0.4", default-features = false, features = ["std", "png", "text"] }
-vello_common = { version = "=0.0.4", default-features = false, features = ["std", "text"] }
+vello_cpu = { version = "=0.0.4", default-features = false, features = [
+  "std",
+  "png",
+  "text",
+] }
+vello_common = { version = "=0.0.4", default-features = false, features = [
+  "std",
+  "text",
+] }
 
 [dev-dependencies]
 typf-fontdb = { workspace = true }

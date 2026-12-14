@@ -116,7 +116,7 @@ impl Default for RenderOptions {
 
 ### Color
 
- RGBA color with alpha support.
+RGBA color with alpha support.
 
 ```rust
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -535,6 +535,6 @@ fn process_texts(texts: &[String]) -> Result<Vec<RenderOutput>> {
 }
 ```
 
----
+______________________________________________________________________
 
 The Rust API gives you maximum control over the text rendering pipeline with zero-copy operations and compile-time safety. Use the builder pattern to configure exactly what you need.

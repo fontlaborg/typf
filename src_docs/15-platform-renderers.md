@@ -17,11 +17,11 @@ pub struct CoreGraphicsRenderer {
 
 ### CoreGraphics Performance
 
-| Text Size | vs Skia | Memory | Quality |
-|-----------|---------|---------|---------|
-| Small (12pt) | +20% faster | -15% | Better subpixel |
-| Medium (24pt) | +25% faster | -12% | Superior font smoothing |
-| Large (48pt) | +30% faster | -10% | Hardware acceleration |
+| Text Size     | vs Skia     | Memory | Quality                 |
+| ------------- | ----------- | ------ | ----------------------- |
+| Small (12pt)  | +20% faster | -15%   | Better subpixel         |
+| Medium (24pt) | +25% faster | -12%   | Superior font smoothing |
+| Large (48pt)  | +30% faster | -10%   | Hardware acceleration   |
 
 ### Usage
 
@@ -48,11 +48,11 @@ pub struct DirectWriteRenderer {
 
 ### DirectWrite Performance
 
-| Text Size | vs Skia | Memory | Quality |
-|-----------|---------|---------|---------|
-| Small (12pt) | +18% faster | -10% | ClearType optimization |
-| Medium (24pt) | +22% faster | -8% | Better grayscale |
-| Large (48pt) | +28% faster | -6% | GPU acceleration |
+| Text Size     | vs Skia     | Memory | Quality                |
+| ------------- | ----------- | ------ | ---------------------- |
+| Small (12pt)  | +18% faster | -10%   | ClearType optimization |
+| Medium (24pt) | +22% faster | -8%    | Better grayscale       |
+| Large (48pt)  | +28% faster | -6%    | GPU acceleration       |
 
 ### Usage
 
@@ -84,6 +84,7 @@ pub fn create_platform_renderer() -> Result<Box<dyn Renderer>> {
 ## Platform Features
 
 ### macOS CoreGraphics
+
 - Metal GPU acceleration
 - Native font smoothing
 - Color emoji rendering
@@ -91,6 +92,7 @@ pub fn create_platform_renderer() -> Result<Box<dyn Renderer>> {
 - Subpixel text positioning
 
 ### Windows DirectWrite
+
 - Direct2D GPU acceleration
 - ClearType subpixel rendering
 - Color fonts support
@@ -178,16 +180,18 @@ pub enum PlatformRendererError {
 ## Performance Tips
 
 ### macOS (CoreGraphics)
+
 1. Enable Metal for large text
-2. Use proper color spaces
-3. Leverage Retina optimization
-4. Cache CGContext objects
+1. Use proper color spaces
+1. Leverage Retina optimization
+1. Cache CGContext objects
 
 ### Windows (DirectWrite)
+
 1. Enable ClearType for LCD displays
-2. Set DPI awareness for scaling
-3. Use Direct2D for complex rendering
-4. Cache text format objects
+1. Set DPI awareness for scaling
+1. Use Direct2D for complex rendering
+1. Cache text format objects
 
 ## Memory Management
 
@@ -300,6 +304,6 @@ fn benchmark_renderers() {
 }
 ```
 
----
+______________________________________________________________________
 
 Platform renderers give you the best performance and visual quality by leveraging your operating system's native graphics capabilities. Use them for desktop applications where system integration matters.
